@@ -1,8 +1,8 @@
 # MetaStock spinoff — local quantitative research stack
 
 This repository contains four independently owned services and the local research
-Coordinator. The default local workflow is offline: it uses the trusted built-in
-`GOLD` fixture and does not contact a market-data provider.
+Coordinator. The default local workflow is offline: it uses trusted built-in
+fixtures and does not contact a market-data provider.
 
 ## Start the integrated stack
 
@@ -19,28 +19,38 @@ Coordinator order, starts the required S3 worker, and waits for readiness. APIs
 bind only to localhost on ports 8001–8004; PostgreSQL binds to 55432. Stop the
 containers without deleting their volume with `./scripts/stop-local.ps1`.
 
+The default Compose project is `metastock-quant-engine-v03`, so the accepted
+v0.2 volume is not modified. To install the optional Yahoo provider in the S1
+image, use `./scripts/start-local.ps1 -EnableYahoo`. That switch installs the
+provider only; do not request online data without the applicable data-use
+approval.
+
 ## Run QA
 
 The unified runner keeps each service's committed dependency pins in an isolated
 environment. The first run installs them; later runs can omit the switch:
 
 ```powershell
-./scripts/test-all.ps1 -Scope All -InstallDependencies
-./scripts/test-all.ps1 -Scope All
+./scripts/test-all.ps1 -Scope All -InstallDependencies -IncludeDisposable
+./scripts/test-all.ps1 -Scope All -IncludeDisposable
 ```
 
 `Offline` runs all five independent unit/contract suites and the S3 compatibility
 spike. `Database` checks the live S1, S3 and Coordinator integrations plus the
-published SQL/permission matrix. `E2E` runs both the numerical S1→S2→S3→S4 golden
-pipeline and the Coordinator recovery/pinned batch workflow. `All` runs those
-three scopes in order and returns nonzero on any failure.
+published SQL/permission matrix. `E2E` runs the accepted and expanded numerical
+S1→S2→S3→S4 pipelines plus the Coordinator refresh, recovery and pinned mixed-
+Explorer batch workflows. `Benchmark` runs the S2 expression and S4 forward-
+return matrices at 100/500/1000 symbols over one and three years. `All` runs all
+four scopes in order and returns nonzero on any failure.
 
-The destructive S2/S4 fixture suites are opt-in with `-IncludeDisposable` and
-require the three dedicated disposable-cluster DSN variables named by the script;
-they must never target this integrated volume or another user database. Online
-provider smoke tests and performance benchmarks are deliberately outside the
-default runner.
+The destructive S1/S2/S4 suites are opt-in with `-IncludeDisposable`. The runner
+creates three isolated PostgreSQL clusters on ports 55433–55435 with random
+credentials and removes their tmpfs-backed data when it finishes. They never
+target the integrated stack or a user database. Use `-KeepDisposable` only while
+diagnosing a test failure.
 
-Results are written beneath `qa-artifacts/post-fix/unified/`. See
-`docs/qa/LOCAL_ACCEPTANCE_REPORT.md` for the tested baseline, exact results, and
-remaining acceptance limits.
+Results are written beneath `qa-artifacts/v0.3/unified/`; use `-ArtifactRoot` to
+retain named runs separately. See `docs/qa/V03_ACCEPTANCE_REPORT.md` for the
+executed v0.3 results, benchmark measurements and outstanding mandatory gates.
+The accepted v0.2 evidence remains documented in
+`docs/qa/LOCAL_ACCEPTANCE_REPORT.md`.
