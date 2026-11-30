@@ -1,15 +1,22 @@
-import logging,os,time
+import logging,os
 from uuid import uuid4
-from datetime import date,timedelta
-from .domain import Fault,sessions
-from .providers import csv_rows,fixture_rows,yahoo_rows
+from .domain import Fault
+from .providers import csv_rows,fixture_rows
 from .staging import stage
+from .planned_ingest import execute_plan
 from .repository import db,persist_stage,publish
 from psycopg.types.json import Jsonb
 log=logging.getLogger(__name__)
 
 def ingest(job):
     p=job['canonical_payload']; op=job['operation']
+    if op=='ingestions' and '_plan' in p:
+        bars,scopes,report=execute_plan(p['_plan'])
+        if p['mode']=='refresh' and report['missing']:
+            report['reasons']['PROVIDER_PARTIAL']=report['missing']
+            report['rejected']+=report['missing']
+        with db() as c: persist_stage(c,job['run_id'],p['provider'],bars,scopes,report)
+        return
     if op=='imports':
         source=p['source']; basis=p['price_basis']; ex=p['exchange']; requested=None
         rows=csv_rows(os.environ.get('MARKET_IMPORT_ROOT','/imports'),p)
@@ -17,7 +24,7 @@ def ingest(job):
         source=p['provider']; basis='raw_verified' if source=='fixture' else 'vendor_reported_unverified'; ex='XNYS'
         tickers=p['tickers']; start=p['start_date']; end=p['end_date']; requested=(tickers,start,end)
         if source=='fixture': rows=fixture_rows(tickers,start,end)
-        else: rows=yahoo_rows(tickers,start,end)
+        else: raise Fault('REPLAN_REQUIRED','Legacy Yahoo job needs a new planned attempt',409)
     bars,scopes,report=stage(rows,ex,source,basis,requested)
     if not bars and not report['rejected']: raise Fault('NO_DATA','Provider or file returned no data',409)
     with db() as c: persist_stage(c,job['run_id'],source,bars,scopes,report)

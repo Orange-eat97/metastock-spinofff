@@ -1,5 +1,5 @@
 from contextlib import asynccontextmanager
-from datetime import date,timedelta
+from datetime import date
 from threading import Event,Thread
 from typing import Literal
 from uuid import UUID
@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel,ConfigDict,Field,model_validator
 from psycopg import OperationalError
-from .domain import Fault,BASES,EXCHANGES,ticker,sessions
+from .domain import Fault,BASES,ticker
 from .repository import db,submit
 from .worker import worker
 class Model(BaseModel): model_config=ConfigDict(extra='forbid')
@@ -19,14 +19,13 @@ class Import(Model):
     column_mapping:dict[str,str]=Field(default_factory=dict); action_coverage:Literal['unknown','verified']='unknown'; actions_file_ref:str|None=None
     @model_validator(mode='after')
     def validate_basis(self):
-        if self.action_coverage!='unknown' or self.actions_file_ref or self.price_basis=='raw_verified' or self.source=='fixture': raise ValueError('Verified CSV basis and action files are not supported; use the built-in fixture for verified data')
+        if self.action_coverage!='unknown' or self.actions_file_ref or self.price_basis=='raw_verified' or self.source in ('fixture','yahoo'): raise ValueError('Verified CSV basis, reserved provider sources and action files are not supported; use the built-in fixture for verified data')
         return self
 class Ingest(Model):
     provider:Literal['fixture','yahoo']; tickers:list[str]=Field(min_length=1,max_length=1000); start_date:date|None=None; end_date:date|None=None; mode:Literal['backfill','refresh','repair']='backfill'
     @model_validator(mode='after')
     def normalize(self):
         self.tickers=sorted(set(ticker(t) for t in self.tickers))
-        if self.mode=='refresh': raise ValueError('Incremental refresh not implemented; use explicit repair')
         if self.mode=='repair' and (not self.start_date or not self.end_date): raise ValueError('Repair needs both dates')
         if self.start_date and self.end_date and self.start_date>self.end_date: raise ValueError('Invalid range')
         return self
@@ -41,7 +40,7 @@ async def lifespan(app):
     stop=Event(); t=Thread(target=worker,args=(stop,),daemon=True); t.start()
     yield
     stop.set(); t.join(timeout=20)
-app=FastAPI(title='Market Data Service',version='0.2.0',lifespan=lifespan)
+app=FastAPI(title='Market Data Service',version='0.3.0',lifespan=lifespan)
 @app.exception_handler(Fault)
 async def fault_handler(request,exc): return JSONResponse(status_code=exc.status,content={'error':exc.error})
 @app.exception_handler(OperationalError)
@@ -53,9 +52,9 @@ def ready():
     with db() as c: c.execute('SELECT version FROM schema_version WHERE version=1').fetchone() or (_ for _ in ()).throw(Fault('MIGRATION_REQUIRED','Migration missing',503))
     return {'status':'ok'}
 @app.get('/v1/version')
-def version(): return {'implementation_version':'0.2.0','build':os.getenv('BUILD_ID','development'),'dependency_digest':os.getenv('LOCK_DIGEST','unverified')}
+def version(): return {'implementation_version':'0.3.0','build':os.getenv('BUILD_ID','development'),'dependency_digest':os.getenv('LOCK_DIGEST','unverified')}
 @app.get('/v1/capabilities')
-def capabilities(): return {'contract_version':'1','providers':['csv','fixture']+(['yahoo'] if importlib.util.find_spec('yfinance') else []),'price_bases':list(BASES),'verified_actions':'fixture_only','refresh':False,'action_import':False,'max_universe':1000}
+def capabilities(): return {'contract_version':'1','providers':['csv','fixture']+(['yahoo'] if importlib.util.find_spec('yfinance') else []),'price_bases':list(BASES),'verified_actions':'fixture_only','refresh':False,'refresh_preview':True,'provider_limits':{'yahoo':{'exchange':'XNYS','basis':'vendor_reported_unverified','action_policy':'refuse','identity':'provisional'}},'action_import':False,'max_universe':1000}
 def envelope(row,detail=False):
     keys=['run_id','status','result_ids','warnings','error']+(['operation','submitted_at','started_at','finished_at','summary'] if detail else [])
     return jsonable_encoder({k:row[k] for k in keys})
@@ -66,11 +65,6 @@ def enqueue(op,body):
 def imports(body:ImportJob): return enqueue('imports',body)
 @app.post('/v1/ingestions',status_code=202)
 def ingestions(body:IngestJob):
-    if not body.payload.end_date or not body.payload.start_date:
-        today=date.today(); end=date.fromisoformat(max(sessions('XNYS',str(today-timedelta(days=15)),str(today))))
-        body.payload.end_date=body.payload.end_date or end
-        body.payload.start_date=body.payload.start_date or body.payload.end_date-timedelta(days=1095)
-    if body.payload.start_date>body.payload.end_date: raise Fault('INVALID_RANGE','Invalid dates')
     return enqueue('ingestions',body)
 @app.post('/v1/publications',status_code=202)
 def publications(body:PublishJob): return enqueue('publications',body)
