@@ -1,0 +1,212 @@
+
+== S1 unit ==
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\s1\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\market-data
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_domain.py::test_calendar PASSED                               [ 14%]
+tests/test_domain.py::test_duplicates_and_quality PASSED                 [ 28%]
+tests/test_domain.py::test_invalid[patch0] PASSED                        [ 42%]
+tests/test_domain.py::test_invalid[patch1] PASSED                        [ 57%]
+tests/test_domain.py::test_invalid[patch2] PASSED                        [ 71%]
+tests/test_domain.py::test_invalid[patch3] PASSED                        [ 85%]
+tests/test_domain.py::test_path PASSED                                   [100%]
+
+============================== warnings summary ===============================
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+  C:\GitHub\metastock-spinofff\.qa-venvs\s1\Lib\site-packages\pandas\core\series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\unified\offline-s1.xml -
+======================== 7 passed, 4 warnings in 1.10s ========================
+
+== S2 unit and contract ==
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.1, pluggy-1.6.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\s2\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\signal
+configfile: pyproject.toml
+plugins: anyio-4.9.0
+collecting ... collected 13 items
+
+tests/unit/test_expressions.py::test_invalid[node0] PASSED               [  7%]
+tests/unit/test_expressions.py::test_invalid[node1] PASSED               [ 15%]
+tests/unit/test_expressions.py::test_invalid[node2] PASSED               [ 23%]
+tests/unit/test_expressions.py::test_invalid[node3] PASSED               [ 30%]
+tests/unit/test_expressions.py::test_invalid[node4] PASSED               [ 38%]
+tests/unit/test_expressions.py::test_strict_unknown_and_selected_branch PASSED [ 46%]
+tests/unit/test_expressions.py::test_cross_lag_and_gaps PASSED           [ 53%]
+tests/unit/test_expressions.py::test_prefix PASSED                       [ 61%]
+tests/unit/test_expressions.py::test_screen_exact PASSED                 [ 69%]
+tests/unit/test_expressions.py::test_missing_and_warmup PASSED           [ 76%]
+tests/unit/test_talib.py::test_frozen_golden PASSED                      [ 84%]
+tests/unit/test_talib.py::test_gap_parity_and_prefix PASSED              [ 92%]
+tests/contract/test_http.py::test_http PASSED                            [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\unified\offline-s2.xml -
+============================= 13 passed in 0.80s ==============================
+
+== S3 compatibility spike ==
+C:\GitHub\metastock-spinofff\services\backtest\src\backtest\adapters\backtesting_py.py:128: UserWarning: Some trades remain open at the end of backtest. Use `Backtest(..., finalize_trades=True)` to close them and include them in stats.
+  margin=1,trade_on_close=False,hedging=False,exclusive_orders=False,finalize_trades=False).run()
+Compatibility spike passed
+
+== S3 unit and contract ==
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\s3\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\backtest
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 11 items
+
+tests/unit/test_execution.py::test_hash PASSED                           [  9%]
+tests/unit/test_execution.py::test_options PASSED                        [ 18%]
+tests/unit/test_execution.py::test_round_half_even PASSED                [ 27%]
+tests/unit/test_quality.py::test_valid PASSED                            [ 36%]
+tests/unit/test_quality.py::test_ineligible[c0-a0-b0-ACTION_COVERAGE_UNKNOWN] PASSED [ 45%]
+tests/unit/test_quality.py::test_ineligible[c1-a1-b1-CORPORATE_ACTION] PASSED [ 54%]
+tests/unit/test_quality.py::test_ineligible[c2-a2-b2-UNSUPPORTED_PRICE_BASIS] PASSED [ 63%]
+tests/unit/test_quality.py::test_ineligible[c3-a3-b3-MISSING_SESSION] PASSED [ 72%]
+tests/unit/test_quality.py::test_ineligible[c4-a4-b4-ZERO_VOLUME_UNSUPPORTED] PASSED [ 81%]
+tests/contract/test_backend.py::test_spike PASSED                        [ 90%]
+tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity PASSED [100%]
+
+============================== warnings summary ===============================
+tests/contract/test_backend.py::test_spike
+tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity
+tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity
+  C:\GitHub\metastock-spinofff\services\backtest\src\backtest\adapters\backtesting_py.py:128: UserWarning: Some trades remain open at the end of backtest. Use `Backtest(..., finalize_trades=True)` to close them and include them in stats.
+    margin=1,trade_on_close=False,hedging=False,exclusive_orders=False,finalize_trades=False).run()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\unified\offline-s3.xml -
+======================= 11 passed, 3 warnings in 1.62s ========================
+
+== S4 unit and contract ==
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\s4\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\evaluation
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 18 items
+
+tests/unit/test_metrics.py::test_screening PASSED                        [  5%]
+tests/unit/test_metrics.py::test_backtest[equity0-trades0-0.02] PASSED   [ 11%]
+tests/unit/test_metrics.py::test_backtest[equity1-trades1-0] PASSED      [ 16%]
+tests/unit/test_metrics.py::test_backtest[equity2-trades2--0.05] PASSED  [ 22%]
+tests/unit/test_metrics.py::test_forward PASSED                          [ 27%]
+tests/unit/test_metrics.py::test_partial_and_open_position PASSED        [ 33%]
+tests/unit/test_metrics.py::test_empty_forward_aggregates PASSED         [ 38%]
+tests/contract/test_models.py::test_invalid_forward[kw0] PASSED          [ 44%]
+tests/contract/test_models.py::test_invalid_forward[kw1] PASSED          [ 50%]
+tests/contract/test_models.py::test_invalid_forward[kw2] PASSED          [ 55%]
+tests/contract/test_models.py::test_invalid_forward[kw3] PASSED          [ 61%]
+tests/contract/test_models.py::test_invalid_forward[kw4] PASSED          [ 66%]
+tests/contract/test_models.py::test_invalid_forward[kw5] PASSED          [ 72%]
+tests/contract/test_models.py::test_invalid_forward[kw6] PASSED          [ 77%]
+tests/contract/test_models.py::test_invalid_forward[kw7] PASSED          [ 83%]
+tests/contract/test_models.py::test_invalid_forward[kw8] PASSED          [ 88%]
+tests/contract/test_models.py::test_valid_command PASSED                 [ 94%]
+tests/contract/test_models.py::test_comparison PASSED                    [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\unified\offline-s4.xml -
+============================= 18 passed in 0.36s ==============================
+
+== Coordinator unit ==
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\coordinator\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\coordinator
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+tests/test_engine.py::test_batch PASSED                                  [ 25%]
+tests/test_engine.py::test_lost_response_and_pinned_revision PASSED      [ 50%]
+tests/test_engine.py::test_independent_failure_retry PASSED              [ 75%]
+tests/test_engine.py::test_invalid PASSED                                [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\unified\offline-coordinator.xml -
+============================== 4 passed in 0.08s ==============================
+
+== S1 PostgreSQL/API integration ==
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\root\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\market-data
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+services\market-data\tests\integration\test_postgres.py::test_fixture_publication_replay_and_permissions PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\unified\database-s1.xml -
+============================== 1 passed in 3.20s ==============================
+
+== S3 PostgreSQL integration ==
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\s3\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\backtest
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+services\backtest\tests\integration\test_database.py::test_roles_and_public_schema PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\unified\database-s3.xml -
+============================== 1 passed in 0.38s ==============================
+
+== Coordinator PostgreSQL integration ==
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\root\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\coordinator
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+coordinator\tests\integration\test_postgres.py::test_manifest_locking_and_permissions PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\unified\database-coordinator.xml -
+============================== 1 passed in 0.35s ==============================
+
+== Published SQL contracts ==
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\root\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/integration/test_sql_contracts.py::test_columns_and_role_matrix PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\unified\database-contracts.xml -
+============================== 1 passed in 0.24s ==============================
+
+== Golden pipeline and Coordinator workflow ==
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\root\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/e2e/test_coordinator_workflow.py::test_coordinator_research_recovery_and_pinned_batch PASSED [ 50%]
+tests/e2e/test_golden_pipeline.py::test_actual_golden_pipeline PASSED    [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\unified\e2e.xml -
+============================= 2 passed in 13.21s ==============================
+
+All requested QA steps passed. Evidence: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\unified

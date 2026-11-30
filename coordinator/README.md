@@ -19,7 +19,16 @@ python -m coordinator resume --experiment UUID_FROM_OUTPUT
 python -m coordinator resume --experiment UUID_FROM_OUTPUT --retry-failed
 ```
 
-The fixture import references a centrally provided `golden-v1.csv`, not a fabricated dataset. Override its import configuration via `GOLDEN_FIXTURE_CONFIG`. The file must exist in S1's import mount and its verified action coverage must be established by S1. Use actual strategy version UUIDs from registration and instrument IDs from S1 or explicit tickers. See examples/batch.json for the shape. For a later run of an otherwise identical config, provide a new `submission_id` UUID; identical normalized config deduplicates to the same experiment. Use `--deadline` before the subcommand. Exit 0 success (or successful inspect), 2 invalid CLI/config, 3 failed/partial, 4 uncertain/transient. JSON stdout; safe diagnostic stderr.
+The `golden-v1` import uses S1's trusted built-in `fixture` provider for `GOLD`
+from 2024-07-01 through 2024-07-03. Override its configuration via
+`GOLDEN_FIXTURE_CONFIG` only with the same validated provider, ticker and date
+contract; arbitrary CSV cannot self-certify its action coverage. Use actual
+strategy version UUIDs from registration and instrument IDs from S1 or explicit
+tickers. See examples/batch.json for the shape. For a later run of an otherwise
+identical config, provide a new `submission_id` UUID; identical normalized config
+deduplicates to the same experiment. Use `--deadline` before the subcommand. Exit
+0 success (or successful inspect), 2 invalid CLI/config, 3 failed/partial, 4
+uncertain/transient. JSON stdout; safe diagnostic stderr.
 
 Modes: `refresh` accepts nested `refresh` (S1 ingestion payload), optional expected parent. `screen` accepts a version ID, as_of, explicit universe and revision/head_at_submission. `batch-screen` accepts distinct existing version IDs (max 50); optional one refresh. `backtest` accepts one signal_run_id and ordered dates, execution, optional evaluate_backtest. `forward` accepts one signal_run_id, dates and horizons. `research` accepts strategy/strategy_version_id or signal_run_id, dates, selected packs A/B/C and as_of for A. S2 AST and S3 execution domain validation remain service-owned.
 

@@ -98,6 +98,17 @@ def validate(c):
             raise ValueError('invalid horizons')
     for m,k in [('refresh','refresh'),('import_fixture','import_config'),('register','strategy')]:
         if mode == m and not isinstance(c.get(k),dict): raise ValueError(k+' required')
+    if c.get('import_config'):
+        fixture = c['import_config']
+        allowed_fixture = {'provider','tickers','start_date','end_date','mode'}
+        if set(fixture) - allowed_fixture or fixture.get('provider') != 'fixture':
+            raise ValueError('import_config must use the trusted built-in fixture provider')
+        if fixture.get('tickers') != ['GOLD']:
+            raise ValueError('golden-v1 fixture must request GOLD')
+        if fixture.get('start_date') != '2024-07-01' or fixture.get('end_date') != '2024-07-03':
+            raise ValueError('golden-v1 fixture date range is fixed')
+        if fixture.get('mode','backfill') != 'backfill':
+            raise ValueError('golden-v1 fixture uses backfill mode')
     if len(canonical(c).encode()) > LIMIT: raise ValueError('config exceeds 64 KiB')
     return c
 
@@ -191,7 +202,7 @@ class Engine:
             if c.get('refresh') or c.get('import_config'):
                 if 'expected_parent_revision' not in resolved:
                     resolved['expected_parent_revision']=c.get('expected_parent_revision',self.store.head()); self.save()
-                op='ingestions' if c.get('refresh') else 'imports'
+                op='ingestions'
                 ingest=self.step('ingest','market',op,c.get('refresh') or c['import_config'],'ingest_run_id')
                 resolved['market_revision']=self.step('publish','market','publications',{'ingest_run_ids':[ingest],'expected_parent_revision':resolved['expected_parent_revision'],'allow_partial':False},'market_revision',('ingest',))
             else:

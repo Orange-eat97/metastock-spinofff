@@ -1,0 +1,182 @@
+migrate-1  | CREATE ROLE
+migrate-1  | CREATE ROLE
+migrate-1  | CREATE ROLE
+migrate-1  | CREATE ROLE
+migrate-1  | CREATE ROLE
+migrate-1  | CREATE ROLE
+migrate-1  | CREATE ROLE
+migrate-1  | CREATE ROLE
+migrate-1  | CREATE ROLE
+migrate-1  | CREATE ROLE
+migrate-1  | ALTER ROLE
+migrate-1  | ALTER ROLE
+migrate-1  | ALTER ROLE
+migrate-1  | ALTER ROLE
+migrate-1  | ALTER ROLE
+migrate-1  | REVOKE
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | REVOKE
+migrate-1  | Applying as market_owner: services/market-data/migrations/001_market.sql
+migrate-1  | BEGIN
+migrate-1  | CREATE SCHEMA
+migrate-1  | CREATE SCHEMA
+migrate-1  | REVOKE
+migrate-1  | SET
+migrate-1  | CREATE TABLE
+migrate-1  | INSERT 0 1
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | INSERT 0 1
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | REVOKE
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | COMMIT
+migrate-1  | Applying as signal_owner: services/signal/migrations/001_signal.sql
+migrate-1  | BEGIN
+migrate-1  | CREATE SCHEMA
+migrate-1  | CREATE SCHEMA
+migrate-1  | REVOKE
+migrate-1  | SET
+migrate-1  | CREATE TABLE
+migrate-1  | INSERT 0 1
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | REVOKE
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | COMMIT
+migrate-1  | Applying as backtest_owner: services/backtest/migrations/001_initial.sql
+migrate-1  | BEGIN
+migrate-1  | CREATE SCHEMA
+migrate-1  | CREATE SCHEMA
+migrate-1  | REVOKE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | COMMIT
+migrate-1  | Applying as evaluation_owner: services/evaluation/migrations/001_evaluation.sql
+migrate-1  | BEGIN
+migrate-1  | CREATE SCHEMA
+migrate-1  | CREATE SCHEMA
+migrate-1  | REVOKE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE INDEX
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | CREATE VIEW
+migrate-1  | REVOKE
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | COMMIT
+migrate-1  | Applying as research_owner: coordinator/migrations/001_research.sql
+migrate-1  | BEGIN
+migrate-1  | CREATE SCHEMA
+migrate-1  | REVOKE
+migrate-1  | CREATE TABLE
+migrate-1  | CREATE TABLE
+migrate-1  | REVOKE
+migrate-1  | REVOKE
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | COMMIT
+migrate-1  | All database migrations are ready.
+migrate-1  | ALTER ROLE
+migrate-1  | ALTER ROLE
+migrate-1  | ALTER ROLE
+migrate-1  | ALTER ROLE
+migrate-1  | ALTER ROLE
+migrate-1  | REVOKE
+migrate-1  | GRANT
+migrate-1  | GRANT
+migrate-1  | REVOKE
+migrate-1  | Already applied: services/market-data/migrations/001_market.sql
+migrate-1  | Already applied: services/signal/migrations/001_signal.sql
+migrate-1  | Already applied: services/backtest/migrations/001_initial.sql
+migrate-1  | Already applied: services/evaluation/migrations/001_evaluation.sql
+migrate-1  | Already applied: coordinator/migrations/001_research.sql
+migrate-1  | All database migrations are ready.

@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.1, pluggy-1.6.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\s2\Scripts\python.exe
+rootdir: C:\GitHub\metastock-spinofff\services\signal
+configfile: pyproject.toml
+plugins: anyio-4.9.0
+collecting ... collected 1 item
+
+tests/integration/test_postgres.py::test_durable_workflow PASSED         [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\post-fix\s2-integration-resolved\junit.xml -
+============================== 1 passed in 2.19s ==============================

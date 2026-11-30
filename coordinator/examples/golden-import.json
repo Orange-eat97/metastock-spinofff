@@ -1,1 +1,1 @@
-{"mode":"import_fixture","import_config":{"file_ref":"golden-v1.csv","source":"fixture","exchange":"XNYS","currency":"USD","price_basis":"raw_verified","column_mapping":{"ticker":"ticker","date":"date","open":"open","high":"high","low":"low","close":"close","volume":"volume"},"action_coverage":"verified"}}
+{"mode":"import_fixture","import_config":{"provider":"fixture","tickers":["GOLD"],"start_date":"2024-07-01","end_date":"2024-07-03","mode":"backfill"}}

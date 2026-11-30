@@ -1,0 +1,146 @@
+name: metastock-quant-engine
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-quant_engine}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create .env with scripts/start-local.ps1}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - quant_engine_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  migrate:
+    image: postgres:17
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-quant_engine}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create .env with scripts/start-local.ps1}
+      MARKET_RUNTIME_PASSWORD: ${MARKET_RUNTIME_PASSWORD:?Create .env with scripts/start-local.ps1}
+      SIGNAL_RUNTIME_PASSWORD: ${SIGNAL_RUNTIME_PASSWORD:?Create .env with scripts/start-local.ps1}
+      BACKTEST_RUNTIME_PASSWORD: ${BACKTEST_RUNTIME_PASSWORD:?Create .env with scripts/start-local.ps1}
+      EVALUATION_RUNTIME_PASSWORD: ${EVALUATION_RUNTIME_PASSWORD:?Create .env with scripts/start-local.ps1}
+      COORDINATOR_RUNTIME_PASSWORD: ${COORDINATOR_RUNTIME_PASSWORD:?Create .env with scripts/start-local.ps1}
+    volumes:
+      - .:/workspace:ro
+    entrypoint: ["/bin/sh", "/workspace/infra/db/migrate.sh"]
+    restart: "no"
+
+  market-data:
+    build:
+      context: ./services/market-data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      MARKET_DATABASE_URL: postgresql://market_runtime:${MARKET_RUNTIME_PASSWORD}@db:5432/${POSTGRES_DB:-quant_engine}
+      MARKET_IMPORT_ROOT: /imports
+      BUILD_ID: local-compose
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - ./fixtures:/imports:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+    restart: unless-stopped
+
+  signal:
+    build:
+      context: ./services/signal
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      SIGNAL_DATABASE_URL: postgresql://signal_runtime:${SIGNAL_RUNTIME_PASSWORD}@db:5432/${POSTGRES_DB:-quant_engine}
+    ports:
+      - "127.0.0.1:8002:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+    restart: unless-stopped
+
+  backtest-api:
+    build:
+      context: ./services/backtest
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      BACKTEST_DATABASE_URL: postgresql://backtest_runtime:${BACKTEST_RUNTIME_PASSWORD}@db:5432/${POSTGRES_DB:-quant_engine}
+      BACKTEST_BUILD: local-compose
+    ports:
+      - "127.0.0.1:8003:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+    restart: unless-stopped
+
+  backtest-worker:
+    build:
+      context: ./services/backtest
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      BACKTEST_DATABASE_URL: postgresql://backtest_runtime:${BACKTEST_RUNTIME_PASSWORD}@db:5432/${POSTGRES_DB:-quant_engine}
+      BACKTEST_BUILD: local-compose
+    command: ["python", "-m", "backtest.application.worker"]
+    restart: unless-stopped
+
+  evaluation:
+    build:
+      context: ./services/evaluation
+      args:
+        BUILD_ID: local-compose
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      EVALUATION_DATABASE_URL: postgresql://evaluation_runtime:${EVALUATION_RUNTIME_PASSWORD}@db:5432/${POSTGRES_DB:-quant_engine}
+    ports:
+      - "127.0.0.1:8004:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+    restart: unless-stopped
+
+  coordinator:
+    profiles: ["cli"]
+    build:
+      context: ./coordinator
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      RESEARCH_DSN: postgresql://coordinator_runtime:${COORDINATOR_RUNTIME_PASSWORD}@db:5432/${POSTGRES_DB:-quant_engine}
+      MARKET_URL: http://market-data:8000
+      SIGNAL_URL: http://signal:8000
+      BACKTEST_URL: http://backtest-api:8000
+      EVALUATION_URL: http://evaluation:8000
+      GOLDEN_FIXTURE_CONFIG: /app/examples/golden-import.json
+
+volumes:
+  quant_engine_pgdata:
+

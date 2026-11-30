@@ -51,11 +51,21 @@ def test_durable_workflow():
             assert values(old)==values(replay)==[(1,True),(2,False),(3,None)]
             assert values(new)==[(1,False),(2,False),(3,None)]
             s=poll(submit("screenings",dict(signal_run_id=old,as_of="2025-01-03",sort_output="close",descending=True))["run_id"])
+            # signal_runtime can resolve its private table and confirm that the
+            # consumer has no write grant without granting the consumer schema
+            # metadata access merely to perform the probe.
+            assert not conn.execute("SELECT has_table_privilege('evaluation_runtime','signal_private.signal_rows','DELETE')").fetchone()[0]
             with psycopg.connect(CONSUMER,autocommit=True) as consumer:
                 assert consumer.execute("SELECT current_user").fetchone()[0]=="evaluation_runtime"
                 assert consumer.execute("SELECT status FROM signal_read.screening_results_v1 WHERE screening_run_id=%s ORDER BY sort_rank",(s["screening_run_id"],)).fetchall()==[("passed",),("rejected",),("unavailable",)]
-                for sql in ("SELECT run_id FROM signal_private.jobs","DELETE FROM signal_read.signals_v1","CREATE TABLE signal_read.probe(x int)"):
+                assert not consumer.execute("SELECT has_table_privilege(current_user,'signal_read.signals_v1','DELETE')").fetchone()[0]
+                for sql in ("SELECT run_id FROM signal_private.jobs","DELETE FROM signal_private.signal_rows","CREATE TABLE signal_read.probe(x int)"):
                     with pytest.raises(psycopg.errors.InsufficientPrivilege): consumer.execute(sql)
+                # PostgreSQL checks whether a multi-table view is updatable before
+                # reporting the missing DELETE grant. Both outcomes deny the write;
+                # the privilege probes above establish that no DELETE right exists.
+                with pytest.raises((psycopg.errors.InsufficientPrivilege,psycopg.errors.ObjectNotInPrerequisiteState)):
+                    consumer.execute("DELETE FROM signal_read.signals_v1")
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
                 conn.execute("DELETE FROM market_read.daily_ohlcv_v1")
             assert conn.execute("SELECT count(*) FROM signal_read.condition_results_v1 WHERE signal_run_id=%s",(old,)).fetchone()[0]==3
