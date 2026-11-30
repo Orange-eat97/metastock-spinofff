@@ -16,7 +16,7 @@ class Memory:
     def session(self,*args): pass
 class Fake:
     def __init__(self): self.jobs={}; self.posts=[]; self.lose=False; self.fail=False
-    def metadata(self,s): return {'version':{'build':'fake'},'capabilities':{}}
+    def metadata(self,s): return {'version':{'build':'fake'},'capabilities':{'semantics_versions':['explorer-1']}}
     def lookup(self,s,o,k): return self.jobs.get(k)
     def submit(self,s,o,e):
         k=e['idempotency_key']; self.posts.append(e)

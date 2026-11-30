@@ -1,0 +1,8 @@
+{
+  "mode": "refresh",
+  "refresh": {
+    "provider": "yahoo",
+    "tickers": ["IBM", "KO"],
+    "mode": "refresh"
+  }
+}

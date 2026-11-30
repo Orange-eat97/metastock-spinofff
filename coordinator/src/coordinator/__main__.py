@@ -13,7 +13,9 @@ def main():
     parser.add_argument('--deadline',type=float,default=60)
     sub=parser.add_subparsers(dest='command',required=True)
     for cmd in ('refresh','screen','batch-screen','backtest','forward','research'):
-        sub.add_parser(cmd).add_argument('--config',required=True)
+        help_text = {'refresh': 'ingest and publish once (mode=refresh by default)',
+                     'batch-screen': 'screen stored Explorers on one pinned revision; optional one refresh'}.get(cmd)
+        sub.add_parser(cmd, help=help_text).add_argument('--config',required=True)
     sub.add_parser('register').add_argument('--strategy',required=True)
     sub.add_parser('import-fixture').add_argument('--name',choices=['golden-v1'],required=True)
     sub.add_parser('inspect').add_argument('--experiment',required=True)
