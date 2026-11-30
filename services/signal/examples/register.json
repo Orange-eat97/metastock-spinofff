@@ -1,0 +1,68 @@
+{
+  "request_id": "ca447139-5ae4-4531-8f53-d39108ccfb2e",
+  "idempotency_key": "example-register-1",
+  "payload": {
+    "name": "RSI trend",
+    "semantics_version": "explorer-1",
+    "entry": {
+      "call": "and",
+      "args": [
+        {
+          "call": "lt",
+          "args": [
+            {
+              "call": "rsi",
+              "args": [
+                {
+                  "field": "close"
+                },
+                {
+                  "literal": 30
+                }
+              ]
+            },
+            {
+              "literal": 35
+            }
+          ]
+        },
+        {
+          "call": "gt",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "call": "sma",
+              "args": [
+                {
+                  "field": "close"
+                },
+                {
+                  "literal": 50
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "exit": null,
+    "outputs": {
+      "close": {
+        "field": "close"
+      },
+      "rsi30": {
+        "call": "rsi",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 30
+          }
+        ]
+      }
+    }
+  }
+}
