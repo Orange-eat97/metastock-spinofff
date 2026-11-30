@@ -1,0 +1,106 @@
+S3 v0.3 — consolidation evidence
+Original implementation report and all five source/test files transferred byte-for-byte.
+Original delivered patch SHA-256: cec5f9fc399e91fcad88f94cd824d91a2e5f81a50c9cfbc9b3253d300884af05
+Original delivered QA archive SHA-256: c1339ac56ad33eea9cc5e33be2cd49ce61a964f3a0bd4069b751dbf8d0e84cc0
+The following are original local QA log excerpts (not fresh runs on the merge commit).
+Full original archive including JUnit XML and full logs remains with the prior delivery.
+See REGRESSION_REPORT.md for exact commands, fixtures, dependencies and outstanding gates.
+The prior report records the development phase before remote approval; this consolidation is now explicitly approved.
+Correction to fixture prose in historical report: six unavailable symbols and two eligible (eight total), as asserted by the unchanged live test.
+No new feature, dependency, or schema change. No additional numerical or live-stack acceptance claimed.
+
+=== baseline-unit.log (complete) ===
+.........                                                                [100%]
+9 passed in 0.13s
+
+=== green.log (complete) ===
+..................................................                       [100%]
+50 passed in 0.09s
+
+=== local-final.log (complete) ===
+.....................................................                    [100%]
+53 passed in 0.11s
+
+=== environment.log (complete) ===
+Python 3.13.5
+pytest 9.0.2
+pip 25.1.1 from /opt/pyvenv/lib/python3.13/site-packages/pip (python 3.13)
+backtesting NOT INSTALLED
+pandas 2.2.3
+numpy 2.3.5
+bokeh 3.8.2
+pydantic 2.13.5
+fastapi 0.128.2
+psycopg NOT INSTALLED
+uvicorn 0.48.0
+pytest 9.0.2
+setuptools 82.0.1
+python3.12 NOT FOUND
+docker NOT FOUND
+psql NOT FOUND
+
+=== dependency-install.log (error excerpt) ===
+ERROR: Could not find a version that satisfies the requirement backtesting==0.6.5 (from versions: none)
+ERROR: No matching distribution found for backtesting==0.6.5
+
+=== patch-check.log (complete) ===
+Patch apply --check and exact production-file comparison: exit 0
+
+=== red.log (summary excerpt) ===
+=========================== short test summary info ============================
+FAILED tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[True-warmup-explorer-1] - AssertionError: assert Fault('Nonvalid signal row contains a decision') is None
+FAILED tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[True-warmup-explorer-2] - AssertionError: assert Fault('Nonvalid signal row contains a decision') is None
+FAILED tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[True-undefined_expression-explorer-1] - AssertionError: assert Fault('Nonvalid signal row contains a decision') is None
+FAILED tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[True-undefined_expression-explorer-2] - AssertionError: assert Fault('Nonvalid signal row contains a decision') is None
+FAILED tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[False-warmup-explorer-1] - AssertionError: assert Fault('Nonvalid signal row contains a decision') is None
+FAILED tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[False-warmup-explorer-2] - AssertionError: assert Fault('Nonvalid signal row contains a decision') is None
+FAILED tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[False-undefined_expression-explorer-1] - AssertionError: assert Fault('Nonvalid signal row contains a decision') is None
+FAILED tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[False-undefined_expression-explorer-2] - AssertionError: assert Fault('Nonvalid signal row contains a decision') is None
+8 failed, 33 passed in 0.17s
+
+=== full-final.log (summary excerpt) ===
+=========================== short test summary info ============================
+FAILED tests/contract/test_backend.py::test_spike - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_gold_exact_events_and_accounting - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_target_is_close_trigger_not_guaranteed_profit[11.5-pnl0] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_target_is_close_trigger_not_guaranteed_profit[9-pnl1] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_unknown_entry_known_exit_closes_existing_position - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_unknown_exit_does_not_close_position - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_last_bar_entry_has_no_fill - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_last_bar_exit_stays_open_and_marked - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_future_perturbation_preserves_completed_prefix_events - ModuleNotFoundError: No module named 'backtesting'
+10 failed, 53 passed in 0.27s
+
+=== integration-final.log (complete) ===
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/integration/test_database.py ______________
+ImportError while importing test module '/mnt/data/s3-work/services/backtest/tests/integration/test_database.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_database.py:4: in <module>
+    import psycopg
+E   ModuleNotFoundError: No module named 'psycopg'
+__________ ERROR collecting tests/integration/test_v03_live_replay.py __________
+ImportError while importing test module '/mnt/data/s3-work/services/backtest/tests/integration/test_v03_live_replay.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_v03_live_replay.py:16: in <module>
+    from backtest.adapters.postgres import db
+src/backtest/adapters/postgres.py:7: in <module>
+    from psycopg import connect
+E   ModuleNotFoundError: No module named 'psycopg'
+=========================== short test summary info ============================
+ERROR tests/integration/test_database.py
+ERROR tests/integration/test_v03_live_replay.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.16s
+
+Five intended integration cases (one baseline, four new) unexecuted; collection failed before skip conditions. No skipped cases reported in the completed unit/contract runs. Compatibility spike import failed separately. Root E2E, offline S1/S2 replay, live permission/atomicity/recovery tests, benchmark, Docker build and runtime checks not executed. Gates D and live F not accepted.
