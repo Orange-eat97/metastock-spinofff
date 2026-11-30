@@ -1,0 +1,17 @@
+{
+  "mode": "batch_screen",
+  "market_revision": "head_at_submission",
+  "as_of": "2026-11-27",
+  "tickers": ["IBM", "KO"],
+  "refresh": {
+    "provider": "yahoo",
+    "tickers": ["IBM", "KO"],
+    "mode": "refresh"
+  },
+  "strategy_version_ids": [
+    "00000000-0000-0000-0000-000000000001",
+    "00000000-0000-0000-0000-000000000002"
+  ],
+  "evaluate_screening": true,
+  "continue_on_independent_failure": true
+}

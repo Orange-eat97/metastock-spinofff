@@ -3,7 +3,7 @@ import time
 from contextlib import contextmanager
 from uuid import uuid4
 import httpx
-from .engine import canonical, digest, LIMIT, Pending, Failed
+from .engine import canonical, digest, LIMIT, Pending, Failed, EXPLORER_VERSIONS
 
 class HTTP:
     def __init__(self, urls, seconds=60, transport=None):
@@ -72,7 +72,7 @@ class Postgres:
     def dataset(self,rev): return self.one('SELECT revision,manifest_hash,quality_status,coverage,provenance FROM market_read.published_datasets_v1 WHERE revision=%s',(rev,),'DATASET_NOT_FOUND')
     def strategy(self,sid):
         row=self.one('SELECT strategy_version_id,strategy_hash,semantics_version FROM signal_read.strategy_versions_v1 WHERE strategy_version_id=%s',(sid,),'STRATEGY_NOT_FOUND')
-        if row['semantics_version']!='explorer-1': raise Failed('UNSUPPORTED_SEMANTICS')
+        if row['semantics_version'] not in EXPLORER_VERSIONS: raise Failed('UNSUPPORTED_SEMANTICS')
         return row
     def signal(self,sid): return self.one('SELECT signal_run_id,strategy_version_id,market_revision,universe,start_date,end_date,semantics_version,config_hash FROM signal_read.signal_runs_v1 WHERE signal_run_id=%s',(sid,),'SIGNAL_NOT_FOUND')
     def resolve_tickers(self,rev,tickers):
