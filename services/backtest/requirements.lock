@@ -1,0 +1,9 @@
+# Candidate direct dependency pins; not a resolved transitive lock.
+# Generate and verify a complete platform-specific lock before acceptance.
+backtesting==0.6.5
+pandas==2.2.3
+fastapi==0.115.12
+pydantic==2.11.3
+psycopg[binary]==3.2.6
+uvicorn==0.34.2
+pytest==8.3.5
