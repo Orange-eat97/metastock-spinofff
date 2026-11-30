@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s3\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\backtest
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+services\backtest\tests\integration\test_database.py::test_roles_and_public_schema PASSED [ 50%]
+services\backtest\tests\integration\test_v03_live_replay.py::test_runtime_no_upstream_mutation_or_schema_creation PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\unified-green\database-s3.xml -
+============================== 2 passed in 0.57s ==============================

@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s4\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\evaluation
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 18 items
+
+tests/unit/test_metrics.py::test_screening PASSED                        [  5%]
+tests/unit/test_metrics.py::test_backtest[equity0-trades0-0.02] PASSED   [ 11%]
+tests/unit/test_metrics.py::test_backtest[equity1-trades1-0] PASSED      [ 16%]
+tests/unit/test_metrics.py::test_backtest[equity2-trades2--0.05] PASSED  [ 22%]
+tests/unit/test_metrics.py::test_forward PASSED                          [ 27%]
+tests/unit/test_metrics.py::test_partial_and_open_position PASSED        [ 33%]
+tests/unit/test_metrics.py::test_empty_forward_aggregates PASSED         [ 38%]
+tests/contract/test_models.py::test_invalid_forward[kw0] PASSED          [ 44%]
+tests/contract/test_models.py::test_invalid_forward[kw1] PASSED          [ 50%]
+tests/contract/test_models.py::test_invalid_forward[kw2] PASSED          [ 55%]
+tests/contract/test_models.py::test_invalid_forward[kw3] PASSED          [ 61%]
+tests/contract/test_models.py::test_invalid_forward[kw4] PASSED          [ 66%]
+tests/contract/test_models.py::test_invalid_forward[kw5] PASSED          [ 72%]
+tests/contract/test_models.py::test_invalid_forward[kw6] PASSED          [ 77%]
+tests/contract/test_models.py::test_invalid_forward[kw7] PASSED          [ 83%]
+tests/contract/test_models.py::test_invalid_forward[kw8] PASSED          [ 88%]
+tests/contract/test_models.py::test_valid_command PASSED                 [ 94%]
+tests/contract/test_models.py::test_comparison PASSED                    [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\gate-a\resolved\v02-s4.xml -
+============================= 18 passed in 0.85s ==============================

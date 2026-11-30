@@ -1,0 +1,17 @@
+usage: python -m coordinator [-h] [--deadline DEADLINE]
+                             {refresh,screen,batch-screen,backtest,forward,research,register,import-fixture,inspect,resume}
+                             ...
+
+positional arguments:
+  {refresh,screen,batch-screen,backtest,forward,research,register,import-fixture,inspect,resume}
+    refresh             ingest and publish once (mode=refresh by default)
+    screen
+    batch-screen        screen stored Explorers on one pinned revision;
+                        optional one refresh
+    backtest
+    forward
+    research
+
+options:
+  -h, --help            show this help message and exit
+  --deadline DEADLINE

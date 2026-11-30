@@ -1,0 +1,1 @@
+{"service": "S4", "symbols": 500, "years": 1, "decision_sessions": 252, "horizons": [1, 5, 10, 20], "events": 504000, "seconds": 4.488, "events_per_second": 112290, "peak_rss_mib": 29.73}

@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-coordinator\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\coordinator
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+tests/test_engine.py::test_batch PASSED                                  [ 25%]
+tests/test_engine.py::test_lost_response_and_pinned_revision PASSED      [ 50%]
+tests/test_engine.py::test_independent_failure_retry PASSED              [ 75%]
+tests/test_engine.py::test_invalid PASSED                                [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\gate-a\resolved\v02-coordinator.xml -
+============================== 4 passed in 0.14s ==============================

@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s1\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\market-data
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 1 item
+
+tests/integration/test_v03_disposable.py::test_incremental_revision_and_replay PASSED [100%]
+
+============================== warnings summary ===============================
+tests/integration/test_v03_disposable.py::test_incremental_revision_and_replay
+  C:\GitHub\metastock-spinofff\.qa-venvs\v03-s1\Lib\site-packages\exchange_calendars\exchange_calendar.py:65: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    ONE_HOUR = pd.Timedelta("1h")
+
+tests/integration/test_v03_disposable.py::test_incremental_revision_and_replay
+tests/integration/test_v03_disposable.py::test_incremental_revision_and_replay
+tests/integration/test_v03_disposable.py::test_incremental_revision_and_replay
+tests/integration/test_v03_disposable.py::test_incremental_revision_and_replay
+tests/integration/test_v03_disposable.py::test_incremental_revision_and_replay
+  C:\GitHub\metastock-spinofff\.qa-venvs\v03-s1\Lib\site-packages\exchange_calendars\utils\pandas_utils.py:60: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    delta = pd.Timedelta(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\unified-final-resolved\disposable-s1.xml -
+======================== 1 passed, 6 warnings in 3.24s ========================

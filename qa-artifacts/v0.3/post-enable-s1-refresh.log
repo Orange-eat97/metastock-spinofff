@@ -1,0 +1,16 @@
+.........                                                                [100%]
+============================== warnings summary ===============================
+.qa-venvs\v03-s1\Lib\site-packages\exchange_calendars\exchange_calendar.py:65
+  C:\GitHub\metastock-spinofff\.qa-venvs\v03-s1\Lib\site-packages\exchange_calendars\exchange_calendar.py:65: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    ONE_HOUR = pd.Timedelta("1h")
+
+tests/test_refresh.py::test_missing_and_trailing_and_new_sessions
+tests/test_refresh.py::test_missing_and_trailing_and_new_sessions
+tests/test_refresh.py::test_missing_and_trailing_and_new_sessions
+tests/test_refresh.py::test_missing_and_trailing_and_new_sessions
+tests/test_refresh.py::test_missing_and_trailing_and_new_sessions
+  C:\GitHub\metastock-spinofff\.qa-venvs\v03-s1\Lib\site-packages\exchange_calendars\utils\pandas_utils.py:60: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    delta = pd.Timedelta(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 6 warnings in 6.22s

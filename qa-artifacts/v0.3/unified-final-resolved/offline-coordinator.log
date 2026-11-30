@@ -1,0 +1,58 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-coordinator\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\coordinator
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 47 items
+
+tests/test_engine.py::test_batch PASSED                                  [  2%]
+tests/test_engine.py::test_lost_response_and_pinned_revision PASSED      [  4%]
+tests/test_engine.py::test_independent_failure_retry PASSED              [  6%]
+tests/test_engine.py::test_invalid PASSED                                [  8%]
+tests/test_refresh_v03.py::test_refresh_defaults_only_mode_and_preserves_explicit_legacy_modes PASSED [ 10%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[None] PASSED     [ 12%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload1] PASSED [ 14%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload2] PASSED [ 17%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload3] PASSED [ 19%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload4] PASSED [ 21%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload5] PASSED [ 23%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload6] PASSED [ 25%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload7] PASSED [ 27%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload8] PASSED [ 29%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload9] PASSED [ 31%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload10] PASSED [ 34%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload11] PASSED [ 36%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload12] PASSED [ 38%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload13] PASSED [ 40%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload14] PASSED [ 42%]
+tests/test_refresh_v03.py::test_invalid_refresh_payload[payload15] PASSED [ 44%]
+tests/test_refresh_v03.py::test_incompatible_refresh_config[updates0] PASSED [ 46%]
+tests/test_refresh_v03.py::test_incompatible_refresh_config[updates1] PASSED [ 48%]
+tests/test_refresh_v03.py::test_incompatible_refresh_config[updates2] PASSED [ 51%]
+tests/test_refresh_v03.py::test_offline_fixture_unchanged_without_refresh_capability PASSED [ 53%]
+tests/test_refresh_v03.py::test_one_refresh_one_publish_shared_pinned_revision_and_warnings[7] PASSED [ 55%]
+tests/test_refresh_v03.py::test_one_refresh_one_publish_shared_pinned_revision_and_warnings[8] PASSED [ 57%]
+tests/test_refresh_v03.py::test_lost_response_keeps_attempt_key_and_recovers[ingestions] PASSED [ 59%]
+tests/test_refresh_v03.py::test_lost_response_keeps_attempt_key_and_recovers[publications] PASSED [ 61%]
+tests/test_refresh_v03.py::test_lost_response_keeps_attempt_key_and_recovers[screenings] PASSED [ 63%]
+tests/test_refresh_v03.py::test_register_lost_response_and_explorer2_passthrough PASSED [ 65%]
+tests/test_refresh_v03.py::test_unsupported_refresh_or_provider_no_submission[False-providers0-REFRESH_UNAVAILABLE] PASSED [ 68%]
+tests/test_refresh_v03.py::test_unsupported_refresh_or_provider_no_submission[True-providers1-UNSUPPORTED_PROVIDER] PASSED [ 70%]
+tests/test_refresh_v03.py::test_stale_parent_requires_new_experiment_not_hidden_repin PASSED [ 72%]
+tests/test_refresh_v03.py::test_partial_branch_failure_retry_preserves_successes[signals-blocked0] PASSED [ 74%]
+tests/test_refresh_v03.py::test_partial_branch_failure_retry_preserves_successes[screen-blocked1] PASSED [ 76%]
+tests/test_refresh_v03.py::test_version_capability_failure_isolated_and_nonretryable PASSED [ 78%]
+tests/test_refresh_v03.py::test_old_experiment_resumes_on_r1_after_new_batch_r2 PASSED [ 80%]
+tests/test_refresh_v03.py::test_real_http_adapter_uses_existing_envelope_and_by_key_contract PASSED [ 82%]
+tests/test_refresh_v03.py::test_published_strategy_adapter_accepts_both_versions_without_ast_access PASSED [ 85%]
+tests/test_refresh_v03.py::test_permanent_ingestion_failure_no_retry[HTTP_422] PASSED [ 87%]
+tests/test_refresh_v03.py::test_permanent_ingestion_failure_no_retry[PROVIDER_UNAVAILABLE] PASSED [ 89%]
+tests/test_refresh_v03.py::test_permanent_ingestion_failure_no_retry[PROVIDER_SCHEMA] PASSED [ 91%]
+tests/test_refresh_v03.py::test_permanent_ingestion_failure_no_retry[ACTION_RECONCILIATION_REQUIRED] PASSED [ 93%]
+tests/test_refresh_v03.py::test_permanent_ingestion_failure_no_retry[INVALID_RANGE] PASSED [ 95%]
+tests/test_refresh_v03.py::test_pending_then_poll_preserves_job_and_summary PASSED [ 97%]
+tests/test_refresh_v03.py::test_single_research_all_packs_retains_one_signal_run PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\unified-final-resolved\offline-coordinator.xml -
+============================= 47 passed in 0.39s ==============================

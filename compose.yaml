@@ -42,6 +42,8 @@ services:
   market-data:
     build:
       context: ./services/market-data
+      args:
+        MARKET_INSTALL_YAHOO: ${MARKET_INSTALL_YAHOO:-false}
     depends_on:
       migrate:
         condition: service_completed_successfully

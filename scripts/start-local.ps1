@@ -1,6 +1,8 @@
 [CmdletBinding()]
 param(
-    [int]$TimeoutSeconds = 240
+    [int]$TimeoutSeconds = 240,
+    [string]$ProjectName = 'metastock-quant-engine-v03',
+    [switch]$EnableYahoo
 )
 
 $ErrorActionPreference = 'Stop'
@@ -25,7 +27,9 @@ if (-not (Test-Path -LiteralPath $envFile)) {
 docker version | Out-Null
 Push-Location $repoRoot
 try {
-    docker compose up --build -d
+    $savedYahoo = [Environment]::GetEnvironmentVariable('MARKET_INSTALL_YAHOO', 'Process')
+    [Environment]::SetEnvironmentVariable('MARKET_INSTALL_YAHOO', $(if ($EnableYahoo) { 'true' } else { 'false' }), 'Process')
+    docker compose --project-name $ProjectName up --build -d
     if ($LASTEXITCODE -ne 0) { throw 'docker compose up failed' }
     $deadline = [DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
     $urls = 8001..8004 | ForEach-Object { "http://127.0.0.1:$_/health/ready" }
@@ -39,12 +43,14 @@ try {
         Start-Sleep -Seconds 2
     } while ([DateTime]::UtcNow -lt $deadline)
     if (-not $ready) {
-        docker compose ps
+        docker compose --project-name $ProjectName ps
         throw 'Services did not become ready before the timeout.'
     }
-    Write-Host 'Quant research services are ready on localhost ports 8001-8004.'
+    $providerMode = if ($EnableYahoo) { 'with the optional Yahoo provider' } else { 'with offline providers only' }
+    Write-Host "Quant research services are ready on localhost ports 8001-8004 ($providerMode)."
 }
 finally {
+    [Environment]::SetEnvironmentVariable('MARKET_INSTALL_YAHOO', $savedYahoo, 'Process')
     Pop-Location
 }
 

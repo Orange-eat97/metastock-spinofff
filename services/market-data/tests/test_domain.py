@@ -2,7 +2,7 @@ from datetime import datetime,timezone
 import pytest
 from market_data.domain import bar, identity, sessions, Fault, safe_file
 from market_data.staging import stage
-from market_data.providers import FIXTURE
+from market_data.providers import FIXTURE,V03_FIXTURE,V03_DATES,TRUSTED_V03_FIXTURES
 
 def test_calendar():
     s=sessions('XNYS','2024-07-01','2024-07-05',datetime(2024,7,6,tzinfo=timezone.utc))
@@ -27,3 +27,10 @@ def test_path(tmp_path):
     (tmp_path/'ok.csv').write_text('x')
     assert safe_file(tmp_path,'ok.csv').name=='ok.csv'
     with pytest.raises(Fault): safe_file(tmp_path,'../bad.csv')
+
+def test_expanded_fixture_is_separate_and_deterministic():
+    assert len(FIXTURE)==3 and {r['ticker'] for r in FIXTURE}=={'GOLD'}
+    assert len(V03_DATES)==20 and '2024-07-04' not in V03_DATES
+    counts={ticker:sum(r['ticker']==ticker for r in V03_FIXTURE) for ticker in {r['ticker'] for r in V03_FIXTURE}}
+    assert counts=={'V03PASS':20,'V03REJECT':20,'V03ZERO':20,'V03UNKNOWN':20,'V03GAP':19}
+    assert TRUSTED_V03_FIXTURES=={'V03PASS','V03REJECT','V03ZERO','V03GAP'}

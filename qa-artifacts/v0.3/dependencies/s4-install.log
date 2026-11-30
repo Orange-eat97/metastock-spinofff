@@ -1,0 +1,103 @@
+Collecting annotated-doc==0.0.4 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 2))
+  Using cached annotated_doc-0.0.4-py3-none-any.whl.metadata (6.6 kB)
+Collecting annotated-types==0.8.0 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 3))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.13.0 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 4))
+  Using cached anyio-4.13.0-py3-none-any.whl.metadata (4.5 kB)
+Collecting click==8.1.8 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 5))
+  Using cached click-8.1.8-py3-none-any.whl.metadata (2.3 kB)
+Collecting fastapi==0.128.2 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 6))
+  Using cached fastapi-0.128.2-py3-none-any.whl.metadata (30 kB)
+Collecting h11==0.16.0 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 7))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting idna==3.17 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 8))
+  Using cached idna-3.17-py3-none-any.whl.metadata (6.4 kB)
+Collecting numpy==2.3.5 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 9))
+  Using cached numpy-2.3.5-cp312-cp312-win_amd64.whl.metadata (60 kB)
+Collecting psycopg==3.2.10 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 10))
+  Using cached psycopg-3.2.10-py3-none-any.whl.metadata (4.6 kB)
+Collecting psycopg-binary==3.2.10 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 11))
+  Using cached psycopg_binary-3.2.10-cp312-cp312-win_amd64.whl.metadata (3.0 kB)
+Collecting pydantic==2.13.5 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 12))
+  Using cached pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+Collecting pydantic-core==2.46.5 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 13))
+  Using cached pydantic_core-2.46.5-cp312-cp312-win_amd64.whl.metadata (6.7 kB)
+Collecting starlette==0.50.0 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 14))
+  Using cached starlette-0.50.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting typing-extensions==4.16.0 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 15))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection==0.4.4 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 16))
+  Using cached typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+Collecting uvicorn==0.48.0 (from -r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 17))
+  Using cached uvicorn-0.48.0-py3-none-any.whl.metadata (6.7 kB)
+Collecting certifi==2026.5.20 (from -r services/evaluation/requirements-test.lock (line 2))
+  Using cached certifi-2026.5.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.0.9 (from -r services/evaluation/requirements-test.lock (line 3))
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting httpx==0.28.1 (from -r services/evaluation/requirements-test.lock (line 4))
+  Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting iniconfig==2.3.0 (from -r services/evaluation/requirements-test.lock (line 5))
+  Using cached iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting packaging==25.0 (from -r services/evaluation/requirements-test.lock (line 6))
+  Using cached packaging-25.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting pluggy==1.6.0 (from -r services/evaluation/requirements-test.lock (line 7))
+  Using cached pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments==2.20.0 (from -r services/evaluation/requirements-test.lock (line 8))
+  Using cached pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting pytest==9.0.2 (from -r services/evaluation/requirements-test.lock (line 9))
+  Using cached pytest-9.0.2-py3-none-any.whl.metadata (7.6 kB)
+Collecting colorama (from click==8.1.8->-r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 5))
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting tzdata (from psycopg==3.2.10->-r C:\GitHub\metastock-spinofff\services\evaluation\requirements.lock (line 10))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Using cached annotated_doc-0.0.4-py3-none-any.whl (5.3 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached anyio-4.13.0-py3-none-any.whl (114 kB)
+Using cached click-8.1.8-py3-none-any.whl (98 kB)
+Using cached fastapi-0.128.2-py3-none-any.whl (104 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached idna-3.17-py3-none-any.whl (65 kB)
+Using cached numpy-2.3.5-cp312-cp312-win_amd64.whl (12.8 MB)
+Using cached psycopg-3.2.10-py3-none-any.whl (206 kB)
+Using cached psycopg_binary-3.2.10-cp312-cp312-win_amd64.whl (2.9 MB)
+Using cached pydantic-2.13.5-py3-none-any.whl (472 kB)
+Using cached pydantic_core-2.46.5-cp312-cp312-win_amd64.whl (2.0 MB)
+Using cached starlette-0.50.0-py3-none-any.whl (74 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+Using cached uvicorn-0.48.0-py3-none-any.whl (71 kB)
+Using cached certifi-2026.5.20-py3-none-any.whl (134 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+Using cached iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Using cached packaging-25.0-py3-none-any.whl (66 kB)
+Using cached pluggy-1.6.0-py3-none-any.whl (20 kB)
+Using cached pygments-2.20.0-py3-none-any.whl (1.2 MB)
+Using cached pytest-9.0.2-py3-none-any.whl (374 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, typing-extensions, pygments, psycopg-binary, pluggy, packaging, numpy, iniconfig, idna, h11, colorama, certifi, annotated-types, annotated-doc, typing-inspection, pytest, pydantic-core, psycopg, httpcore, click, anyio, uvicorn, starlette, pydantic, httpx, fastapi
+Successfully installed annotated-doc-0.0.4 annotated-types-0.8.0 anyio-4.13.0 certifi-2026.5.20 click-8.1.8 colorama-0.4.6 fastapi-0.128.2 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.17 iniconfig-2.3.0 numpy-2.3.5 packaging-25.0 pluggy-1.6.0 psycopg-3.2.10 psycopg-binary-3.2.10 pydantic-2.13.5 pydantic-core-2.46.5 pygments-2.20.0 pytest-9.0.2 starlette-0.50.0 typing-extensions-4.16.0 typing-inspection-0.4.4 tzdata-2026.6 uvicorn-0.48.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: C:\GitHub\metastock-spinofff\.qa-venvs\v03-s4\Scripts\python.exe -m pip install --upgrade pip
+Obtaining file:///C:/GitHub/metastock-spinofff/services/evaluation
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: quant-evaluation-service
+  Building editable for quant-evaluation-service (pyproject.toml): started
+  Building editable for quant-evaluation-service (pyproject.toml): finished with status 'done'
+  Created wheel for quant-evaluation-service: filename=quant_evaluation_service-0.2.0-0.editable-py3-none-any.whl size=1529 sha256=13fc0e43222bc34a7289f942a19c43ff0e6e26dd0514adbb24161d3e0b533cfe
+  Stored in directory: C:\Users\User\AppData\Local\Temp\pip-ephem-wheel-cache-fcpfya4v\wheels\85\cd\0d\e0d573bda9a19335e899207f8daf50ce9e8b94488e6e4614e1
+Successfully built quant-evaluation-service
+Installing collected packages: quant-evaluation-service
+Successfully installed quant-evaluation-service-0.2.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: C:\GitHub\metastock-spinofff\.qa-venvs\v03-s4\Scripts\python.exe -m pip install --upgrade pip

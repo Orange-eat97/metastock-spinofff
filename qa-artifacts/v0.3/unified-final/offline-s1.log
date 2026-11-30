@@ -1,0 +1,54 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s1\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\market-data
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 29 items
+
+tests/test_domain.py::test_calendar PASSED                               [  3%]
+tests/test_domain.py::test_duplicates_and_quality PASSED                 [  6%]
+tests/test_domain.py::test_invalid[patch0] PASSED                        [ 10%]
+tests/test_domain.py::test_invalid[patch1] PASSED                        [ 13%]
+tests/test_domain.py::test_invalid[patch2] PASSED                        [ 17%]
+tests/test_domain.py::test_invalid[patch3] PASSED                        [ 20%]
+tests/test_domain.py::test_path PASSED                                   [ 24%]
+tests/test_refresh.py::test_refresh_capability_enabled_after_acceptance PASSED [ 27%]
+tests/test_refresh.py::test_missing_and_trailing_and_new_sessions PASSED [ 31%]
+tests/test_refresh.py::test_explicit_bounds_and_new_ticker PASSED        [ 34%]
+tests/test_refresh.py::test_clock_boundary_and_default_replay PASSED     [ 37%]
+tests/test_refresh.py::test_dst_and_holiday PASSED                       [ 41%]
+tests/test_refresh.py::test_execute_frozen_ranges PASSED                 [ 44%]
+tests/test_refresh.py::test_fixture_unchanged_and_missing_ticker PASSED  [ 48%]
+tests/test_refresh.py::test_mixed_source_refused PASSED                  [ 51%]
+tests/test_refresh.py::test_yahoo_requires_overlap_and_reconciles_old_anchor_after_long_gap PASSED [ 55%]
+tests/test_yahoo_mock.py::test_flags_inclusive_range_basis PASSED        [ 58%]
+tests/test_yahoo_mock.py::test_refusals[data0-None-PROVIDER_NO_DATA] PASSED [ 62%]
+tests/test_yahoo_mock.py::test_refusals[data1-None-PROVIDER_PARTIAL] PASSED [ 65%]
+tests/test_yahoo_mock.py::test_refusals[data2-None-PROVIDER_SCHEMA] PASSED [ 68%]
+tests/test_yahoo_mock.py::test_refusals[data3-None-ACTION_RECONCILIATION_REQUIRED] PASSED [ 72%]
+tests/test_yahoo_mock.py::test_refusals[data4-None-ACTION_RECONCILIATION_REQUIRED] PASSED [ 75%]
+tests/test_yahoo_mock.py::test_refusals[data5-None-PROVIDER_SCHEMA] PASSED [ 79%]
+tests/test_yahoo_mock.py::test_refusals[None-meta6-UNSUPPORTED_IDENTITY] PASSED [ 82%]
+tests/test_yahoo_mock.py::test_refusals[None-meta7-UNSUPPORTED_IDENTITY] PASSED [ 86%]
+tests/test_yahoo_mock.py::test_refusals[None-meta8-UNSUPPORTED_IDENTITY] PASSED [ 89%]
+tests/test_yahoo_mock.py::test_refusals[data9-None-INVALID_SESSION] PASSED [ 93%]
+tests/test_yahoo_mock.py::test_refusals[data10-None-PROVIDER_SCHEMA] PASSED [ 96%]
+tests/test_yahoo_mock.py::test_retry_transient_and_rate_limit PASSED     [100%]
+
+============================== warnings summary ===============================
+..\..\.qa-venvs\v03-s1\Lib\site-packages\exchange_calendars\exchange_calendar.py:65
+  C:\GitHub\metastock-spinofff\.qa-venvs\v03-s1\Lib\site-packages\exchange_calendars\exchange_calendar.py:65: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    ONE_HOUR = pd.Timedelta("1h")
+
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+  C:\GitHub\metastock-spinofff\.qa-venvs\v03-s1\Lib\site-packages\exchange_calendars\utils\pandas_utils.py:60: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    delta = pd.Timedelta(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\unified-final\offline-s1.xml -
+======================= 29 passed, 6 warnings in 4.20s ========================

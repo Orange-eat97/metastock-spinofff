@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.1, pluggy-1.6.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s2\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\signal
+configfile: pyproject.toml
+plugins: anyio-4.9.0
+collecting ... collected 2 items
+
+tests/integration/test_postgres.py::test_durable_workflow PASSED         [ 50%]
+tests/integration/test_v03_replay.py::test_mixed_versions_after_worker_restart PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\unified-green\disposable-s2.xml -
+============================== 2 passed in 4.11s ==============================

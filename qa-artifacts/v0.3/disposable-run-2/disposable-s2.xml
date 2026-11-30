@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.683" timestamp="2026-11-30T23:36:53.305128+08:00" hostname="jamesChiLaptop"><testcase classname="tests.integration.test_postgres" name="test_durable_workflow" time="0.083"><failure message="AssertionError: assert ('signal_runt...nal_v03_test') == ('signal_runt...'signal_test')&#10;  &#10;  At index 1 diff: 'signal_v03_test' != 'signal_test'&#10;  &#10;  Full diff:&#10;    (&#10;        'signal_runtime',&#10;  -     'signal_test',...&#10;  &#10;  ...Full output truncated (3 lines hidden), use '-vv' to show">def test_durable_workflow():
+        with psycopg.connect(DSN,autocommit=True) as conn:
+&gt;           assert conn.execute("SELECT current_user,current_database()").fetchone()==("signal_runtime","signal_test")
+E           AssertionError: assert ('signal_runt...nal_v03_test') == ('signal_runt...'signal_test')
+E             
+E             At index 1 diff: 'signal_v03_test' != 'signal_test'
+E             
+E             Full diff:
+E               (
+E                   'signal_runtime',
+E             -     'signal_test',...
+E             
+E             ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests\integration\test_postgres.py:18: AssertionError</failure></testcase><testcase classname="tests.integration.test_v03_replay" name="test_mixed_versions_after_worker_restart" time="0.047"><failure message="AssertionError: assert ('signal_runt...nal_v03_test') == ('signal_runt...'signal_test')&#10;  &#10;  At index 1 diff: 'signal_v03_test' != 'signal_test'&#10;  &#10;  Full diff:&#10;    (&#10;        'signal_runtime',&#10;  -     'signal_test',...&#10;  &#10;  ...Full output truncated (3 lines hidden), use '-vv' to show">def test_mixed_versions_after_worker_restart():
+        with psycopg.connect(DSN,autocommit=True) as conn:
+&gt;           assert conn.execute('SELECT current_user,current_database()').fetchone()==('signal_runtime','signal_test')
+E           AssertionError: assert ('signal_runt...nal_v03_test') == ('signal_runt...'signal_test')
+E             
+E             At index 1 diff: 'signal_v03_test' != 'signal_test'
+E             
+E             Full diff:
+E               (
+E                   'signal_runtime',
+E             -     'signal_test',...
+E             
+E             ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests\integration\test_v03_replay.py:24: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s4\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\evaluation
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 5 items
+
+tests/integration/test_postgres.py::test_end_to_end_and_replay PASSED    [ 20%]
+tests/integration/test_postgres.py::test_private_staging_and_orphan_recovery PASSED [ 40%]
+tests/integration/test_postgres.py::test_v03_explorer_revision_replay_and_sql_numpy_parity PASSED [ 60%]
+tests/integration/test_postgres.py::test_v03_sql_numpy_multisymbol_quantiles PASSED [ 80%]
+tests/integration/test_postgres.py::test_v03_producer_eligibility_and_screening_denominators PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\disposable-run-resolved\disposable-s4.xml -
+============================= 5 passed in 10.79s ==============================

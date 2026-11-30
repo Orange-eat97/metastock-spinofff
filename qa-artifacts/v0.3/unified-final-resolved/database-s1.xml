@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="2.884" timestamp="2026-11-30T23:54:46.061945+08:00" hostname="jamesChiLaptop"><testcase classname="tests.integration.test_postgres" name="test_fixture_publication_replay_and_permissions" time="1.484"><failure message="assert 2 == ((1))">def test_fixture_publication_replay_and_permissions():
+        with httpx.Client(base_url=BASE, timeout=10, trust_env=False) as client:
+            assert client.get("/health/ready").status_code == 200
+            current = client.get("/v1/datasets/head")
+            parent = None if current.status_code == 404 else current.json()["revision"]
+            payload = {
+                "provider": "fixture",
+                "tickers": ["GOLD"],
+                "start_date": "2024-07-01",
+                "end_date": "2024-07-03",
+                "mode": "backfill",
+            }
+            key = str(uuid4())
+            envelope, ingest = submit(client, "ingestions", payload, key)
+            replay = client.post("/v1/ingestions", json=envelope)
+            assert replay.status_code == 200
+            assert replay.json()["run_id"] == ingest["run_id"]
+            conflict = {**envelope, "payload": {**payload, "tickers": ["SILVER"]}}
+            assert client.post("/v1/ingestions", json=conflict).status_code == 409
+    
+            _, publication = submit(
+                client,
+                "publications",
+                {
+                    "ingest_run_ids": [ingest["result_ids"]["ingest_run_id"]],
+                    "expected_parent_revision": parent,
+                    "allow_partial": False,
+                },
+            )
+            revision = publication["result_ids"]["market_revision"]
+&gt;           assert revision == (parent or 1)
+E           assert 2 == ((1))
+
+services\market-data\tests\integration\test_postgres.py:77: AssertionError</failure></testcase><testcase classname="tests.integration.test_v03_live" name="test_gold_refresh_noop" time="1.052" /></testsuite></testsuites>

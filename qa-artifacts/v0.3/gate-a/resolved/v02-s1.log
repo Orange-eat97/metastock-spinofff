@@ -1,0 +1,32 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s1\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\market-data
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 7 items
+
+tests/test_domain.py::test_calendar PASSED                               [ 14%]
+tests/test_domain.py::test_duplicates_and_quality PASSED                 [ 28%]
+tests/test_domain.py::test_invalid[patch0] PASSED                        [ 42%]
+tests/test_domain.py::test_invalid[patch1] PASSED                        [ 57%]
+tests/test_domain.py::test_invalid[patch2] PASSED                        [ 71%]
+tests/test_domain.py::test_invalid[patch3] PASSED                        [ 85%]
+tests/test_domain.py::test_path PASSED                                   [100%]
+
+============================== warnings summary ===============================
+..\..\.qa-venvs\v03-s1\Lib\site-packages\exchange_calendars\exchange_calendar.py:65
+  C:\GitHub\metastock-spinofff\.qa-venvs\v03-s1\Lib\site-packages\exchange_calendars\exchange_calendar.py:65: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    ONE_HOUR = pd.Timedelta("1h")
+
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+  C:\GitHub\metastock-spinofff\.qa-venvs\v03-s1\Lib\site-packages\exchange_calendars\utils\pandas_utils.py:60: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    delta = pd.Timedelta(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\gate-a\resolved\v02-s1.xml -
+======================== 7 passed, 6 warnings in 1.50s ========================

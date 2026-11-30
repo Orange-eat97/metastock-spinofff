@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.1, pluggy-1.6.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s2\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\signal
+configfile: pyproject.toml
+plugins: anyio-4.9.0
+collecting ... collected 2 items
+
+tests/integration/test_postgres.py::test_durable_workflow FAILED         [ 50%]
+tests/integration/test_v03_replay.py::test_mixed_versions_after_worker_restart FAILED [100%]
+
+================================== FAILURES ===================================
+____________________________ test_durable_workflow ____________________________
+
+    def test_durable_workflow():
+        with psycopg.connect(DSN,autocommit=True) as conn:
+>           assert conn.execute("SELECT current_user,current_database()").fetchone()==("signal_runtime","signal_test")
+E           AssertionError: assert ('signal_runt...nal_v03_test') == ('signal_runt...'signal_test')
+E             
+E             At index 1 diff: 'signal_v03_test' != 'signal_test'
+E             
+E             Full diff:
+E               (
+E                   'signal_runtime',
+E             -     'signal_test',...
+E             
+E             ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests\integration\test_postgres.py:18: AssertionError
+__________________ test_mixed_versions_after_worker_restart ___________________
+
+    def test_mixed_versions_after_worker_restart():
+        with psycopg.connect(DSN,autocommit=True) as conn:
+>           assert conn.execute('SELECT current_user,current_database()').fetchone()==('signal_runtime','signal_test')
+E           AssertionError: assert ('signal_runt...nal_v03_test') == ('signal_runt...'signal_test')
+E             
+E             At index 1 diff: 'signal_v03_test' != 'signal_test'
+E             
+E             Full diff:
+E               (
+E                   'signal_runtime',
+E             -     'signal_test',...
+E             
+E             ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests\integration\test_v03_replay.py:24: AssertionError
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\disposable-run-2\disposable-s2.xml -
+=========================== short test summary info ===========================
+FAILED tests/integration/test_postgres.py::test_durable_workflow - AssertionE...
+FAILED tests/integration/test_v03_replay.py::test_mixed_versions_after_worker_restart
+============================== 2 failed in 0.74s ==============================

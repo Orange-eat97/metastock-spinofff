@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s3\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\backtest
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 11 items
+
+tests/unit/test_execution.py::test_hash PASSED                           [  9%]
+tests/unit/test_execution.py::test_options PASSED                        [ 18%]
+tests/unit/test_execution.py::test_round_half_even PASSED                [ 27%]
+tests/unit/test_quality.py::test_valid PASSED                            [ 36%]
+tests/unit/test_quality.py::test_ineligible[c0-a0-b0-ACTION_COVERAGE_UNKNOWN] PASSED [ 45%]
+tests/unit/test_quality.py::test_ineligible[c1-a1-b1-CORPORATE_ACTION] PASSED [ 54%]
+tests/unit/test_quality.py::test_ineligible[c2-a2-b2-UNSUPPORTED_PRICE_BASIS] PASSED [ 63%]
+tests/unit/test_quality.py::test_ineligible[c3-a3-b3-MISSING_SESSION] PASSED [ 72%]
+tests/unit/test_quality.py::test_ineligible[c4-a4-b4-ZERO_VOLUME_UNSUPPORTED] PASSED [ 81%]
+tests/contract/test_backend.py::test_spike PASSED                        [ 90%]
+tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity PASSED [100%]
+
+============================== warnings summary ===============================
+tests/contract/test_backend.py::test_spike
+tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity
+tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity
+  C:\GitHub\metastock-spinofff\services\backtest\src\backtest\adapters\backtesting_py.py:128: UserWarning: Some trades remain open at the end of backtest. Use `Backtest(..., finalize_trades=True)` to close them and include them in stats.
+    margin=1,trade_on_close=False,hedging=False,exclusive_orders=False,finalize_trades=False).run()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\gate-a\resolved\v02-s3.xml -
+======================= 11 passed, 3 warnings in 2.17s ========================

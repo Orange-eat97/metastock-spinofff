@@ -1,0 +1,52 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-root\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\market-data
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+services\market-data\tests\integration\test_postgres.py::test_fixture_publication_replay_and_permissions FAILED [ 50%]
+services\market-data\tests\integration\test_v03_live.py::test_gold_refresh_noop PASSED [100%]
+
+================================== FAILURES ===================================
+_______________ test_fixture_publication_replay_and_permissions _______________
+
+    def test_fixture_publication_replay_and_permissions():
+        with httpx.Client(base_url=BASE, timeout=10, trust_env=False) as client:
+            assert client.get("/health/ready").status_code == 200
+            current = client.get("/v1/datasets/head")
+            parent = None if current.status_code == 404 else current.json()["revision"]
+            payload = {
+                "provider": "fixture",
+                "tickers": ["GOLD"],
+                "start_date": "2024-07-01",
+                "end_date": "2024-07-03",
+                "mode": "backfill",
+            }
+            key = str(uuid4())
+            envelope, ingest = submit(client, "ingestions", payload, key)
+            replay = client.post("/v1/ingestions", json=envelope)
+            assert replay.status_code == 200
+            assert replay.json()["run_id"] == ingest["run_id"]
+            conflict = {**envelope, "payload": {**payload, "tickers": ["SILVER"]}}
+            assert client.post("/v1/ingestions", json=conflict).status_code == 409
+    
+            _, publication = submit(
+                client,
+                "publications",
+                {
+                    "ingest_run_ids": [ingest["result_ids"]["ingest_run_id"]],
+                    "expected_parent_revision": parent,
+                    "allow_partial": False,
+                },
+            )
+            revision = publication["result_ids"]["market_revision"]
+>           assert revision == (parent or 1)
+E           assert 2 == ((1))
+
+services\market-data\tests\integration\test_postgres.py:77: AssertionError
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\unified-final-resolved\database-s1.xml -
+=========================== short test summary info ===========================
+FAILED services\market-data\tests\integration\test_postgres.py::test_fixture_publication_replay_and_permissions
+========================= 1 failed, 1 passed in 3.00s =========================

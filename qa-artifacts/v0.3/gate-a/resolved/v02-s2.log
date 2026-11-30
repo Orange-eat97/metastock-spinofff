@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.1, pluggy-1.6.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s2\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\signal
+configfile: pyproject.toml
+plugins: anyio-4.9.0
+collecting ... collected 13 items
+
+tests/unit/test_expressions.py::test_invalid[node0] PASSED               [  7%]
+tests/unit/test_expressions.py::test_invalid[node1] PASSED               [ 15%]
+tests/unit/test_expressions.py::test_invalid[node2] PASSED               [ 23%]
+tests/unit/test_expressions.py::test_invalid[node3] PASSED               [ 30%]
+tests/unit/test_expressions.py::test_invalid[node4] PASSED               [ 38%]
+tests/unit/test_expressions.py::test_strict_unknown_and_selected_branch PASSED [ 46%]
+tests/unit/test_expressions.py::test_cross_lag_and_gaps PASSED           [ 53%]
+tests/unit/test_expressions.py::test_prefix PASSED                       [ 61%]
+tests/unit/test_expressions.py::test_screen_exact PASSED                 [ 69%]
+tests/unit/test_expressions.py::test_missing_and_warmup PASSED           [ 76%]
+tests/unit/test_talib.py::test_frozen_golden PASSED                      [ 84%]
+tests/unit/test_talib.py::test_gap_parity_and_prefix PASSED              [ 92%]
+tests/contract/test_http.py::test_http PASSED                            [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\gate-a\resolved\v02-s2.xml -
+============================= 13 passed in 0.99s ==============================

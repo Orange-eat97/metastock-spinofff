@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\GitHub\metastock-spinofff\services\evaluation\tests\benchmarks\forward_kernel.py", line 37, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "C:\GitHub\metastock-spinofff\services\evaluation\tests\benchmarks\forward_kernel.py", line 36, in main
+    print(json.dumps(dict(symbols=args.symbols,decision_sessions=60,horizons=horizons,events=count,seconds=round(seconds,3),events_per_second=round(count/seconds),peak_rss_mib=round(peak_rss_mib(),2))))
+                                                                                                                                                                                      ^^^^^^^^^^^^^^
+  File "C:\GitHub\metastock-spinofff\services\evaluation\tests\benchmarks\forward_kernel.py", line 19, in peak_rss_mib
+    raise OSError('GetProcessMemoryInfo failed')
+OSError: GetProcessMemoryInfo failed

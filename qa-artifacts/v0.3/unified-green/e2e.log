@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-root\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+tests/e2e/test_coordinator_workflow.py::test_coordinator_research_recovery_and_pinned_batch PASSED [ 25%]
+tests/e2e/test_golden_pipeline.py::test_actual_golden_pipeline PASSED    [ 50%]
+tests/e2e/test_v03_expanded_fixture.py::test_expanded_fixture_actual_services_and_eligibility PASSED [ 75%]
+tests/e2e/test_v03_refresh_batch.py::test_live_refresh_batch_mixed_versions_pinning_and_recovery PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\unified-green\e2e.xml -
+============================= 4 passed in 20.90s ==============================

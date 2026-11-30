@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.205" timestamp="2026-11-30T23:48:58.975209+08:00" hostname="jamesChiLaptop"><testcase classname="tests.e2e.test_v03_expanded_fixture" name="test_expanded_fixture_actual_services_and_eligibility" time="3.583"><failure message="AssertionError: {&quot;code&quot;:&quot;INVALID_REQUEST&quot;,&quot;message&quot;:&quot;Request does not satisfy schema&quot;,&quot;details&quot;:{}}&#10;assert 422 in (200, 202)&#10; +  where 422 = &lt;Response [422 Unprocessable Entity]&gt;.status_code">def test_expanded_fixture_actual_services_and_eligibility():
+        clients={name:httpx.Client(base_url=url,timeout=15,trust_env=False) for name,url in URLS.items()}
+        try:
+            parent=clients['market'].get('/v1/datasets/head').json()['revision']
+            ingest=submit(clients['market'],'ingestions',{'provider':'fixture','tickers':TICKERS,
+                'start_date':'2024-07-01','end_date':'2024-07-29','mode':'backfill'})
+            publication=submit(clients['market'],'publications',{'ingest_run_ids':[ingest['result_ids']['ingest_run_id']],
+                'expected_parent_revision':parent,'allow_partial':False})
+            revision=publication['result_ids']['market_revision']
+            assert revision in (parent,parent+1)
+            instruments=clients['market'].get('/v1/instruments',params={'revision':revision,'limit':100}).json()['items']
+            ids={row['ticker']:row['instrument_id'] for row in instruments if row['ticker'] in TICKERS}
+            assert set(ids)==set(TICKERS)
+    
+            sma={'call':'sma','args':[{'field':'close'},{'literal':5}]}
+            above={'call':'gt','args':[{'field':'close'},sma]}
+            strategy={'name':'v03-expanded-nested','semantics_version':'explorer-2',
+                'entry':{'call':'and','args':[above,{'call':'recent_event','args':[above,{'literal':5}]}]},
+                'exit':None,'outputs':{'sma5':sma}}
+            registered=submit(clients['signal'],'strategies',strategy)
+            signals=submit(clients['signal'],'signals',{'strategy_version_id':registered['result_ids']['strategy_version_id'],
+                'market_revision':revision,'instrument_ids':sorted(ids.values()),'start_date':'2024-07-01',
+                'end_date':'2024-07-29','diagnostics':True})
+            signal_run=signals['result_ids']['signal_run_id']
+            screening=submit(clients['signal'],'screenings',{'signal_run_id':signal_run,'as_of':'2024-07-29'})
+            screening_run=screening['result_ids']['screening_run_id']
+    
+            execution={'mode':'independent_long','initial_cash':'1000','quantity':10,'target_return':None,
+                'use_exit_signal':True,'max_holding_sessions':None,'commission_fixed':'0','commission_rate':'0',
+                'slippage_bps':'0','fill_policy':'next_session_open','end_policy':'mark_to_market'}
+&gt;           backtest=submit(clients['backtest'],'backtests',{'signal_run_id':signal_run,'market_revision':revision,
+                'start_date':'2024-07-01','end_date':'2024-07-29','execution':execution})
+
+tests\e2e\test_v03_expanded_fixture.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;httpx.Client object at 0x00000180B1744620&gt;, operation = 'backtests'
+payload = {'end_date': '2024-07-29', 'execution': {'commission_fixed': '0', 'commission_rate': '0', 'end_policy': 'mark_to_marke...policy': 'next_session_open', ...}, 'market_revision': 2, 'signal_run_id': 'cb3c4915-7fbf-47b2-b2c6-f43c810bd30d', ...}
+
+    def submit(client,operation,payload):
+        body={'request_id':str(uuid4()),'idempotency_key':str(uuid4()),'payload':payload}
+        response=client.post('/v1/'+operation,json=body)
+&gt;       assert response.status_code in (200,202),response.text
+E       AssertionError: {"code":"INVALID_REQUEST","message":"Request does not satisfy schema","details":{}}
+E       assert 422 in (200, 202)
+E        +  where 422 = &lt;Response [422 Unprocessable Entity]&gt;.status_code
+
+tests\e2e\test_v03_expanded_fixture.py:21: AssertionError</failure></testcase></testsuite></testsuites>

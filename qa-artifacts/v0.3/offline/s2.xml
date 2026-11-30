@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="106" time="1.815" timestamp="2026-11-30T23:26:08.681297+08:00" hostname="jamesChiLaptop"><testcase classname="tests.unit.test_expressions" name="test_invalid[node0]" time="0.002" /><testcase classname="tests.unit.test_expressions" name="test_invalid[node1]" time="0.002" /><testcase classname="tests.unit.test_expressions" name="test_invalid[node2]" time="0.002" /><testcase classname="tests.unit.test_expressions" name="test_invalid[node3]" time="0.002" /><testcase classname="tests.unit.test_expressions" name="test_invalid[node4]" time="0.001" /><testcase classname="tests.unit.test_expressions" name="test_strict_unknown_and_selected_branch" time="0.120" /><testcase classname="tests.unit.test_expressions" name="test_cross_lag_and_gaps" time="0.002" /><testcase classname="tests.unit.test_expressions" name="test_prefix" time="0.004" /><testcase classname="tests.unit.test_expressions" name="test_screen_exact" time="0.001" /><testcase classname="tests.unit.test_expressions" name="test_missing_and_warmup" time="0.002" /><testcase classname="tests.unit.test_talib" name="test_frozen_golden" time="0.008" /><testcase classname="tests.unit.test_talib" name="test_gap_parity_and_prefix" time="0.004" /><testcase classname="tests.unit.test_v03_compat" name="test_frozen_v1" time="0.003" /><testcase classname="tests.unit.test_v03_compat" name="test_version_gate" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_event_oracles[node0-expected0]" time="0.005" /><testcase classname="tests.unit.test_v03_events" name="test_event_oracles[node1-expected1]" time="0.006" /><testcase classname="tests.unit.test_v03_events" name="test_event_oracles[node2-expected2]" time="0.003" /><testcase classname="tests.unit.test_v03_events" name="test_event_oracles[node3-expected3]" time="0.003" /><testcase classname="tests.unit.test_v03_events" name="test_event_oracles[node4-expected4]" time="0.004" /><testcase classname="tests.unit.test_v03_events" name="test_gap_reset[node0-expected0]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_gap_reset[node1-expected1]" time="0.002" /><testcase classname="tests.unit.test_v03_events" name="test_gap_reset[node2-expected2]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_gap_reset[node3-expected3]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_gap_reset[node4-expected4]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_unknown_event_value_not_skipped" time="0.002" /><testcase classname="tests.unit.test_v03_events" name="test_cum_wilders" time="0.002" /><testcase classname="tests.unit.test_v03_events" name="test_math[node0-expected0]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_math[node1-expected1]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_math[node2-expected2]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_trig_and_domain" time="0.002" /><testcase classname="tests.unit.test_v03_events" name="test_validation[node0]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_validation[node1]" time="0.000" /><testcase classname="tests.unit.test_v03_events" name="test_validation[node2]" time="0.000" /><testcase classname="tests.unit.test_v03_events" name="test_validation[node3]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_validation[node4]" time="0.000" /><testcase classname="tests.unit.test_v03_events" name="test_validation[node5]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_validation[node6]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_validation[node7]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_application_three_symbols" time="0.002" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[add]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[sub]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[mul]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[div]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[abs]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[eq]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[ne]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[lt]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[le]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[gt]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[ge]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[and]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[or]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[not]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[if_else]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[lag]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[cross_above]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[cross_below]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[cos]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[sin]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[sqrt]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[atan2]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[maximum]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[minimum]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[cum]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[count_true]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[recent_event]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[bars_since]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[value_when]" time="0.001" /><testcase classname="tests.unit.test_v03_events" name="test_numpy_registry_dispatch[wilders]" time="0.001" /><testcase classname="tests.unit.test_v03_examples" name="test_mapping_and_examples" time="0.002" /><testcase classname="tests.unit.test_v03_models" name="test_strategy_version_model[explorer-1]" time="0.001" /><testcase classname="tests.unit.test_v03_models" name="test_strategy_version_model[explorer-2]" time="0.000" /><testcase classname="tests.unit.test_v03_models" name="test_unknown_version" time="0.000" /><testcase classname="tests.unit.test_v03_talib" name="test_registry_coverage" time="0.001" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[adx]" time="0.007" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[aroon_down]" time="0.003" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[aroon_up]" time="0.003" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[atr]" time="0.003" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[bollinger_lower]" time="0.001"><failure message="TypeError: Invalid parameter value for nbdevup (expected float, got int)">name = 'bollinger_lower'
+
+    @pytest.mark.parametrize('name',sorted(CASES))
+    def test_wrapper_parity(name):
+        args,kernel,kw,index=CASES[name]; data=fields(); b=TalibBackend()
+        validate_strategy(dict(name='parity',semantics_version='explorer-2',entry=lit(True),exit=None,outputs={'x':call(name,*args)}))
+        ref=reference(CASES[name],data)
+&gt;       f=abstract.Function(kernel); f.set_parameters(kw)
+                                     ^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_v03_talib.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+talib/_abstract.pxi:294: in talib._ta_lib.Function.set_parameters
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+&gt;   ???
+E   TypeError: Invalid parameter value for nbdevup (expected float, got int)
+
+talib/_abstract.pxi:530: TypeError</failure></testcase><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[bollinger_mid]" time="0.001"><failure message="TypeError: Invalid parameter value for nbdevup (expected float, got int)">name = 'bollinger_mid'
+
+    @pytest.mark.parametrize('name',sorted(CASES))
+    def test_wrapper_parity(name):
+        args,kernel,kw,index=CASES[name]; data=fields(); b=TalibBackend()
+        validate_strategy(dict(name='parity',semantics_version='explorer-2',entry=lit(True),exit=None,outputs={'x':call(name,*args)}))
+        ref=reference(CASES[name],data)
+&gt;       f=abstract.Function(kernel); f.set_parameters(kw)
+                                     ^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_v03_talib.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+talib/_abstract.pxi:294: in talib._ta_lib.Function.set_parameters
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+&gt;   ???
+E   TypeError: Invalid parameter value for nbdevup (expected float, got int)
+
+talib/_abstract.pxi:530: TypeError</failure></testcase><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[bollinger_upper]" time="0.001"><failure message="TypeError: Invalid parameter value for nbdevup (expected float, got int)">name = 'bollinger_upper'
+
+    @pytest.mark.parametrize('name',sorted(CASES))
+    def test_wrapper_parity(name):
+        args,kernel,kw,index=CASES[name]; data=fields(); b=TalibBackend()
+        validate_strategy(dict(name='parity',semantics_version='explorer-2',entry=lit(True),exit=None,outputs={'x':call(name,*args)}))
+        ref=reference(CASES[name],data)
+&gt;       f=abstract.Function(kernel); f.set_parameters(kw)
+                                     ^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_v03_talib.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+talib/_abstract.pxi:294: in talib._ta_lib.Function.set_parameters
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+&gt;   ???
+E   TypeError: Invalid parameter value for nbdevup (expected float, got int)
+
+talib/_abstract.pxi:530: TypeError</failure></testcase><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[ema]" time="0.003" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[macd_hist]" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[macd_line]" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[macd_signal]" time="0.003" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[minus_di]" time="0.003" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[plus_di]" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[roc]" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[rolling_max]" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[rolling_min]" time="0.003" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[rolling_std]" time="0.001"><failure message="TypeError: Invalid parameter value for nbdev (expected float, got int)">name = 'rolling_std'
+
+    @pytest.mark.parametrize('name',sorted(CASES))
+    def test_wrapper_parity(name):
+        args,kernel,kw,index=CASES[name]; data=fields(); b=TalibBackend()
+        validate_strategy(dict(name='parity',semantics_version='explorer-2',entry=lit(True),exit=None,outputs={'x':call(name,*args)}))
+        ref=reference(CASES[name],data)
+&gt;       f=abstract.Function(kernel); f.set_parameters(kw)
+                                     ^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_v03_talib.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+talib/_abstract.pxi:294: in talib._ta_lib.Function.set_parameters
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+&gt;   ???
+E   TypeError: Invalid parameter value for nbdev (expected float, got int)
+
+talib/_abstract.pxi:530: TypeError</failure></testcase><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[rolling_sum]" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[rsi]" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[sma]" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[stoch_d]" time="0.004" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[stoch_k]" time="0.003" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[trima]" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[typical]" time="0.003" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[variance]" time="0.001"><failure message="TypeError: Invalid parameter value for nbdev (expected float, got int)">name = 'variance'
+
+    @pytest.mark.parametrize('name',sorted(CASES))
+    def test_wrapper_parity(name):
+        args,kernel,kw,index=CASES[name]; data=fields(); b=TalibBackend()
+        validate_strategy(dict(name='parity',semantics_version='explorer-2',entry=lit(True),exit=None,outputs={'x':call(name,*args)}))
+        ref=reference(CASES[name],data)
+&gt;       f=abstract.Function(kernel); f.set_parameters(kw)
+                                     ^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_v03_talib.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+talib/_abstract.pxi:294: in talib._ta_lib.Function.set_parameters
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+&gt;   ???
+E   TypeError: Invalid parameter value for nbdev (expected float, got int)
+
+talib/_abstract.pxi:530: TypeError</failure></testcase><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[willr]" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_wrapper_parity[wma]" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_hand_oracles" time="0.002" /><testcase classname="tests.unit.test_v03_talib" name="test_flat_zero_range_and_boundary" time="0.002" /><testcase classname="tests.contract.test_http" name="test_http" time="0.057" /><testcase classname="tests.contract.test_v03_discovery" name="test_discovery_version_selection" time="0.104" /><testcase classname="tests.contract.test_v03_discovery" name="test_register_versions" time="0.014" /></testsuite></testsuites>

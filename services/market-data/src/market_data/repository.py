@@ -146,7 +146,12 @@ def publish(c,rid,payload):
         cal=sessions(s['exchange'],start,end); expected=len(cal)
         for d,(op,cl) in cal.items(): c.execute('INSERT INTO session_revisions(exchange,session_date,open_at,close_at,valid_from_rev) VALUES(%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING',(s['exchange'],d,op,cl,rev))
         present=c.execute('SELECT count(*) AS n FROM bar_revisions WHERE instrument_id=%s AND session_date BETWEEN %s AND %s AND valid_to_rev IS NULL',(i,start,end)).fetchone()['n']
-        verified=s['source']=='fixture' and s['price_basis']=='raw_verified' and start>='2024-07-01' and end<='2024-07-03' and present==expected and s['ticker']=='GOLD'
+        from .providers import TRUSTED_V03_FIXTURES
+        gold=(s['ticker']=='GOLD' and start>='2024-07-01' and end<='2024-07-03')
+        expanded=(s['ticker'] in TRUSTED_V03_FIXTURES and start>='2024-07-01' and end<='2024-07-29')
+        # Action coverage is independent of price-row completeness: V03GAP is
+        # trusted action-free but intentionally has a missing expected bar.
+        verified=s['source']=='fixture' and s['price_basis']=='raw_verified' and (gold or expanded)
         c.execute('INSERT INTO coverage VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',(rev,i,start,end,expected,present,expected-present,'verified' if verified else 'unknown',start if verified else None,end if verified else None,s['price_basis'],s['source'],'verified',Jsonb(['UNKNOWN_LIFECYCLE']+s.get('provider_warnings',[])+(['MISSING_SESSIONS'] if present<expected else []))))
     totals=c.execute('SELECT count(*) AS instruments,coalesce(sum(missing_count),0)::bigint AS missing FROM coverage WHERE revision=%s',(rev,)).fetchone()
     c.execute('UPDATE dataset_revisions SET coverage=%s,quality_status=%s WHERE revision=%s',(Jsonb(totals),'partial' if partial or totals['missing'] else 'published',rev))

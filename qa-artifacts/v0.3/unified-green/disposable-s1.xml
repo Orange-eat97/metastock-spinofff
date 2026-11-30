@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="2.680" timestamp="2026-12-01T00:02:36.480709+08:00" hostname="jamesChiLaptop"><testcase classname="tests.integration.test_v03_disposable" name="test_incremental_revision_and_replay" time="2.646" /></testsuite></testsuites>

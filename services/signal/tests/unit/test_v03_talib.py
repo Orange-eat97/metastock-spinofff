@@ -20,11 +20,11 @@ CASES={
     'rolling_min':([C,lit(N)], 'MIN', {'timeperiod':N}, None),
     'rolling_max':([C,lit(N)], 'MAX', {'timeperiod':N}, None),
     'rolling_sum':([C,lit(N)], 'SUM', {'timeperiod':N}, None),
-    'rolling_std':([C,lit(N)], 'STDDEV', {'timeperiod':N,'nbdev':1}, None),
+    'rolling_std':([C,lit(N)], 'STDDEV', {'timeperiod':N,'nbdev':1.0}, None),
     'atr':([H,L,C,lit(N)], 'ATR', {'timeperiod':N}, None),
     'wma':([C,lit(N)], 'WMA', {'timeperiod':N}, None),
     'trima':([C,lit(N)], 'TRIMA', {'timeperiod':N}, None),
-    'variance':([C,lit(N)], 'VAR', {'timeperiod':N,'nbdev':1}, None),
+    'variance':([C,lit(N)], 'VAR', {'timeperiod':N,'nbdev':1.0}, None),
     'adx':([H,L,C,lit(N)], 'ADX', {'timeperiod':N}, None),
     'plus_di':([H,L,C,lit(N)], 'PLUS_DI', {'timeperiod':N}, None),
     'minus_di':([H,L,C,lit(N)], 'MINUS_DI', {'timeperiod':N}, None),
@@ -38,7 +38,7 @@ CASES={
 for i, name in enumerate(('macd_line','macd_signal','macd_hist')):
     CASES[name]=([C,lit(3),lit(7),lit(4)],'MACD',{'fastperiod':3,'slowperiod':7,'signalperiod':4},i)
 for i, name in enumerate(('bollinger_upper','bollinger_mid','bollinger_lower')):
-    CASES[name]=([C,lit(N),lit(2)],'BBANDS',{'timeperiod':N,'nbdevup':2,'nbdevdn':2,'matype':0},i)
+    CASES[name]=([C,lit(N),lit(2)],'BBANDS',{'timeperiod':N,'nbdevup':2.0,'nbdevdn':2.0,'matype':0},i)
 
 # The reference function map is fixed in this test, not exposed to AST inputs.
 REF={name:fn for name,fn in [('SMA',talib.SMA),('EMA',talib.EMA),('RSI',talib.RSI),('ROC',talib.ROC),('MIN',talib.MIN),('MAX',talib.MAX),('SUM',talib.SUM),('STDDEV',talib.STDDEV),('ATR',talib.ATR),('WMA',talib.WMA),('TRIMA',talib.TRIMA),('VAR',talib.VAR),('ADX',talib.ADX),('PLUS_DI',talib.PLUS_DI),('MINUS_DI',talib.MINUS_DI),('AROON',talib.AROON),('STOCH',talib.STOCH),('WILLR',talib.WILLR),('TYPPRICE',talib.TYPPRICE),('MACD',talib.MACD),('BBANDS',talib.BBANDS)]}

@@ -49,6 +49,11 @@ def test_fixture_publication_replay_and_permissions():
         assert client.get("/health/ready").status_code == 200
         current = client.get("/v1/datasets/head")
         parent = None if current.status_code == 404 else current.json()["revision"]
+        gold_existed = False
+        if parent is not None:
+            existing = client.get("/v1/instruments", params={"revision": parent, "ticker": "GOLD"})
+            assert existing.status_code == 200
+            gold_existed = len(existing.json()["items"]) == 1
         payload = {
             "provider": "fixture",
             "tickers": ["GOLD"],
@@ -74,7 +79,7 @@ def test_fixture_publication_replay_and_permissions():
             },
         )
         revision = publication["result_ids"]["market_revision"]
-        assert revision == (parent or 1)
+        assert revision == (parent if gold_existed else (parent or 0) + 1)
 
         _, duplicate_ingest = submit(client, "ingestions", payload)
         _, duplicate_publication = submit(

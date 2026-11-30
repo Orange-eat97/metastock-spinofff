@@ -6,6 +6,19 @@ import pandas as pd
 from .domain import Fault, safe_file, sessions
 
 FIXTURE = [dict(ticker='GOLD',date=d,open=o,high=h,low=l,close=c,volume=100) for d,o,h,l,c in [('2024-07-01',10,11,9,10),('2024-07-02',11,12,10,12),('2024-07-03',13,13,13,13)]]
+V03_DATES = ('2024-07-01','2024-07-02','2024-07-03','2024-07-05','2024-07-08',
+             '2024-07-09','2024-07-10','2024-07-11','2024-07-12','2024-07-15',
+             '2024-07-16','2024-07-17','2024-07-18','2024-07-19','2024-07-22',
+             '2024-07-23','2024-07-24','2024-07-25','2024-07-26','2024-07-29')
+V03_FIXTURE=[]
+for symbol,direction in (('V03PASS',1),('V03REJECT',-1),('V03ZERO',1),('V03UNKNOWN',1),('V03GAP',1)):
+    for index,d in enumerate(V03_DATES):
+        if symbol=='V03GAP' and d=='2024-07-26':
+            continue
+        close=10+index if direction>0 else 30-index
+        V03_FIXTURE.append(dict(ticker=symbol,date=d,open=close,high=close+1,low=close-1,close=close,
+                                volume=0 if symbol=='V03ZERO' and d=='2024-07-29' else 100))
+TRUSTED_V03_FIXTURES=frozenset({'V03PASS','V03REJECT','V03ZERO','V03GAP'})
 
 def csv_rows(root,payload):
     mapping=payload['column_mapping']
@@ -17,7 +30,7 @@ def csv_rows(root,payload):
             yield {k:row.get(mapping.get(k,k)) for k in ('ticker','date','open','high','low','close','volume','external_id')}
 
 def fixture_rows(tickers,start,end):
-    return [r.copy() for r in FIXTURE if r['ticker'] in tickers and start<=r['date']<=end]
+    return [r.copy() for r in FIXTURE+V03_FIXTURE if r['ticker'] in tickers and start<=r['date']<=end]
 
 @dataclass(frozen=True)
 class ProviderResult:

@@ -1,0 +1,46 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s4\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\evaluation
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 35 items
+
+tests/unit/test_metrics.py::test_screening PASSED                        [  2%]
+tests/unit/test_metrics.py::test_backtest[equity0-trades0-0.02] PASSED   [  5%]
+tests/unit/test_metrics.py::test_backtest[equity1-trades1-0] PASSED      [  8%]
+tests/unit/test_metrics.py::test_backtest[equity2-trades2--0.05] PASSED  [ 11%]
+tests/unit/test_metrics.py::test_forward PASSED                          [ 14%]
+tests/unit/test_metrics.py::test_partial_and_open_position PASSED        [ 17%]
+tests/unit/test_metrics.py::test_empty_forward_aggregates PASSED         [ 20%]
+tests/unit/test_v03_regression.py::test_original_gold_all_three_packs PASSED [ 22%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs0-corporate_action] PASSED [ 25%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs1-corporate_action] PASSED [ 28%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs2-unknown_action_coverage] PASSED [ 31%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs3-unknown_action_coverage] PASSED [ 34%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs4-unsupported_price_basis] PASSED [ 37%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs5-unknown_calendar] PASSED [ 40%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs6-missing_or_invalid_bar] PASSED [ 42%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs7-zero_volume_entry] PASSED [ 45%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs8-missing_or_invalid_bar] PASSED [ 48%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs9-incomplete_calendar] PASSED [ 51%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs10-delisted] PASSED [ 54%]
+tests/unit/test_v03_regression.py::test_forward_unavailable_reasons_and_no_fabricated_returns[kwargs11-missing_coverage_boundary] PASSED [ 57%]
+tests/unit/test_v03_regression.py::test_screening_validity_does_not_imply_forward_or_backtest_eligibility PASSED [ 60%]
+tests/unit/test_v03_regression.py::test_event_weighting_overlaps_holiday_and_censoring PASSED [ 62%]
+tests/unit/test_v03_regression.py::test_backtest_sample_std_and_independent_distribution PASSED [ 65%]
+tests/unit/test_v03_regression.py::test_comparison_versions_and_declared_dimension PASSED [ 68%]
+tests/contract/test_models.py::test_invalid_forward[kw0] PASSED          [ 71%]
+tests/contract/test_models.py::test_invalid_forward[kw1] PASSED          [ 74%]
+tests/contract/test_models.py::test_invalid_forward[kw2] PASSED          [ 77%]
+tests/contract/test_models.py::test_invalid_forward[kw3] PASSED          [ 80%]
+tests/contract/test_models.py::test_invalid_forward[kw4] PASSED          [ 82%]
+tests/contract/test_models.py::test_invalid_forward[kw5] PASSED          [ 85%]
+tests/contract/test_models.py::test_invalid_forward[kw6] PASSED          [ 88%]
+tests/contract/test_models.py::test_invalid_forward[kw7] PASSED          [ 91%]
+tests/contract/test_models.py::test_invalid_forward[kw8] PASSED          [ 94%]
+tests/contract/test_models.py::test_valid_command PASSED                 [ 97%]
+tests/contract/test_models.py::test_comparison PASSED                    [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\unified-final\offline-s4.xml -
+============================= 35 passed in 0.54s ==============================

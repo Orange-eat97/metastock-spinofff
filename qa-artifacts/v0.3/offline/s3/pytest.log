@@ -1,0 +1,13 @@
+...............................................................          [100%]
+============================== warnings summary ===============================
+tests/contract/test_backend.py::test_spike
+tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity
+tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity
+tests/contract/test_v03_execution.py::test_unknown_exit_does_not_close_position
+tests/contract/test_v03_execution.py::test_last_bar_exit_stays_open_and_marked
+  C:\GitHub\metastock-spinofff\services\backtest\src\backtest\adapters\backtesting_py.py:128: UserWarning: Some trades remain open at the end of backtest. Use `Backtest(..., finalize_trades=True)` to close them and include them in stats.
+    margin=1,trade_on_close=False,hedging=False,exclusive_orders=False,finalize_trades=False).run()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\offline\s3\junit.xml -
+63 passed, 5 warnings in 4.10s

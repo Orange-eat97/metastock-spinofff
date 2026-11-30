@@ -1,0 +1,115 @@
+Collecting numpy==2.2.6 (from -r services/signal/requirements.lock (line 3))
+  Using cached numpy-2.2.6-cp312-cp312-win_amd64.whl.metadata (60 kB)
+Collecting TA-Lib==0.6.8 (from -r services/signal/requirements.lock (line 4))
+  Using cached ta_lib-0.6.8-cp312-cp312-win_amd64.whl.metadata (24 kB)
+Collecting fastapi==0.116.1 (from -r services/signal/requirements.lock (line 5))
+  Using cached fastapi-0.116.1-py3-none-any.whl.metadata (28 kB)
+Collecting pydantic==2.11.7 (from -r services/signal/requirements.lock (line 6))
+  Using cached pydantic-2.11.7-py3-none-any.whl.metadata (67 kB)
+Collecting pydantic-core==2.33.2 (from -r services/signal/requirements.lock (line 7))
+  Using cached pydantic_core-2.33.2-cp312-cp312-win_amd64.whl.metadata (6.9 kB)
+Collecting psycopg==3.2.10 (from -r services/signal/requirements.lock (line 8))
+  Using cached psycopg-3.2.10-py3-none-any.whl.metadata (4.6 kB)
+Collecting psycopg-binary==3.2.10 (from -r services/signal/requirements.lock (line 9))
+  Using cached psycopg_binary-3.2.10-cp312-cp312-win_amd64.whl.metadata (3.0 kB)
+Collecting uvicorn==0.35.0 (from -r services/signal/requirements.lock (line 10))
+  Using cached uvicorn-0.35.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting starlette==0.47.2 (from -r services/signal/requirements.lock (line 11))
+  Using cached starlette-0.47.2-py3-none-any.whl.metadata (6.2 kB)
+Collecting anyio==4.9.0 (from -r services/signal/requirements.lock (line 12))
+  Using cached anyio-4.9.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting annotated-types==0.7.0 (from -r services/signal/requirements.lock (line 13))
+  Using cached annotated_types-0.7.0-py3-none-any.whl.metadata (15 kB)
+Collecting typing-extensions==4.14.1 (from -r services/signal/requirements.lock (line 14))
+  Using cached typing_extensions-4.14.1-py3-none-any.whl.metadata (3.0 kB)
+Collecting typing-inspection==0.4.1 (from -r services/signal/requirements.lock (line 15))
+  Using cached typing_inspection-0.4.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting idna==3.10 (from -r services/signal/requirements.lock (line 16))
+  Using cached idna-3.10-py3-none-any.whl.metadata (10 kB)
+Collecting sniffio==1.3.1 (from -r services/signal/requirements.lock (line 17))
+  Using cached sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting click==8.2.1 (from -r services/signal/requirements.lock (line 18))
+  Using cached click-8.2.1-py3-none-any.whl.metadata (2.5 kB)
+Collecting h11==0.16.0 (from -r services/signal/requirements.lock (line 19))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting build==1.2.2.post1 (from -r services/signal/requirements.lock (line 20))
+  Using cached build-1.2.2.post1-py3-none-any.whl.metadata (6.5 kB)
+Collecting packaging==25.0 (from -r services/signal/requirements.lock (line 21))
+  Using cached packaging-25.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting pyproject-hooks==1.2.0 (from -r services/signal/requirements.lock (line 22))
+  Using cached pyproject_hooks-1.2.0-py3-none-any.whl.metadata (1.3 kB)
+Collecting setuptools==80.9.0 (from -r services/signal/requirements.lock (line 23))
+  Using cached setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting pytest==8.4.1 (from -r services/signal/requirements.lock (line 24))
+  Using cached pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting iniconfig==2.1.0 (from -r services/signal/requirements.lock (line 25))
+  Using cached iniconfig-2.1.0-py3-none-any.whl.metadata (2.7 kB)
+Collecting pluggy==1.6.0 (from -r services/signal/requirements.lock (line 26))
+  Using cached pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments==2.19.2 (from -r services/signal/requirements.lock (line 27))
+  Using cached pygments-2.19.2-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpx==0.28.1 (from -r services/signal/requirements.lock (line 28))
+  Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting httpcore==1.0.9 (from -r services/signal/requirements.lock (line 29))
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting certifi==2025.7.14 (from -r services/signal/requirements.lock (line 30))
+  Using cached certifi-2025.7.14-py3-none-any.whl.metadata (2.4 kB)
+Collecting tzdata (from psycopg==3.2.10->-r services/signal/requirements.lock (line 8))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting colorama (from click==8.2.1->-r services/signal/requirements.lock (line 18))
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Using cached numpy-2.2.6-cp312-cp312-win_amd64.whl (12.6 MB)
+Using cached ta_lib-0.6.8-cp312-cp312-win_amd64.whl (888 kB)
+Using cached fastapi-0.116.1-py3-none-any.whl (95 kB)
+Using cached pydantic-2.11.7-py3-none-any.whl (444 kB)
+Using cached pydantic_core-2.33.2-cp312-cp312-win_amd64.whl (2.0 MB)
+Using cached psycopg-3.2.10-py3-none-any.whl (206 kB)
+Using cached psycopg_binary-3.2.10-cp312-cp312-win_amd64.whl (2.9 MB)
+Using cached uvicorn-0.35.0-py3-none-any.whl (66 kB)
+Using cached starlette-0.47.2-py3-none-any.whl (72 kB)
+Using cached anyio-4.9.0-py3-none-any.whl (100 kB)
+Using cached annotated_types-0.7.0-py3-none-any.whl (13 kB)
+Using cached typing_extensions-4.14.1-py3-none-any.whl (43 kB)
+Using cached typing_inspection-0.4.1-py3-none-any.whl (14 kB)
+Using cached idna-3.10-py3-none-any.whl (70 kB)
+Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
+Using cached click-8.2.1-py3-none-any.whl (102 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached build-1.2.2.post1-py3-none-any.whl (22 kB)
+Using cached packaging-25.0-py3-none-any.whl (66 kB)
+Using cached pyproject_hooks-1.2.0-py3-none-any.whl (10 kB)
+Using cached setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+Using cached pytest-8.4.1-py3-none-any.whl (365 kB)
+Using cached iniconfig-2.1.0-py3-none-any.whl (6.0 kB)
+Using cached pluggy-1.6.0-py3-none-any.whl (20 kB)
+Using cached pygments-2.19.2-py3-none-any.whl (1.2 MB)
+Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached certifi-2025.7.14-py3-none-any.whl (162 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, typing-extensions, sniffio, setuptools, pyproject-hooks, pygments, psycopg-binary, pluggy, packaging, numpy, iniconfig, idna, h11, colorama, certifi, annotated-types, typing-inspection, pytest, pydantic-core, psycopg, httpcore, click, build, anyio, uvicorn, TA-Lib, starlette, pydantic, httpx, fastapi
+Successfully installed TA-Lib-0.6.8 annotated-types-0.7.0 anyio-4.9.0 build-1.2.2.post1 certifi-2025.7.14 click-8.2.1 colorama-0.4.6 fastapi-0.116.1 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.10 iniconfig-2.1.0 numpy-2.2.6 packaging-25.0 pluggy-1.6.0 psycopg-3.2.10 psycopg-binary-3.2.10 pydantic-2.11.7 pydantic-core-2.33.2 pygments-2.19.2 pyproject-hooks-1.2.0 pytest-8.4.1 setuptools-80.9.0 sniffio-1.3.1 starlette-0.47.2 typing-extensions-4.14.1 typing-inspection-0.4.1 tzdata-2026.6 uvicorn-0.35.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: C:\GitHub\metastock-spinofff\.qa-venvs\v03-s2\Scripts\python.exe -m pip install --upgrade pip
+Obtaining file:///C:/GitHub/metastock-spinofff/services/signal
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: quant-signal-service
+  Building editable for quant-signal-service (pyproject.toml): started
+  Building editable for quant-signal-service (pyproject.toml): finished with status 'done'
+  Created wheel for quant-signal-service: filename=quant_signal_service-0.3.0-0.editable-py3-none-any.whl size=1499 sha256=9a75211aaedf9e11db767356b493ef7e9cc1a512463de8cd410a1c54b93ffc61
+  Stored in directory: C:\Users\User\AppData\Local\Temp\pip-ephem-wheel-cache-l07wdq2h\wheels\b1\77\f0\3dfe9485f3e3474ecdd02339f42c6b9e5bb6c44ed3d128031c
+Successfully built quant-signal-service
+Installing collected packages: quant-signal-service
+Successfully installed quant-signal-service-0.3.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: C:\GitHub\metastock-spinofff\.qa-venvs\v03-s2\Scripts\python.exe -m pip install --upgrade pip

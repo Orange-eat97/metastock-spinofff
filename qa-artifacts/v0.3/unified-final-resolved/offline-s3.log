@@ -1,0 +1,84 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s3\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\backtest
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 63 items
+
+tests/unit/test_execution.py::test_hash PASSED                           [  1%]
+tests/unit/test_execution.py::test_options PASSED                        [  3%]
+tests/unit/test_execution.py::test_round_half_even PASSED                [  4%]
+tests/unit/test_quality.py::test_valid PASSED                            [  6%]
+tests/unit/test_quality.py::test_ineligible[c0-a0-b0-ACTION_COVERAGE_UNKNOWN] PASSED [  7%]
+tests/unit/test_quality.py::test_ineligible[c1-a1-b1-CORPORATE_ACTION] PASSED [  9%]
+tests/unit/test_quality.py::test_ineligible[c2-a2-b2-UNSUPPORTED_PRICE_BASIS] PASSED [ 11%]
+tests/unit/test_quality.py::test_ineligible[c3-a3-b3-MISSING_SESSION] PASSED [ 12%]
+tests/unit/test_quality.py::test_ineligible[c4-a4-b4-ZERO_VOLUME_UNSUPPORTED] PASSED [ 14%]
+tests/unit/test_v03_job_policy.py::test_partial_universe_preserves_reason_and_never_simulates_unavailable PASSED [ 15%]
+tests/unit/test_v03_job_policy.py::test_all_unavailable_cannot_publish_success PASSED [ 17%]
+tests/unit/test_v03_job_policy.py::test_existing_terminal_job_replayed_before_upstream_read PASSED [ 19%]
+tests/contract/test_backend.py::test_spike PASSED                        [ 20%]
+tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity PASSED [ 22%]
+tests/contract/test_v03_execution.py::test_gold_exact_events_and_accounting PASSED [ 23%]
+tests/contract/test_v03_execution.py::test_target_is_close_trigger_not_guaranteed_profit[11.5-pnl0] PASSED [ 25%]
+tests/contract/test_v03_execution.py::test_target_is_close_trigger_not_guaranteed_profit[9-pnl1] PASSED [ 26%]
+tests/contract/test_v03_execution.py::test_unknown_entry_known_exit_closes_existing_position PASSED [ 28%]
+tests/contract/test_v03_execution.py::test_unknown_exit_does_not_close_position PASSED [ 30%]
+tests/contract/test_v03_execution.py::test_last_bar_entry_has_no_fill PASSED [ 31%]
+tests/contract/test_v03_execution.py::test_last_bar_exit_stays_open_and_marked PASSED [ 33%]
+tests/contract/test_v03_execution.py::test_future_perturbation_preserves_completed_prefix_events PASSED [ 34%]
+tests/contract/test_v03_published_inputs.py::test_version_agnostic_nullable_signals[explorer-1] PASSED [ 36%]
+tests/contract/test_v03_published_inputs.py::test_version_agnostic_nullable_signals[explorer-2] PASSED [ 38%]
+tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[True-warmup-explorer-1] PASSED [ 39%]
+tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[True-warmup-explorer-2] PASSED [ 41%]
+tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[True-undefined_expression-explorer-1] PASSED [ 42%]
+tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[True-undefined_expression-explorer-2] PASSED [ 44%]
+tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[False-warmup-explorer-1] PASSED [ 46%]
+tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[False-warmup-explorer-2] PASSED [ 47%]
+tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[False-undefined_expression-explorer-1] PASSED [ 49%]
+tests/contract/test_v03_published_inputs.py::test_unavailable_entry_does_not_erase_independent_exit[False-undefined_expression-explorer-2] PASSED [ 50%]
+tests/contract/test_v03_published_inputs.py::test_inconsistent_nonvalid_signal_rejected[changes0] PASSED [ 52%]
+tests/contract/test_v03_published_inputs.py::test_inconsistent_nonvalid_signal_rejected[changes1] PASSED [ 53%]
+tests/contract/test_v03_published_inputs.py::test_inconsistent_nonvalid_signal_rejected[changes2] PASSED [ 55%]
+tests/contract/test_v03_published_inputs.py::test_valid_entry_independent_unknown_exit PASSED [ 57%]
+tests/contract/test_v03_published_inputs.py::test_pinned_revision_and_corrected_history PASSED [ 58%]
+tests/contract/test_v03_published_inputs.py::test_admission_rejects_wrong_pin_or_range[p0-REVISION_MISMATCH] PASSED [ 60%]
+tests/contract/test_v03_published_inputs.py::test_admission_rejects_wrong_pin_or_range[p1-DATE_RANGE_MISMATCH] PASSED [ 61%]
+tests/contract/test_v03_published_inputs.py::test_admission_rejects_wrong_pin_or_range[p2-DATE_RANGE_MISMATCH] PASSED [ 63%]
+tests/contract/test_v03_published_inputs.py::test_missing_revision_does_not_fallback PASSED [ 65%]
+tests/contract/test_v03_published_inputs.py::test_subrange_excludes_other_sessions_and_signals PASSED [ 66%]
+tests/contract/test_v03_published_inputs.py::test_actions_inclusive_interval_rejected[day0-split] PASSED [ 68%]
+tests/contract/test_v03_published_inputs.py::test_actions_inclusive_interval_rejected[day0-dividend] PASSED [ 69%]
+tests/contract/test_v03_published_inputs.py::test_actions_inclusive_interval_rejected[day1-split] PASSED [ 71%]
+tests/contract/test_v03_published_inputs.py::test_actions_inclusive_interval_rejected[day1-dividend] PASSED [ 73%]
+tests/contract/test_v03_published_inputs.py::test_actions_inclusive_interval_rejected[day2-split] PASSED [ 74%]
+tests/contract/test_v03_published_inputs.py::test_actions_inclusive_interval_rejected[day2-dividend] PASSED [ 76%]
+tests/contract/test_v03_published_inputs.py::test_actions_outside_interval_with_verified_coverage_allowed PASSED [ 77%]
+tests/contract/test_v03_published_inputs.py::test_complete_bars_and_empty_action_list_do_not_prove_coverage[coverage0] PASSED [ 79%]
+tests/contract/test_v03_published_inputs.py::test_complete_bars_and_empty_action_list_do_not_prove_coverage[coverage1] PASSED [ 80%]
+tests/contract/test_v03_published_inputs.py::test_complete_bars_and_empty_action_list_do_not_prove_coverage[coverage2] PASSED [ 82%]
+tests/contract/test_v03_published_inputs.py::test_complete_bars_and_empty_action_list_do_not_prove_coverage[coverage3] PASSED [ 84%]
+tests/contract/test_v03_published_inputs.py::test_complete_bars_and_empty_action_list_do_not_prove_coverage[coverage4] PASSED [ 85%]
+tests/contract/test_v03_published_inputs.py::test_unapproved_basis_fails_closed[vendor_reported_unverified] PASSED [ 87%]
+tests/contract/test_v03_published_inputs.py::test_unapproved_basis_fails_closed[vendor_total_return_adjusted] PASSED [ 88%]
+tests/contract/test_v03_published_inputs.py::test_unapproved_basis_fails_closed[new_provider_basis] PASSED [ 90%]
+tests/contract/test_v03_published_inputs.py::test_verified_split_adjusted_requires_retrospective_warnings PASSED [ 92%]
+tests/contract/test_v03_published_inputs.py::test_data_grid_and_coherence[gap-MISSING_SESSION] PASSED [ 93%]
+tests/contract/test_v03_published_inputs.py::test_data_grid_and_coherence[zero-ZERO_VOLUME_UNSUPPORTED] PASSED [ 95%]
+tests/contract/test_v03_published_inputs.py::test_data_grid_and_coherence[mixed_basis-MIXED_BASIS] PASSED [ 96%]
+tests/contract/test_v03_published_inputs.py::test_data_grid_and_coherence[mixed_source-MIXED_BASIS] PASSED [ 98%]
+tests/contract/test_v03_published_inputs.py::test_data_grid_and_coherence[missing_signal-SIGNAL_GRID_MISMATCH] PASSED [100%]
+
+============================== warnings summary ===============================
+tests/contract/test_backend.py::test_spike
+tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity
+tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity
+tests/contract/test_v03_execution.py::test_unknown_exit_does_not_close_position
+tests/contract/test_v03_execution.py::test_last_bar_exit_stays_open_and_marked
+  C:\GitHub\metastock-spinofff\services\backtest\src\backtest\adapters\backtesting_py.py:128: UserWarning: Some trades remain open at the end of backtest. Use `Backtest(..., finalize_trades=True)` to close them and include them in stats.
+    margin=1,trade_on_close=False,hedging=False,exclusive_orders=False,finalize_trades=False).run()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\unified-final-resolved\offline-s3.xml -
+======================= 63 passed, 5 warnings in 2.04s ========================

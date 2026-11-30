@@ -4,8 +4,15 @@ from market_data.domain import Fault, digest, sessions
 from market_data.refresh import plan_request, resolve_window, check_parent, replay_job
 from market_data.planned_ingest import execute_plan
 from market_data.providers import FIXTURE
+from market_data.api import capabilities
 
 NOW=datetime(2024,8,2,22,tzinfo=timezone.utc)
+
+
+def test_refresh_capability_enabled_after_acceptance():
+    advertised=capabilities()
+    assert advertised['refresh'] is True
+    assert advertised['refresh_preview'] is False
 
 
 def request(**kwargs):

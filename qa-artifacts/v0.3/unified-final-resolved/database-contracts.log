@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-root\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/integration/test_sql_contracts.py::test_columns_and_role_matrix PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\unified-final-resolved\database-contracts.xml -
+============================== 1 passed in 0.25s ==============================

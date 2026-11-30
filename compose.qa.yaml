@@ -1,0 +1,61 @@
+name: metastock-quant-engine-v03-qa
+
+services:
+  s1-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: market_v03_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${QA_S1_ADMIN_PASSWORD:?Set by scripts/test-all.ps1}
+      MARKET_RUNTIME_PASSWORD: ${QA_S1_RUNTIME_PASSWORD:?Set by scripts/test-all.ps1}
+      SIGNAL_RUNTIME_PASSWORD: ${QA_S1_SIGNAL_PASSWORD:?Set by scripts/test-all.ps1}
+      BACKTEST_RUNTIME_PASSWORD: ${QA_S1_BACKTEST_PASSWORD:?Set by scripts/test-all.ps1}
+      EVALUATION_RUNTIME_PASSWORD: ${QA_S1_EVALUATION_PASSWORD:?Set by scripts/test-all.ps1}
+      COORDINATOR_RUNTIME_PASSWORD: ${QA_S1_COORDINATOR_PASSWORD:?Set by scripts/test-all.ps1}
+    ports: ["127.0.0.1:55433:5432"]
+    volumes:
+      - .:/workspace:ro
+      - ./infra/qa/s1-init.sh:/docker-entrypoint-initdb.d/10-s1-init.sh:ro
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d market_v03_test && psql -U postgres -d market_v03_test -Atc \"SELECT to_regclass('market_private.schema_version') IS NOT NULL\" | grep -qx t"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  s2-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: signal_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${QA_S2_ADMIN_PASSWORD:?Set by scripts/test-all.ps1}
+      MARKET_RUNTIME_PASSWORD: ${QA_S2_MARKET_PASSWORD:?Set by scripts/test-all.ps1}
+      SIGNAL_RUNTIME_PASSWORD: ${QA_S2_RUNTIME_PASSWORD:?Set by scripts/test-all.ps1}
+      BACKTEST_RUNTIME_PASSWORD: ${QA_S2_BACKTEST_PASSWORD:?Set by scripts/test-all.ps1}
+      EVALUATION_RUNTIME_PASSWORD: ${QA_S2_CONSUMER_PASSWORD:?Set by scripts/test-all.ps1}
+      COORDINATOR_RUNTIME_PASSWORD: ${QA_S2_COORDINATOR_PASSWORD:?Set by scripts/test-all.ps1}
+    ports: ["127.0.0.1:55434:5432"]
+    volumes:
+      - .:/workspace:ro
+      - ./infra/qa/s2-init.sh:/docker-entrypoint-initdb.d/10-s2-init.sh:ro
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d signal_test && psql -U postgres -d signal_test -Atc \"SELECT to_regclass('signal_private.schema_version') IS NOT NULL\" | grep -qx t"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  s4-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: evaluation_v03_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${QA_S4_ADMIN_PASSWORD:?Set by scripts/test-all.ps1}
+    ports: ["127.0.0.1:55435:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d evaluation_v03_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+

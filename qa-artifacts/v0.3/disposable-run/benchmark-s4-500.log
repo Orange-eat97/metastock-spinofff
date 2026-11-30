@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\GitHub\metastock-spinofff\services\evaluation\tests\benchmarks\forward_kernel.py", line 3, in <module>
+    import argparse,json,resource,time
+ModuleNotFoundError: No module named 'resource'

@@ -1,0 +1,1 @@
+{"symbols": 1000, "decision_sessions": 60, "horizons": [1, 5, 10, 20], "events": 240000, "seconds": 2.704, "events_per_second": 88762, "peak_rss_mib": 28.51}

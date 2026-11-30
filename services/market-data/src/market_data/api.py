@@ -54,7 +54,7 @@ def ready():
 @app.get('/v1/version')
 def version(): return {'implementation_version':'0.3.0','build':os.getenv('BUILD_ID','development'),'dependency_digest':os.getenv('LOCK_DIGEST','unverified')}
 @app.get('/v1/capabilities')
-def capabilities(): return {'contract_version':'1','providers':['csv','fixture']+(['yahoo'] if importlib.util.find_spec('yfinance') else []),'price_bases':list(BASES),'verified_actions':'fixture_only','refresh':False,'refresh_preview':True,'provider_limits':{'yahoo':{'exchange':'XNYS','basis':'vendor_reported_unverified','action_policy':'refuse','identity':'provisional'}},'action_import':False,'max_universe':1000}
+def capabilities(): return {'contract_version':'1','providers':['csv','fixture']+(['yahoo'] if importlib.util.find_spec('yfinance') else []),'price_bases':list(BASES),'verified_actions':'fixture_only','refresh':True,'refresh_preview':False,'provider_limits':{'yahoo':{'exchange':'XNYS','basis':'vendor_reported_unverified','action_policy':'refuse','identity':'provisional'}},'action_import':False,'max_universe':1000}
 def envelope(row,detail=False):
     keys=['run_id','status','result_ids','warnings','error']+(['operation','submitted_at','started_at','finished_at','summary'] if detail else [])
     return jsonable_encoder({k:row[k] for k in keys})
