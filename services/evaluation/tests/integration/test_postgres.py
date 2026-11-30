@@ -107,3 +107,121 @@ def test_private_staging_and_orphan_recovery(db):
     with repo.worker_lease() as lease:
         assert lease is not None
         lost=repo.get(row['run_id']); assert lost['status']=='failed' and lost['error']['code']=='WORKER_LOST'
+
+
+@pytest.fixture(scope="module")
+def v03_db(db):
+    with psycopg.connect(ADMIN,autocommit=True) as admin:
+        admin.execute((Path(__file__).parent/'v03_fixture.sql').read_text())
+    return db
+
+
+def test_v03_explorer_revision_replay_and_sql_numpy_parity(v03_db):
+    """Real runtime role, exact revision lineage, actual SQL quantile reductions.
+
+    Both revisions are prepublished in the producer-shaped fixture. Live S1
+    publication/worker outage remains a separate integration-lead gate.
+    """
+    from evaluation.domain.forward import aggregate
+    from psycopg.rows import dict_row
+    db=v03_db
+    old_sig='10000000-0000-0000-0000-000000000002'
+    new_sig='10000000-0000-0000-0000-000000000003'
+    payload=dict(signal_run_id=old_sig,metric_set_version='metrics-1',start_date='2025-01-02',end_date='2025-01-06',horizons=[1,2,5],baseline=False)
+    with TestClient(create_app()) as client:
+        _,a=submit(client,'screening-evaluations',dict(screening_run_id='20000000-0000-0000-0000-000000000002',metric_set_version='metrics-1'))
+        _,old=submit(client,'forward-evaluations',payload)
+        _,new=submit(client,'forward-evaluations',payload|{'signal_run_id':new_sig})
+        _,replay=submit(client,'forward-evaluations',payload)
+        assert all(r['status']=='succeeded' for r in (a,old,new,replay)),(a,old,new,replay)
+        assert {'RETROSPECTIVE_DATA','UNVERIFIED_PRICE_BASIS'}<=set(a['warnings'])
+        body=dict(request_id=str(uuid4()),idempotency_key=str(uuid4()),payload=dict(evaluation_run_ids=[old['run_id'],new['run_id']],policy={}))
+        assert client.post('/v1/comparisons',json=body).status_code==409
+        _,comparison=submit(client,'comparisons',body['payload']|{'policy':{'changed_dimension':'market_revision'}})
+        assert comparison['status']=='succeeded',comparison
+        with psycopg.connect(db,autocommit=True,row_factory=dict_row) as c:
+            def run(r):
+                return c.execute('SELECT market_revision,config FROM evaluation_read.runs_v1 WHERE evaluation_run_id=%s',(r['run_id'],)).fetchone()
+            def evidence(r):
+                return c.execute('SELECT instrument_id,signal_session,horizon_sessions,entry_session,endpoint_session,entry_price,endpoint_price,return_fraction,mfe_fraction,mae_fraction,status,reason FROM evaluation_read.forward_events_v1 WHERE evaluation_run_id=%s ORDER BY instrument_id,signal_session,horizon_sessions',(r['run_id'],)).fetchall()
+            def metrics(r):
+                return c.execute("SELECT metric_name,horizon_sessions,value,unit,sample_count,status,reason FROM evaluation_read.metrics_v1 WHERE evaluation_run_id=%s AND scope_key='universe' ORDER BY horizon_sessions,metric_name",(r['run_id'],)).fetchall()
+            assert run(old)['market_revision']==run(replay)['market_revision']==1
+            assert run(new)['market_revision']==2
+            assert run(old)['config']['signal']['semantics_version']=='explorer-2'
+            assert run(old)['config']['dataset']['manifest_hash']=='fixture-1'
+            assert run(new)['config']['dataset']['manifest_hash']=='fixture-2'
+            assert evidence(old)==evidence(replay) and metrics(old)==metrics(replay)
+            assert next(m for m in metrics(old) if m['metric_name']=='mean' and m['horizon_sessions']==1)['value']==pytest.approx(.1)
+            assert next(m for m in metrics(new) if m['metric_name']=='mean' and m['horizon_sessions']==1)['value']==pytest.approx(.4)
+            for r in (old,new,replay):
+                # Same persisted events, not a mocked SQL reducer; compare all
+                # canonical horizons, values, counts and undefined reasons.
+                actual={(m['metric_name'],m['horizon_sessions']):m for m in metrics(r)}
+                for m in aggregate(evidence(r),payload['horizons']):
+                    row=actual[m['metric_name'],m['horizon_sessions']]
+                    assert row['value']==(None if m['value'] is None else pytest.approx(m['value'],abs=1e-12))
+                    for k in ('unit','sample_count','status','reason'): assert row[k]==m[k],(r,m,row)
+            assert c.execute('SELECT current_user AS name').fetchone()['name']=='evaluation_runtime'
+            assert c.execute('SELECT count(*) AS n FROM evaluation_read.forward_events_v1 WHERE evaluation_run_id=%s AND status=\'right_censored\' AND return_fraction IS NULL',(old['run_id'],)).fetchone()['n']>0
+
+
+def test_v03_sql_numpy_multisymbol_quantiles(db):
+    """Compare real staged SQL reductions to the same NumPy event population."""
+    from datetime import date
+    from evaluation.domain.forward import events,aggregate
+    d=[date(2024,7,i) for i in (1,2,3,5,8)]
+    cov=dict(price_basis='raw_verified',calendar_status='verified',action_coverage='verified',action_coverage_start=d[0],action_coverage_end=d[3])
+    def bar(o,h,l,c): return dict(open=o,high=h,low=l,close=c,volume=100,price_basis='raw_verified')
+    a,_=events(1,d,{d[0]:True,d[1]:True,d[2]:False},{d[1]:bar(10,12,9,11),d[2]:bar(10,13,9,12),d[3]:bar(10,12,8,11)},cov,[],[1,2,5],d[0],d[2],d[3])
+    b,_=events(2,d,{d[0]:True,d[1]:None,d[2]:True},{d[1]:bar(10,11,9,10),d[2]:bar(10,11,7,8),d[3]:bar(10,12,8,10)},cov,[],[1,2,5],d[0],d[2],d[3])
+    rows=a+b
+    repo=PostgresRepository(); reader=SqlReader(repo)
+    payload=dict(signal_run_id=SIG,metric_set_version='metrics-1',start_date='2025-01-02',end_date='2025-01-06',horizons=[1,2,5],baseline=False)
+    # Test-only private staged evidence: no published evaluation is created.
+    cfg=reader.admit('forward-evaluations',payload)
+    submitted=repo.submit('forward-evaluations','parity-'+str(uuid4()),uuid4(),payload,cfg)
+    with repo.worker_lease() as lease:
+        job=repo.claim(lease,uuid4()); assert job['run_id']==submitted['run_id']
+        repo.stage(job['run_id'],[],rows)
+        try:
+            actual={(r['metric_name'],r['horizon_sessions']):r for r in repo.forward_summary(job['run_id'],[1,2,5])}
+            for expected in aggregate(rows,[1,2,5]):
+                r=actual[expected['metric_name'],expected['horizon_sessions']]
+                assert r['value']==(None if expected['value'] is None else pytest.approx(expected['value'],abs=1e-12))
+                for k in ('sample_count','status','reason','unit'): assert r[k]==expected[k]
+            assert actual['mean',2]['value']==pytest.approx(1/30)
+            assert actual['p10',2]['value']==pytest.approx(-.14)
+            assert actual['p90',2]['value']==pytest.approx(.18)
+            assert actual['mean',5]['reason']=='zero_denominator'
+            with psycopg.connect(db) as c:
+                assert c.execute('SELECT count(*) FROM evaluation_read.forward_events_v1 WHERE evaluation_run_id=%s',(job['run_id'],)).fetchone()[0]==0
+        finally:
+            repo.fail(lease,job,dict(code='TEST_ONLY',message='Synthetic parity fixture is not publishable',details={}))
+
+
+def test_v03_producer_eligibility_and_screening_denominators(v03_db):
+    from psycopg.rows import dict_row
+    sig='10000000-0000-0000-0000-000000000004'
+    scr='20000000-0000-0000-0000-000000000004'
+    payload=dict(signal_run_id=sig,metric_set_version='metrics-1',start_date='2025-01-02',end_date='2025-01-02',horizons=[1],baseline=False)
+    with TestClient(create_app()) as client:
+        _,a=submit(client,'screening-evaluations',dict(screening_run_id=scr,metric_set_version='metrics-1'))
+        _,c=submit(client,'forward-evaluations',payload)
+        assert a['status']==c['status']=='succeeded',(a,c)
+        assert {'RETROSPECTIVE_DATA','UNVERIFIED_PRICE_BASIS'}<=set(a['warnings'])
+        with psycopg.connect(v03_db,row_factory=dict_row) as conn:
+            def metric_row(r,name,h=0):
+                return conn.execute("SELECT value,sample_count,status,reason FROM evaluation_read.metrics_v1 WHERE evaluation_run_id=%s AND metric_name=%s AND scope_key='universe' AND horizon_sessions=%s",(r['run_id'],name,h)).fetchone()
+            for name,value,n in [('requested_count',9,9),('passed_count',7,9),('rejected_count',1,9),('unavailable_count',1,9),('coverage',8/9,9),('match_rate',7/8,8),('universe_match_rate',7/9,9)]:
+                m=metric_row(a,name); assert m['value']==pytest.approx(value) and m['sample_count']==n
+            reasons={4:'corporate_action',5:'unknown_action_coverage',6:'unsupported_price_basis',7:'missing_or_invalid_bar',8:'zero_volume_entry',9:'unknown_calendar'}
+            rows=conn.execute('SELECT instrument_id,status,reason,return_fraction,mfe_fraction,mae_fraction FROM evaluation_read.forward_events_v1 WHERE evaluation_run_id=%s ORDER BY instrument_id',(c['run_id'],)).fetchall()
+            assert [r['instrument_id'] for r in rows]==[1,4,5,6,7,8,9]
+            assert rows[0]['status']=='valid' and rows[0]['return_fraction']==pytest.approx(.1)
+            for r in rows[1:]:
+                assert r['status']=='unavailable' and r['reason']==reasons[r['instrument_id']]
+                assert all(r[k] is None for k in ('return_fraction','mfe_fraction','mae_fraction'))
+            for name,value,n in [('event_count',7,7),('valid_count',1,7),('unavailable_count',6,7),('coverage',1/7,7),('mean',.1,1)]:
+                m=metric_row(c,name,1); assert m['value']==pytest.approx(value) and m['sample_count']==n
+            assert metric_row(c,'unknown_signal_count')['value']==1
