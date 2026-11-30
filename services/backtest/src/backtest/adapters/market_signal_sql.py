@@ -43,7 +43,7 @@ class MarketSignalReader:
                 FROM market_read.daily_ohlcv_v1 WHERE instrument_id=ANY(%(ids)s) AND session_date BETWEEN %(start)s AND %(end)s AND """+INTERVAL+" ORDER BY instrument_id,session_date")
             actions=read("""SELECT instrument_id,action_type,ex_date FROM market_read.corporate_actions_v1
                 WHERE instrument_id=ANY(%(ids)s) AND ex_date BETWEEN %(start)s AND %(end)s AND """+INTERVAL)
-            signals=read("""SELECT instrument_id,session_date,entry_signal,exit_signal,data_status FROM signal_read.signals_v1
+            signals=read("""SELECT instrument_id,session_date,entry_signal,exit_signal,data_status,reason FROM signal_read.signals_v1
                 WHERE signal_run_id=%(signal)s AND instrument_id=ANY(%(ids)s) AND session_date BETWEEN %(start)s AND %(end)s ORDER BY instrument_id,session_date""")
             a["exchanges"]=sorted({r["exchange"] for group in instruments.values() for r in group})
             sessions=read("""SELECT exchange,session_date FROM market_read.sessions_v1 WHERE exchange=ANY(%(exchanges)s)
@@ -63,8 +63,17 @@ class MarketSignalReader:
                     sig={x["session_date"]:x for x in sr}
                     if len(sig)!=len(sr) or set(sig)!=set(dates):
                         raise Fault("SIGNAL_GRID_MISMATCH","Signal rows must match expected sessions")
-                    if any(x["data_status"]!="valid" and (x["entry_signal"] is not None or x["exit_signal"] is not None) for x in sr):
-                        raise Fault("INVALID_SIGNAL_STATUS","Nonvalid signal row contains a decision")
+                    # S2 data_status describes entry availability, not the independent
+                    # exit expression. Warmup/undefined entry may have a known exit;
+                    # missing-bar or unrecognized status must never permit a decision.
+                    for x in sr:
+                        if x["data_status"] == "valid":
+                            continue
+                        if (x["data_status"] == "unavailable" and x["entry_signal"] is None
+                                and x["reason"] in ("warmup", "undefined_expression")):
+                            continue
+                        if x["entry_signal"] is not None or x["exit_signal"] is not None:
+                            raise Fault("INVALID_SIGNAL_STATUS","Nonvalid signal row contains an inconsistent decision")
                     yield id_,([Bar(b["session_date"],b["open"],b["high"],b["low"],b["close"],b["volume"]) for b in br],
                         [sig[d]["entry_signal"] for d in dates],[sig[d]["exit_signal"] for d in dates],warnings,cov["price_basis"]),None
                 except Fault as exc:
