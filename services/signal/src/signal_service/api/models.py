@@ -13,7 +13,7 @@ class Strategy(StrictModel):
     entry: dict[str,Any]
     exit: dict[str,Any] | None = None
     outputs: dict[str,dict[str,Any]] = Field(default_factory=dict,max_length=64)
-    semantics_version: Literal["explorer-1"]
+    semantics_version: Literal["explorer-1", "explorer-2"]
 
 class Signals(StrictModel):
     strategy_version_id: UUID

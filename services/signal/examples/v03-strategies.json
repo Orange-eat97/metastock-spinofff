@@ -1,0 +1,404 @@
+{
+  "valid_payloads": [
+    {
+      "name": "MA crossover",
+      "entry": {
+        "call": "cross_above",
+        "args": [
+          {
+            "call": "wma",
+            "args": [
+              {
+                "field": "close"
+              },
+              {
+                "literal": 10
+              }
+            ]
+          },
+          {
+            "call": "trima",
+            "args": [
+              {
+                "field": "close"
+              },
+              {
+                "literal": 30
+              }
+            ]
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "fast": {
+          "call": "wma",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 10
+            }
+          ]
+        },
+        "slow": {
+          "call": "trima",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 30
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    },
+    {
+      "name": "ADX trend",
+      "entry": {
+        "call": "and",
+        "args": [
+          {
+            "call": "gt",
+            "args": [
+              {
+                "call": "adx",
+                "args": [
+                  {
+                    "field": "high"
+                  },
+                  {
+                    "field": "low"
+                  },
+                  {
+                    "field": "close"
+                  },
+                  {
+                    "literal": 14
+                  }
+                ]
+              },
+              {
+                "literal": 25
+              }
+            ]
+          },
+          {
+            "call": "gt",
+            "args": [
+              {
+                "call": "plus_di",
+                "args": [
+                  {
+                    "field": "high"
+                  },
+                  {
+                    "field": "low"
+                  },
+                  {
+                    "field": "close"
+                  },
+                  {
+                    "literal": 14
+                  }
+                ]
+              },
+              {
+                "call": "minus_di",
+                "args": [
+                  {
+                    "field": "high"
+                  },
+                  {
+                    "field": "low"
+                  },
+                  {
+                    "field": "close"
+                  },
+                  {
+                    "literal": 14
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "adx": {
+          "call": "adx",
+          "args": [
+            {
+              "field": "high"
+            },
+            {
+              "field": "low"
+            },
+            {
+              "field": "close"
+            },
+            {
+              "literal": 14
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    },
+    {
+      "name": "Stochastic recovery",
+      "entry": {
+        "call": "cross_above",
+        "args": [
+          {
+            "call": "stoch_k",
+            "args": [
+              {
+                "field": "high"
+              },
+              {
+                "field": "low"
+              },
+              {
+                "field": "close"
+              },
+              {
+                "literal": 5
+              },
+              {
+                "literal": 3
+              },
+              {
+                "literal": 1
+              }
+            ]
+          },
+          {
+            "literal": 20
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "k": {
+          "call": "stoch_k",
+          "args": [
+            {
+              "field": "high"
+            },
+            {
+              "field": "low"
+            },
+            {
+              "field": "close"
+            },
+            {
+              "literal": 5
+            },
+            {
+              "literal": 3
+            },
+            {
+              "literal": 1
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    },
+    {
+      "name": "Recent breakout",
+      "entry": {
+        "call": "recent_event",
+        "args": [
+          {
+            "call": "gt",
+            "args": [
+              {
+                "field": "close"
+              },
+              {
+                "call": "lag",
+                "args": [
+                  {
+                    "call": "rolling_max",
+                    "args": [
+                      {
+                        "field": "high"
+                      },
+                      {
+                        "literal": 20
+                      }
+                    ]
+                  },
+                  {
+                    "literal": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "literal": 5
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "days": {
+          "call": "bars_since",
+          "args": [
+            {
+              "call": "gt",
+              "args": [
+                {
+                  "field": "close"
+                },
+                {
+                  "call": "lag",
+                  "args": [
+                    {
+                      "call": "rolling_max",
+                      "args": [
+                        {
+                          "field": "high"
+                        },
+                        {
+                          "literal": 20
+                        }
+                      ]
+                    },
+                    {
+                      "literal": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    },
+    {
+      "name": "Event reference",
+      "entry": {
+        "call": "gt",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "call": "value_when",
+            "args": [
+              {
+                "literal": 2
+              },
+              {
+                "call": "gt",
+                "args": [
+                  {
+                    "field": "close"
+                  },
+                  {
+                    "call": "lag",
+                    "args": [
+                      {
+                        "call": "rolling_max",
+                        "args": [
+                          {
+                            "field": "high"
+                          },
+                          {
+                            "literal": 20
+                          }
+                        ]
+                      },
+                      {
+                        "literal": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "field": "close"
+              }
+            ]
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "last_breakout": {
+          "call": "value_when",
+          "args": [
+            {
+              "literal": 1
+            },
+            {
+              "call": "gt",
+              "args": [
+                {
+                  "field": "close"
+                },
+                {
+                  "call": "lag",
+                  "args": [
+                    {
+                      "call": "rolling_max",
+                      "args": [
+                        {
+                          "field": "high"
+                        },
+                        {
+                          "literal": 20
+                        }
+                      ]
+                    },
+                    {
+                      "literal": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "close"
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    }
+  ],
+  "rejected_payload": {
+    "name": "Repainting rejected",
+    "entry": {
+      "call": "gt",
+      "args": [
+        {
+          "call": "zig",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 5
+            }
+          ]
+        },
+        {
+          "field": "close"
+        }
+      ]
+    },
+    "exit": null,
+    "outputs": {},
+    "semantics_version": "explorer-2"
+  }
+}

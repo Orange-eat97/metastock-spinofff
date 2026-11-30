@@ -3,7 +3,7 @@ import hashlib
 import json
 import math
 import re
-from .function_spec import FIELDS, SPECS, SEMANTICS
+from .function_spec import FIELDS, SEMANTICS_VERSIONS, registry, period_minimum
 
 class Invalid(ValueError):
     def __init__(self, path, message):
@@ -17,8 +17,10 @@ def digest(value):
     return hashlib.sha256(canonical(value).encode("utf-8")).hexdigest()
 
 def validate_strategy(strategy):
-    if strategy.get("semantics_version") != SEMANTICS:
-        raise Invalid("semantics_version", "unsupported semantics; use explorer-1")
+    version = strategy.get("semantics_version")
+    if version not in SEMANTICS_VERSIONS:
+        raise Invalid("semantics_version", "unsupported semantics; use explorer-1 or explorer-2")
+    specs = registry(version)
     count = 0
     def visit(node, path, depth=1):
         nonlocal count
@@ -43,9 +45,9 @@ def validate_strategy(strategy):
         if set(node) != {"call", "args"} or not isinstance(node["call"], str):
             raise Invalid(path, "expected field, literal or call with args")
         name, args = node["call"], node["args"]
-        if name not in SPECS:
+        if name not in specs:
             raise Invalid(path, "unsupported function; see /v1/functions")
-        s = SPECS[name]
+        s = specs[name]
         if not isinstance(args, list) or len(args) != len(s["arguments"]):
             raise Invalid(path, "wrong argument count")
         types = []
@@ -64,9 +66,7 @@ def validate_strategy(strategy):
                     if type(val) not in (int, float) or not 0 < val <= 2000:
                         raise Invalid(p, "positive literal multiplier, maximum 2000")
                 else:
-                    minimum = 0 if expected == "L" else 1
-                    if name in ("ema", "rsi", "bollinger_upper", "bollinger_mid", "bollinger_lower") or name.startswith("macd_"):
-                        minimum = 2
+                    minimum = period_minimum(name, i, expected, s)
                     if type(val) is not int or not minimum <= val <= 2000:
                         raise Invalid(p, f"integer literal in [{minimum},2000] required")
             elif t != expected:

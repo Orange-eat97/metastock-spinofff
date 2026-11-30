@@ -2,7 +2,7 @@ import numpy as np
 from ..adapters.expression_numpy import Evaluator, scalar
 
 def evaluate_symbol(strategy, dates, fields, start, end, backend, diagnostics=False):
-    evaluator = Evaluator(fields,backend)
+    evaluator = Evaluator(fields,backend,strategy["semantics_version"])
     entry = evaluator.evaluate(strategy["entry"],"entry")
     exit_ = evaluator.evaluate(strategy["exit"],"exit") if strategy["exit"] is not None else None
     outputs = {k:evaluator.evaluate(v,f"outputs.{k}") for k,v in strategy["outputs"].items()}

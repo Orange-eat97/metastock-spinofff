@@ -1,0 +1,906 @@
+{
+  "source_validator_commit": "34928954d9f4bb0eb9ce98f6df577be88b5a99d2",
+  "semantics_version": "explorer-2",
+  "allowlist": [
+    {
+      "name": "RSI",
+      "canonical_rag_id": null,
+      "target": "rsi(close,n)",
+      "backend": "talib",
+      "required_fields": "close",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "index 0–100",
+      "supported_variants": "TA-Lib seed and flat RSI=0",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_frozen_golden",
+        "test_wrapper_parity[rsi]"
+      ]
+    },
+    {
+      "name": "Mov",
+      "canonical_rag_id": null,
+      "target": "sma(x,n), ema(x,n), wma(x,n), trima(x,n)",
+      "backend": "talib",
+      "required_fields": "any numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "input",
+      "supported_variants": "Only simple/exponential/weighted/triangular; WMA/TRIMA n>=2",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_wrapper_parity"
+      ]
+    },
+    {
+      "name": "Cross",
+      "canonical_rag_id": null,
+      "target": "cross_above(a,b)",
+      "backend": "numpy",
+      "required_fields": "two numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "boolean",
+      "supported_variants": "Previous <=, current >; reverse via cross_below",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_cross_lag_and_gaps"
+      ]
+    },
+    {
+      "name": "Ref",
+      "canonical_rag_id": null,
+      "target": "lag(x,n)",
+      "backend": "numpy",
+      "required_fields": "any series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "input",
+      "supported_variants": "Ref(x,-n); no future offset",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_invalid",
+        "test_numpy_registry_dispatch"
+      ]
+    },
+    {
+      "name": "HHV",
+      "canonical_rag_id": null,
+      "target": "rolling_max(x,n)",
+      "backend": "talib",
+      "required_fields": "any numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "input",
+      "supported_variants": "Complete trailing window",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_hand_oracles"
+      ]
+    },
+    {
+      "name": "LLV",
+      "canonical_rag_id": null,
+      "target": "rolling_min(x,n)",
+      "backend": "talib",
+      "required_fields": "any numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "input",
+      "supported_variants": "Complete trailing window",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_wrapper_parity[rolling_min]"
+      ]
+    },
+    {
+      "name": "MACD",
+      "canonical_rag_id": "function.macd",
+      "target": "macd_line/signal/hist(x,fast,slow,signal)",
+      "backend": "talib",
+      "required_fields": "close",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "price",
+      "supported_variants": "Explicit periods; common TA-Lib MACD seed/warmup",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_frozen_golden",
+        "test_wrapper_parity"
+      ]
+    },
+    {
+      "name": "If",
+      "canonical_rag_id": "function.if",
+      "target": "if_else(c,a,b)",
+      "backend": "numpy",
+      "required_fields": "typed series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "selected branch",
+      "supported_variants": "Known condition; selected branch only",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_strict_unknown_and_selected_branch"
+      ]
+    },
+    {
+      "name": "Abs",
+      "canonical_rag_id": "function.abs",
+      "target": "abs(x)",
+      "backend": "numpy",
+      "required_fields": "numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "input",
+      "supported_variants": "Absolute value",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_numpy_registry_dispatch[abs]"
+      ]
+    },
+    {
+      "name": "Sum",
+      "canonical_rag_id": "function.sum",
+      "target": "rolling_sum(x,n), count_true(c,n)",
+      "backend": "mixed",
+      "required_fields": "numeric or Boolean series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "input or count",
+      "supported_variants": "Strict complete window, true=1 false=0",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_event_oracles",
+        "test_wrapper_parity[rolling_sum]"
+      ]
+    },
+    {
+      "name": "ROC",
+      "canonical_rag_id": "function.roc",
+      "target": "roc(x,n); sub(x,lag(x,n))",
+      "backend": "mixed",
+      "required_fields": "numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "percentage points or input",
+      "supported_variants": "Percent vs point change; zero denominator unknown",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_hand_oracles",
+        "test_math"
+      ]
+    },
+    {
+      "name": "ATR",
+      "canonical_rag_id": "function.atr",
+      "target": "atr(high,low,close,n)",
+      "backend": "talib",
+      "required_fields": "high,low,close",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "price",
+      "supported_variants": "Native ATR seed",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_frozen_golden",
+        "test_wrapper_parity[atr]"
+      ]
+    },
+    {
+      "name": "Max",
+      "canonical_rag_id": "function.max",
+      "target": "maximum(a,b)",
+      "backend": "numpy",
+      "required_fields": "two numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "input",
+      "supported_variants": "Elementwise, not rolling",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_math"
+      ]
+    },
+    {
+      "name": "Min",
+      "canonical_rag_id": "function.min",
+      "target": "minimum(a,b)",
+      "backend": "numpy",
+      "required_fields": "two numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "input",
+      "supported_variants": "Elementwise, not rolling",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_math"
+      ]
+    },
+    {
+      "name": "Cum",
+      "canonical_rag_id": "function.cum",
+      "target": "cum(x)",
+      "backend": "numpy",
+      "required_fields": "numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "input",
+      "supported_variants": "Full contiguous segment; reset on unknown",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_cum_wilders"
+      ]
+    },
+    {
+      "name": "ValueWhen",
+      "canonical_rag_id": "function.valuewhen",
+      "target": "value_when(n,c,x)",
+      "backend": "numpy",
+      "required_fields": "Boolean condition and typed value",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "selected value",
+      "supported_variants": "Nth true event; missing selected value retained; unknown condition resets",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_event_oracles",
+        "test_unknown_event_value_not_skipped"
+      ]
+    },
+    {
+      "name": "BarsSince",
+      "canonical_rag_id": "function.barssince",
+      "target": "bars_since(c)",
+      "backend": "numpy",
+      "required_fields": "Boolean condition",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "sessions",
+      "supported_variants": "True bar=0; before first event unknown",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_event_oracles",
+        "test_gap_reset"
+      ]
+    },
+    {
+      "name": "LastValue",
+      "canonical_rag_id": null,
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: historical use may leak future; use reporting/as-of",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "ADX",
+      "canonical_rag_id": "function.adx",
+      "target": "adx(high,low,close,n)",
+      "backend": "talib",
+      "required_fields": "high,low,close",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "index 0–100",
+      "supported_variants": "n>=2; lookback 2n-1",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_wrapper_parity[adx]"
+      ]
+    },
+    {
+      "name": "Alert",
+      "canonical_rag_id": "function.alert",
+      "target": "recent_event(c,n)",
+      "backend": "numpy",
+      "required_fields": "Boolean condition",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "boolean",
+      "supported_variants": "Current-inclusive n-session full-known window",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_event_oracles",
+        "test_gap_reset"
+      ]
+    },
+    {
+      "name": "AroonDown",
+      "canonical_rag_id": "function.aroondown",
+      "target": "aroon_down(high,low,n)",
+      "backend": "talib",
+      "required_fields": "high,low",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "index 0–100",
+      "supported_variants": "n>=2; AROON down first output",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_wrapper_parity[aroon_down]"
+      ]
+    },
+    {
+      "name": "AroonUp",
+      "canonical_rag_id": "function.aroonup",
+      "target": "aroon_up(high,low,n)",
+      "backend": "talib",
+      "required_fields": "high,low",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "index 0–100",
+      "supported_variants": "n>=2; AROON up second output",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_wrapper_parity[aroon_up]"
+      ]
+    },
+    {
+      "name": "ATAN",
+      "canonical_rag_id": "function.atan",
+      "target": "atan2(y,x)",
+      "backend": "numpy",
+      "required_fields": "two numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "radians",
+      "supported_variants": "New engine angle; card Y-like then X-like, units ambiguous; NumPy (0,0) convention",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_trig_and_domain"
+      ]
+    },
+    {
+      "name": "BBandBot",
+      "canonical_rag_id": "function.bbandbot",
+      "target": "bollinger_lower(x,n,k)",
+      "backend": "talib",
+      "required_fields": "numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "input",
+      "supported_variants": "SMA, symmetric positive multiplier, population std",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_frozen_golden"
+      ]
+    },
+    {
+      "name": "BBandTop",
+      "canonical_rag_id": "function.bbandtop",
+      "target": "bollinger_upper(x,n,k)",
+      "backend": "talib",
+      "required_fields": "numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "input",
+      "supported_variants": "SMA, symmetric positive multiplier, population std",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_frozen_golden"
+      ]
+    },
+    {
+      "name": "Cos",
+      "canonical_rag_id": "function.cos",
+      "target": "cos(x)",
+      "backend": "numpy",
+      "required_fields": "numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "dimensionless",
+      "supported_variants": "Radian input; card does not specify unit",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_trig_and_domain"
+      ]
+    },
+    {
+      "name": "Divergence",
+      "canonical_rag_id": "function.divergence",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: ZigZag/repainting risk",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "Fml",
+      "canonical_rag_id": "function.fml",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: stored expression references",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "FmlVar",
+      "canonical_rag_id": "function.fmlvar",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: named intermediates",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "Input",
+      "canonical_rag_id": "function.input",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: UI parameter prompts; use AST literals",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "MDI",
+      "canonical_rag_id": "function.mdi",
+      "target": "minus_di(high,low,close,n)",
+      "backend": "talib",
+      "required_fields": "high,low,close",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "index 0–100",
+      "supported_variants": "n>=2; MINUS_DI native seed",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_wrapper_parity[minus_di]"
+      ]
+    },
+    {
+      "name": "PDI",
+      "canonical_rag_id": "function.pdi",
+      "target": "plus_di(high,low,close,n)",
+      "backend": "talib",
+      "required_fields": "high,low,close",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "index 0–100",
+      "supported_variants": "n>=2; PLUS_DI native seed",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_wrapper_parity[plus_di]"
+      ]
+    },
+    {
+      "name": "Peak",
+      "canonical_rag_id": "function.peak",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: confirmed swing semantics required",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "PeakBars",
+      "canonical_rag_id": "function.peakbars",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: confirmed swing semantics required",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "RVI",
+      "canonical_rag_id": "function.rvi",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "optional spike blocked: Relative Volatility Index not Relative Vigor Index; no verified library",
+      "parity_status": "not_applicable",
+      "disposition": "optional_not_implemented",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "Security",
+      "canonical_rag_id": "function.security",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: cross-instrument access and causality",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "Sin",
+      "canonical_rag_id": "function.sin",
+      "target": "sin(x)",
+      "backend": "numpy",
+      "required_fields": "numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "dimensionless",
+      "supported_variants": "Radian input; card does not specify unit",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_trig_and_domain"
+      ]
+    },
+    {
+      "name": "Sqrt",
+      "canonical_rag_id": "function.sqrt",
+      "target": "sqrt(x)",
+      "backend": "numpy",
+      "required_fields": "numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "sqrt(input)",
+      "supported_variants": "Negative input undefined",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_trig_and_domain"
+      ]
+    },
+    {
+      "name": "Stdev",
+      "canonical_rag_id": "function.stdev",
+      "target": "rolling_std(x,n)",
+      "backend": "talib",
+      "required_fields": "numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": true,
+      "units": "input",
+      "supported_variants": "Population ddof=0",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_hand_oracles"
+      ]
+    },
+    {
+      "name": "Stoch",
+      "canonical_rag_id": "function.stoch",
+      "target": "stoch_k/stoch_d(high,low,close,fast_k,slow_k,slow_d)",
+      "backend": "talib",
+      "required_fields": "high,low,close",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "index 0–100",
+      "supported_variants": "SMA slowing and D; choose slow_d=1 for main K without extra D warmup; card specifies only K and slowing",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_wrapper_parity",
+        "test_flat_zero_range_and_boundary"
+      ]
+    },
+    {
+      "name": "StochMomentum",
+      "canonical_rag_id": "function.stochmomentum",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "optional spike blocked: SMI not STOCH or STOCHRSI; no verified library",
+      "parity_status": "not_applicable",
+      "disposition": "optional_not_implemented",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "Trough",
+      "canonical_rag_id": "function.trough",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: confirmed swing semantics required",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "TroughBars",
+      "canonical_rag_id": "function.troughbars",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: confirmed swing semantics required",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "Typical",
+      "canonical_rag_id": "function.typical",
+      "target": "typical(high,low,close)",
+      "backend": "talib",
+      "required_fields": "high,low,close",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "price",
+      "supported_variants": "TYPPRICE=(H+L+C)/3",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_hand_oracles"
+      ]
+    },
+    {
+      "name": "Var",
+      "canonical_rag_id": "function.var",
+      "target": "variance(x,n)",
+      "backend": "talib",
+      "required_fields": "numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "input squared",
+      "supported_variants": "Population variance; n=1 -> 0",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_hand_oracles"
+      ]
+    },
+    {
+      "name": "Wilders",
+      "canonical_rag_id": "function.wilders",
+      "target": "wilders(x,n)",
+      "backend": "numpy",
+      "required_fields": "numeric series",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "input",
+      "supported_variants": "Mean seed n; alpha=1/n; n=1 identity; reset gaps",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "local_reference_tests_passed",
+      "tests": [
+        "test_cum_wilders"
+      ]
+    },
+    {
+      "name": "WillR",
+      "canonical_rag_id": "function.willr",
+      "target": "willr(high,low,close,n)",
+      "backend": "talib",
+      "required_fields": "high,low,close",
+      "version": "explorer-2",
+      "existing_v1_subset": false,
+      "units": "index -100–0",
+      "supported_variants": "n>=2; TA-Lib zero-range convention 0 (test pending)",
+      "unsupported_reason": null,
+      "parity_status": "not_established",
+      "disposition": "implemented",
+      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "tests": [
+        "test_flat_zero_range_and_boundary"
+      ]
+    },
+    {
+      "name": "WriteIf",
+      "canonical_rag_id": "function.writeif",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: reporting text, not numeric AST",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "WriteVal",
+      "canonical_rag_id": "function.writeval",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: reporting text, not numeric AST",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    },
+    {
+      "name": "Zig",
+      "canonical_rag_id": "function.zig",
+      "target": null,
+      "backend": null,
+      "required_fields": null,
+      "version": null,
+      "existing_v1_subset": false,
+      "units": null,
+      "supported_variants": null,
+      "unsupported_reason": "deferred: repainting prohibited",
+      "parity_status": "not_applicable",
+      "disposition": "deferred",
+      "qa_status": "not_applicable",
+      "tests": []
+    }
+  ],
+  "extras": [
+    {
+      "name": "Round",
+      "canonical_rag_id": "function.round",
+      "disposition": "optional_not_implemented",
+      "reason": "ties convention not verified"
+    },
+    {
+      "name": "Harami / Harami Cross / Dark Cloud Cover",
+      "canonical_rag_id": null,
+      "disposition": "optional_not_implemented",
+      "reason": "pilot deferred until B1/B2 backend acceptance; no claim of signed pattern parity"
+    },
+    {
+      "name": "BigWhite / BigBlack",
+      "canonical_rag_id": null,
+      "disposition": "optional_not_implemented",
+      "reason": "no established equivalent to TA-Lib long-line patterns"
+    }
+  ]
+}
