@@ -12,7 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from .. import __version__
 from ..domain.ast import Invalid
 from ..domain.errors import ServiceError
-from ..domain.function_spec import SPECS,SEMANTICS,FIELDS
+from ..domain.function_spec import SEMANTICS,SEMANTICS_VERSIONS,FIELDS,registry,period_minimum
 from ..adapters.postgres import Postgres,BUILD,DEPENDENCY_DIGEST
 from ..adapters.talib_indicators import TalibBackend
 from .models import Command,Strategy,Signals,Screening,Run
@@ -128,24 +128,26 @@ def version():
 
 @app.get("/v1/capabilities")
 def capabilities():
-    return {**version(),"http_contract":"v1","sql_contract":"v1","semantics_versions":[SEMANTICS],
+    return {**version(),"http_contract":"v1","sql_contract":"v1","semantics_versions":list(SEMANTICS_VERSIONS),
             "fields":FIELDS,"features":{"diagnostics":True,"screening":True,"formula_parser":False,"custom_functions":False},
             "limits":{"nodes":256,"depth":24,"period":2000,"instruments":1000,"date_range_days":3660,"request_bytes":65536,"active_jobs":1}}
 
 @app.get("/v1/functions")
-def functions(limit:int=Query(50,ge=1,le=100),cursor:str|None=Query(None,max_length=64),backend:Literal["numpy","talib"]|None=None):
-    names=sorted(n for n,s in SPECS.items() if backend is None or s["backend"]==backend)
+def functions(limit:int=Query(50,ge=1,le=100),cursor:str|None=Query(None,max_length=64),backend:Literal["numpy","talib"]|None=None,
+              semantics_version:Literal["explorer-1","explorer-2"]=SEMANTICS):
+    specs=registry(semantics_version)
+    names=sorted(n for n,s in specs.items() if backend is None or s["backend"]==backend)
     if cursor is not None:
         if cursor not in names: raise ServiceError("INVALID_CURSOR","unknown function cursor")
         names=[n for n in names if n>cursor]
     selected=names[:limit]
     items=[]
     for n in selected:
-        s=SPECS[n]
+        s=specs[n]
         params=[]
         for idx,typ in enumerate(s["arguments"]):
             if typ in ("I","L","P"):
-                low=0 if typ=="L" else 2 if n in ("ema","rsi","bollinger_upper","bollinger_mid","bollinger_lower") or n.startswith("macd_") else 1
+                low=period_minimum(n,idx,typ,s)
                 params.append({"index":idx,"literal_only":True,"minimum":low if typ!="P" else 0,"exclusive_minimum":typ=="P","maximum":2000,"integer":typ!="P"})
         items.append({**s,"parameters":params,"backend_version":TalibBackend.version if s["backend"]=="talib" else np.__version__,
                       "constraints":["fast < slow"] if n.startswith("macd_") else []})

@@ -4,7 +4,8 @@ Reason 0 known, 1 warmup, 2 undefined. Missing current bar is handled at publica
 from dataclasses import dataclass
 import numpy as np
 from ..domain.ast import canonical
-from ..domain.function_spec import SPECS
+from ..domain.function_spec import SEMANTICS, registry
+from .event_numpy import EVENT_NAMES, calculate as calculate_event
 
 @dataclass
 class Series:
@@ -27,7 +28,15 @@ def make(values, reason, kind):
     return Series(values, np.where(valid, 0, np.maximum(reason, 1)).astype(np.uint8), kind)
 
 def lookback(name, params):
+    if name == "typical":
+        return 0
     n = int(params[0])
+    if name == "adx":
+        return 2*n-1
+    if name in ("aroon_up", "aroon_down", "plus_di", "minus_di"):
+        return n
+    if name in ("stoch_k", "stoch_d"):
+        return sum(params)-3
     if name.startswith("macd_"):
         return int(params[1])+int(params[2])-2
     return n if name in ("rsi","atr","roc") else n-1
@@ -47,9 +56,10 @@ def indicator(backend, name, series, params):
     return make(out, reason, "N")
 
 class Evaluator:
-    def __init__(self, fields, backend):
+    def __init__(self, fields, backend, semantics_version=SEMANTICS):
         self.fields = fields
         self.backend = backend
+        self.specs = registry(semantics_version)
         self.size = len(fields["close"])
         self.present = np.logical_and.reduce([np.isfinite(v) for v in fields.values()])
         self.cache = {}
@@ -75,10 +85,12 @@ class Evaluator:
             val = node["literal"]
             return make(np.full(self.size, val), 0, "B" if type(val) is bool else "N")
         name = node["call"]
-        spec = SPECS[name]
+        spec = self.specs[name]
         if spec["backend"] == "talib":
             count = sum(t == "N" for t in spec["arguments"])
             return indicator(self.backend,name,args[:count],[a["literal"] for a in node["args"][count:]])
+        if name in EVENT_NAMES:
+            return make(*calculate_event(name, args, [a.get("literal") for a in node["args"]]))
         x = args[0].values
         y = args[1].values if len(args)>1 else None
         reason = np.maximum.reduce([s.reason for s in args])
@@ -100,8 +112,8 @@ class Evaluator:
             good &= np.isfinite(xp)&np.isfinite(yp)
             v = (xp<=yp)&(x>y) if name=="cross_above" else (xp>=yp)&(x<y)
         else:
-            unary = {"abs":np.abs, "not":np.logical_not}
-            binary = {"add":np.add,"sub":np.subtract,"mul":np.multiply,"div":np.divide,
+            unary = {"abs":np.abs, "not":np.logical_not, "cos":np.cos, "sin":np.sin, "sqrt":np.sqrt}
+            binary = {"maximum":np.maximum,"minimum":np.minimum,"atan2":np.arctan2,"add":np.add,"sub":np.subtract,"mul":np.multiply,"div":np.divide,
                       "eq":np.equal,"ne":np.not_equal,"lt":np.less,"le":np.less_equal,
                       "gt":np.greater,"ge":np.greater_equal,"and":np.logical_and,"or":np.logical_or}
             with np.errstate(all="ignore"):
