@@ -1,0 +1,6 @@
+from typing import Protocol
+from datetime import date
+
+class MarketReader(Protocol):
+    def check(self, revision: int, instruments: list[int]) -> dict: ...
+    def batches(self, revision: int, instruments: list[int], start: date, end: date): ...

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-signal-service"
+version = "0.2.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "numpy==2.2.6",
+  "TA-Lib==0.6.8",
+  "fastapi==0.116.1",
+  "pydantic==2.11.7",
+  "psycopg[binary]==3.2.10",
+  "uvicorn==0.35.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.1", "httpx==0.28.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
