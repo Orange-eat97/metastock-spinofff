@@ -1,5 +1,6 @@
 import os
 from uuid import uuid4
+from datetime import timezone
 from .domain import Fault,digest
 from psycopg import connect
 from psycopg.rows import dict_row
@@ -8,13 +9,49 @@ from psycopg.types.json import Jsonb
 def db():
     return connect(os.environ['MARKET_DATABASE_URL'],row_factory=dict_row,options='-c search_path=market_private,pg_catalog',connect_timeout=5)
 
-def submit(operation,request_id,key,payload):
+def submit(operation,request_id,key,payload, *, now=None):
+    from datetime import datetime, timezone
+    from .refresh import plan_request, replay_job
     h=digest(payload); rid=uuid4()
     with db() as c:
-        inserted=c.execute("INSERT INTO jobs(run_id,operation,idempotency_key,request_id,canonical_payload,request_hash,status) VALUES(%s,%s,%s,%s,%s,%s,'pending') ON CONFLICT(operation,idempotency_key) DO NOTHING RETURNING run_id",(rid,operation,key,request_id,Jsonb(payload),h)).fetchone()
+        # Serialize key admission before resolving any relative dates or fetching coverage.
+        c.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))',(operation+':'+key,))
         row=c.execute('SELECT * FROM jobs WHERE operation=%s AND idempotency_key=%s',(operation,key)).fetchone()
-        if row['request_hash']!=h: raise Fault('IDEMPOTENCY_CONFLICT','Key already used with different payload',409)
-        return row,bool(inserted)
+        if replay_job(row,payload) is not None:
+            return row,False
+        if operation=='ingestions':
+            parent=c.execute('SELECT revision FROM revision_head WHERE singleton FOR SHARE').fetchone()['revision']
+            known={}; observed={}
+            if parent is not None:
+                rows=c.execute("""SELECT i.ticker,i.exchange,ident.stable_key,c.* FROM instrument_revisions i
+                    JOIN instruments ident USING(instrument_id)
+                    JOIN coverage c USING(instrument_id) WHERE c.revision=%s
+                    AND i.valid_from_rev<=%s AND (i.valid_to_rev IS NULL OR %s<i.valid_to_rev)
+                    AND i.ticker=ANY(%s)""",(parent,parent,parent,payload['tickers'])).fetchall()
+                for r in rows:
+                    if r['ticker'] in known:
+                        raise Fault('AMBIGUOUS_TICKER','Ticker maps to multiple instruments',409)
+                    if r['stable_key']!=f"{r['exchange']}:{r['ticker']}":
+                        raise Fault('IDENTITY_REVIEW_REQUIRED','Provider ticker does not resolve to existing stable identity',409)
+                    known[r['ticker']]=r
+                if payload['provider']=='yahoo' and known:
+                    mapped={}
+                    for r in c.execute("SELECT external_symbol,instrument_id FROM provider_mappings WHERE source='yahoo' AND exchange='XNYS' AND effective_to IS NULL AND external_symbol=ANY(%s)",(list(known),)):
+                        if r['external_symbol'] in mapped:
+                            raise Fault('IDENTITY_REVIEW_REQUIRED','Ambiguous Yahoo mapping',409)
+                        mapped[r['external_symbol']]=r['instrument_id']
+                    if any(mapped.get(t)!=r['instrument_id'] for t,r in known.items()):
+                        raise Fault('IDENTITY_REVIEW_REQUIRED','Existing Yahoo identity lacks reviewed provider mapping',409)
+                if (payload['mode']=='refresh' or payload['provider']=='yahoo') and known:
+                    by_id={r['instrument_id']:t for t,r in known.items()}
+                    for r in c.execute("""SELECT instrument_id,session_date FROM bar_revisions
+                        WHERE instrument_id=ANY(%s) AND valid_from_rev<=%s AND (valid_to_rev IS NULL OR %s<valid_to_rev)
+                        AND (%s::date IS NULL OR session_date >= %s::date)
+                        AND (%s::date IS NULL OR session_date <= %s::date)""",(list(by_id),parent,parent,payload.get('start_date'),payload.get('start_date'),payload.get('end_date'),payload.get('end_date'))):
+                        observed.setdefault(by_id[r['instrument_id']],set()).add(str(r['session_date']))
+            payload=plan_request(payload,parent,known,observed,now or datetime.now(timezone.utc),int(os.getenv('MARKET_BACKFILL_YEARS','3')))
+        row=c.execute("INSERT INTO jobs(run_id,operation,idempotency_key,request_id,canonical_payload,request_hash,status) VALUES(%s,%s,%s,%s,%s,%s,'pending') RETURNING *",(rid,operation,key,request_id,Jsonb(payload),h)).fetchone()
+        return row,True
 
 def finish(c,rid,ids,summary,warnings):
     c.execute("UPDATE jobs SET status='succeeded',finished_at=now(),result_ids=%s,summary=%s,warnings=%s WHERE run_id=%s",(Jsonb(ids),Jsonb(summary),Jsonb(warnings),rid))
@@ -24,20 +61,26 @@ def persist_stage(c,rid,source,bars,scopes,report):
     c.execute('INSERT INTO ingest_runs(run_id,quality_report_id,source,scopes,structural_errors) VALUES(%s,%s,%s,%s,%s)',(rid,qid,source,Jsonb(scopes),report['rejected']))
     with c.cursor() as cur:
         cur.executemany('INSERT INTO staged_bars VALUES(%s,%s,%s,%s)',[(rid,b['stable_key'],b['date'],Jsonb(b)) for b in bars])
-    finish(c,rid,{'ingest_run_id':str(rid),'quality_report_id':str(qid)},report,['STRUCTURAL_ERRORS'] if report['rejected'] else [])
+    finish(c,rid,{'ingest_run_id':str(rid),'quality_report_id':str(qid)},report,sorted(set(['STRUCTURAL_ERRORS'] if report['rejected'] else []) | {w for s in scopes.values() for w in s.get('provider_warnings',[])} | ({'MISSING_SESSIONS'} if report['missing'] else set())))
 
 def publish(c,rid,payload):
     parent=c.execute('SELECT revision FROM revision_head WHERE singleton FOR UPDATE').fetchone()['revision']
     if parent!=payload['expected_parent_revision']: raise Fault('STALE_PARENT','Parent revision changed',409)
     runs=payload['ingest_run_ids']; scopes={}; bars={}; partial=False
     for run in runs:
-        ing=c.execute("SELECT i.* FROM ingest_runs i JOIN jobs j USING(run_id) WHERE run_id=%s AND status='succeeded'",(run,)).fetchone()
+        ing=c.execute("SELECT i.*,j.canonical_payload FROM ingest_runs i JOIN jobs j USING(run_id) WHERE run_id=%s AND status='succeeded'",(run,)).fetchone()
         if not ing: raise Fault('MISSING_INGEST','Validated ingest not found',404)
+        from .refresh import check_parent
+        plan=ing['canonical_payload'].get('_plan')
+        if plan and (ing['canonical_payload'].get('mode')=='refresh' or plan['source']=='yahoo'):
+            check_parent(plan,parent)
         partial |= bool(ing['structural_errors'])
         for k,s in ing['scopes'].items():
             if k in scopes:
                 old=scopes[k]
                 if any(old[x]!=s[x] for x in ('ticker','source','price_basis','exchange')): raise Fault('MIXED_SERIES','Incompatible series',409)
+                if s['source']=='yahoo' and old.get('provider_metadata')!=s.get('provider_metadata'):
+                    raise Fault('IDENTITY_REVIEW_REQUIRED','Vendor metadata differs across ingestions',409)
                 s=dict(s,start=min(old['start'],s['start']),end=max(old['end'],s['end']),sessions={**old['sessions'],**s['sessions']})
             scopes[k]=s
         for row in c.execute('SELECT row_data FROM staged_bars WHERE run_id=%s',(run,)):
@@ -46,7 +89,7 @@ def publish(c,rid,payload):
             bars[key]=(b,run)
     if partial and not payload['allow_partial']: raise Fault('STRUCTURAL_ERRORS','Strict publication refused',409)
     if not bars: raise Fault('NO_DATA','No clean bars to publish',409)
-    changed=[]; new_scopes=[]; new_sessions={}; ids={}
+    changed=[]; added_count=0; corrected_count=0; new_scopes=[]; new_sessions={}; ids={}
     for k,s in scopes.items():
         row=c.execute('SELECT instrument_id FROM instruments WHERE stable_key=%s',(k,)).fetchone()
         if row:
@@ -57,16 +100,26 @@ def publish(c,rid,payload):
             if meta['ticker']!=s['ticker']: raise Fault('IDENTITY_REVIEW_REQUIRED','Ticker change requires reviewed mapping',409)
             cov=c.execute('SELECT start_date,end_date FROM coverage WHERE revision=%s AND instrument_id=%s',(parent,i)).fetchone()
             if cov and (s['start']<str(cov['start_date']) or s['end']>str(cov['end_date'])): new_scopes.append(k)
-        else: new_scopes.append(k)
+        else:
+            if s['source']=='yahoo' and c.execute('SELECT 1 FROM instrument_revisions WHERE ticker=%s AND exchange=%s AND valid_to_rev IS NULL',(s['ticker'],s['exchange'])).fetchone():
+                raise Fault('IDENTITY_REVIEW_REQUIRED','Ticker already belongs to another stable identity',409)
+            new_scopes.append(k)
         for d,times in s['sessions'].items():
             old=c.execute('SELECT open_at,close_at FROM session_revisions WHERE exchange=%s AND session_date=%s AND valid_to_rev IS NULL',(s['exchange'],d)).fetchone()
             if not old: new_sessions[(s['exchange'],d)]=times
-            elif tuple(old[x].isoformat() for x in ('open_at','close_at'))!=tuple(times): raise Fault('CALENDAR_CHANGE','Calendar correction requires review',409)
+            elif tuple(old[x].astimezone(timezone.utc).isoformat() for x in ('open_at','close_at'))!=tuple(times): raise Fault('CALENDAR_CHANGE','Calendar correction requires review',409)
     for (k,d),(b,run) in bars.items():
         old=c.execute('SELECT record_hash FROM bar_revisions WHERE instrument_id=%s AND session_date=%s AND valid_to_rev IS NULL',(ids.get(k),d)).fetchone()
-        if not old or old['record_hash']!=b['record_hash']: changed.append((k,d,b,run))
-    qid=uuid4(); report={'changed_bars':len(changed),'partial':partial}; c.execute('INSERT INTO quality_reports VALUES(%s,%s,%s)',(qid,rid,Jsonb(report)))
+        if old and old['record_hash']!=b['record_hash'] and b['source']=='yahoo':
+            raise Fault('ACTION_RECONCILIATION_REQUIRED','Yahoo historical value changed; full history review required',409)
+        if not old or old['record_hash']!=b['record_hash']:
+            changed.append((k,d,b,run))
+            if old: corrected_count+=1
+            else: added_count+=1
+    qid=uuid4(); report={'changed_bars':len(changed),'unchanged_bars':len(bars)-len(changed),'added_bars':added_count,'corrected_bars':corrected_count,'partial':partial}; c.execute('INSERT INTO quality_reports VALUES(%s,%s,%s)',(qid,rid,Jsonb(report)))
     warnings=['PARTIAL_PUBLICATION'] if partial else []
+    if any(s['source']=='yahoo' for s in scopes.values()):
+        warnings.extend(['UNKNOWN_ACTION_COVERAGE','RETROSPECTIVE','PROVISIONAL_TICKER_IDENTITY'])
     if not changed and not new_scopes and not new_sessions and not partial:
         finish(c,rid,{'market_revision':parent,'quality_report_id':str(qid)},report,warnings); return
     rev=(parent or 0)+1; provenance={'ingest_run_ids':runs,'publication_run_id':str(rid),'retrospective':True}
@@ -75,6 +128,10 @@ def publish(c,rid,payload):
         if k not in ids:
             i=c.execute('INSERT INTO instruments(stable_key) VALUES(%s) RETURNING instrument_id',(k,)).fetchone()['instrument_id']; ids[k]=i
             c.execute("INSERT INTO instrument_revisions(instrument_id,ticker,exchange,currency,instrument_type,valid_from_rev) VALUES(%s,%s,%s,'USD','equity',%s)",(i,s['ticker'],s['exchange'],rev))
+            if s['source']=='yahoo':
+                if not s.get('provider_metadata'):
+                    raise Fault('IDENTITY_REVIEW_REQUIRED','Yahoo metadata missing',409)
+                c.execute('INSERT INTO provider_mappings(source,external_symbol,exchange,instrument_id,effective_from) VALUES(%s,%s,%s,%s,%s)',('yahoo',s['ticker'],s['exchange'],i,s['start']))
     for (ex,d),(op,cl) in new_sessions.items(): c.execute('INSERT INTO session_revisions(exchange,session_date,open_at,close_at,valid_from_rev) VALUES(%s,%s,%s,%s,%s)',(ex,d,op,cl,rev))
     for k,d,b,run in changed:
         i=ids[k]; c.execute('UPDATE bar_revisions SET valid_to_rev=%s WHERE instrument_id=%s AND session_date=%s AND valid_to_rev IS NULL',(rev,i,d))
@@ -90,7 +147,7 @@ def publish(c,rid,payload):
         for d,(op,cl) in cal.items(): c.execute('INSERT INTO session_revisions(exchange,session_date,open_at,close_at,valid_from_rev) VALUES(%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING',(s['exchange'],d,op,cl,rev))
         present=c.execute('SELECT count(*) AS n FROM bar_revisions WHERE instrument_id=%s AND session_date BETWEEN %s AND %s AND valid_to_rev IS NULL',(i,start,end)).fetchone()['n']
         verified=s['source']=='fixture' and s['price_basis']=='raw_verified' and start>='2024-07-01' and end<='2024-07-03' and present==expected and s['ticker']=='GOLD'
-        c.execute('INSERT INTO coverage VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',(rev,i,start,end,expected,present,expected-present,'verified' if verified else 'unknown',start if verified else None,end if verified else None,s['price_basis'],s['source'],'verified',Jsonb(['UNKNOWN_LIFECYCLE']+(['MISSING_SESSIONS'] if present<expected else []))))
+        c.execute('INSERT INTO coverage VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)',(rev,i,start,end,expected,present,expected-present,'verified' if verified else 'unknown',start if verified else None,end if verified else None,s['price_basis'],s['source'],'verified',Jsonb(['UNKNOWN_LIFECYCLE']+s.get('provider_warnings',[])+(['MISSING_SESSIONS'] if present<expected else []))))
     totals=c.execute('SELECT count(*) AS instruments,coalesce(sum(missing_count),0)::bigint AS missing FROM coverage WHERE revision=%s',(rev,)).fetchone()
     c.execute('UPDATE dataset_revisions SET coverage=%s,quality_status=%s WHERE revision=%s',(Jsonb(totals),'partial' if partial or totals['missing'] else 'published',rev))
     c.execute('UPDATE revision_head SET revision=%s WHERE singleton',(rev,))

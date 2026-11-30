@@ -1,6 +1,9 @@
 import csv
-from datetime import date,timedelta
-from .domain import Fault, safe_file
+from datetime import date,timedelta,datetime,timezone
+from dataclasses import dataclass
+import time,math
+import pandas as pd
+from .domain import Fault, safe_file, sessions
 
 FIXTURE = [dict(ticker='GOLD',date=d,open=o,high=h,low=l,close=c,volume=100) for d,o,h,l,c in [('2024-07-01',10,11,9,10),('2024-07-02',11,12,10,12),('2024-07-03',13,13,13,13)]]
 
@@ -16,16 +19,85 @@ def csv_rows(root,payload):
 def fixture_rows(tickers,start,end):
     return [r.copy() for r in FIXTURE if r['ticker'] in tickers and start<=r['date']<=end]
 
-def yahoo_rows(tickers,start,end):
-    try: import yfinance as yf
-    except ImportError: raise Fault('PROVIDER_UNAVAILABLE','Install the optional Yahoo extra',409) from None
-    for t in tickers:
+@dataclass(frozen=True)
+class ProviderResult:
+    ticker: str
+    rows: list
+    actions: tuple
+    exchange: str
+    basis: str
+    source: str
+    retrieved_at: str
+    start: str
+    end: str
+    metadata: dict
+    warnings: tuple
+
+
+def yahoo_result(symbol, start, end, *, ticker_factory=None, now=None, sleep=time.sleep):
+    """Fail closed for unsupported identities, actions and ambiguous data basis."""
+    if ticker_factory is None:
         try:
-            frame=yf.Ticker(t).history(start=start,end=str(date.fromisoformat(end)+timedelta(days=1)),interval='1d',actions=True,auto_adjust=False,back_adjust=False,repair=False,prepost=False,timeout=15,raise_errors=True)
-        except Exception: raise Fault('PROVIDER_FAILURE','Yahoo request failed; retry using a new attempt',503) from None
-        if frame.empty: continue
-        if not {'Open','High','Low','Close','Volume'}.issubset(frame.columns): raise Fault('PROVIDER_SCHEMA','Unexpected Yahoo schema',409)
-        for idx,row in frame.iterrows():
-            # This prototype refuses action-bearing Yahoo histories rather than silently publishing an unsafe series.
-            if row.get('Stock Splits',0) or row.get('Dividends',0): raise Fault('ACTION_RECONCILIATION_REQUIRED','Yahoo history contains corporate actions',409)
-            yield dict(ticker=t,date=str(idx.date()),**{k.lower():row[k] for k in ('Open','High','Low','Close','Volume')})
+            import yfinance as yf
+        except ImportError:
+            raise Fault('PROVIDER_UNAVAILABLE','Install the optional Yahoo extra',409) from None
+        ticker_factory = yf.Ticker
+    now = now or datetime.now(timezone.utc)
+    for attempt in range(3):
+        try:
+            obj = ticker_factory(symbol)
+            frame = obj.history(start=start,end=str(date.fromisoformat(end)+timedelta(days=1)),interval='1d',actions=True,auto_adjust=False,back_adjust=False,repair=False,prepost=False,timeout=15,raise_errors=True)
+            meta = obj.history_metadata
+            break
+        except Exception as e:
+            name = type(e).__name__
+            http_status = getattr(getattr(e,'response',None),'status_code',None)
+            if http_status in (401,403):
+                raise Fault('PROVIDER_AUTH','Yahoo authorization denied',409) from None
+            if name == 'YFRateLimitError' or getattr(getattr(e,'response',None),'status_code',None)==429:
+                raise Fault('PROVIDER_RATE_LIMIT','Yahoo rate limited request; retry later',503) from None
+            if isinstance(e,(TimeoutError,ConnectionError)) or name in ('Timeout','ConnectTimeout','ReadTimeout','ConnectionError') or http_status in (500,502,503,504):
+                if attempt < 2:
+                    sleep(2**attempt)
+                    continue
+                raise Fault('PROVIDER_TRANSIENT','Yahoo transient failure after three attempts',503) from None
+            if name in ('YFPricesMissingError','YFTzMissingError'):
+                raise Fault('PROVIDER_NO_DATA','Yahoo returned no usable ticker data',409) from None
+            raise Fault('PROVIDER_FAILURE','Yahoo request or metadata failed',409) from None
+    if not isinstance(frame,pd.DataFrame):
+        raise Fault('PROVIDER_SCHEMA','Unexpected Yahoo response type',409)
+    if frame.empty:
+        raise Fault('PROVIDER_NO_DATA','Yahoo returned no rows for '+symbol,409)
+    if not isinstance(meta,dict) or meta.get('symbol') != symbol or meta.get('exchangeName') != 'NYQ' or meta.get('currency') != 'USD' or meta.get('instrumentType') != 'EQUITY' or meta.get('exchangeTimezoneName') != 'America/New_York':
+        raise Fault('UNSUPPORTED_IDENTITY','Yahoo identity/exchange/currency not verified (NYSE only)',409)
+    required={'Open','High','Low','Close','Volume','Stock Splits','Dividends'}
+    if not required.issubset(frame.columns) or not frame.columns.is_unique or not isinstance(frame.index,pd.DatetimeIndex) or frame.index.tz is None or not frame.index.is_unique:
+        raise Fault('PROVIDER_SCHEMA','Unexpected Yahoo daily schema or timestamps',409)
+    expected=sessions('XNYS',start,end,now)
+    rows=[]
+    for idx,row in frame.iterrows():
+        local=idx.tz_convert('America/New_York')
+        d=str(local.date())
+        if local != local.normalize() or d not in expected:
+            raise Fault('INVALID_SESSION','Yahoo timestamp outside completed daily sessions',409)
+        # A missing action field is not evidence of no action.
+        for col in ('Stock Splits','Dividends') + (('Capital Gains',) if 'Capital Gains' in frame.columns else ()):
+            try:
+                v=float(row[col])
+            except (TypeError,ValueError):
+                raise Fault('PROVIDER_SCHEMA','Invalid action field',409) from None
+            if not math.isfinite(v) or v<0:
+                raise Fault('PROVIDER_SCHEMA','Invalid action field',409)
+            if v:
+                raise Fault('ACTION_RECONCILIATION_REQUIRED','Yahoo history contains corporate actions; publication refused',409)
+        rows.append(dict(ticker=symbol,date=d,**{k.lower():row[k] for k in ('Open','High','Low','Close','Volume')}))
+    if {r['date'] for r in rows} != set(expected):
+        raise Fault('PROVIDER_PARTIAL','Yahoo response missing expected sessions for '+symbol,409)
+    return ProviderResult(symbol,rows,(), 'XNYS','vendor_reported_unverified','yahoo',datetime.now(timezone.utc).isoformat(),start,end,
+                          {k:meta[k] for k in ('symbol','exchangeName','currency','instrumentType','exchangeTimezoneName')},
+                          ('UNKNOWN_ACTION_COVERAGE','RETROSPECTIVE','PROVISIONAL_TICKER_IDENTITY'))
+
+
+def yahoo_rows(tickers,start,end):
+    for symbol in tickers:
+        yield from yahoo_result(symbol,start,end).rows

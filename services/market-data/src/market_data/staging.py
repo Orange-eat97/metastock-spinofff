@@ -1,7 +1,7 @@
 from collections import defaultdict
 from .domain import Fault, bar, day, identity, sessions
 
-def stage(rows,exchange,source,basis,requested=None):
+def stage(rows,exchange,source,basis,requested=None, now=None):
     groups=defaultdict(list); errors=defaultdict(int); clean={}; rejected=set(); scopes={}
     for r in rows:
         try:
@@ -14,7 +14,7 @@ def stage(rows,exchange,source,basis,requested=None):
     for key,group in groups.items():
         i=group[0][0] if group else next(identity({'ticker':t},exchange,source) for t in tickers if identity({'ticker':t},exchange,source)['stable_key']==key)
         start,end=(requested[1:]) if requested else (min(x[1] for x in group),max(x[1] for x in group))
-        cal=sessions(exchange,start,end); scopes[key]=dict(i,start=start,end=end,sessions=cal,source=source,price_basis=basis)
+        cal=sessions(exchange,start,end,now); scopes[key]=dict(i,start=start,end=end,sessions=cal,source=source,price_basis=basis)
         for ident,d,r in group:
             k=(key,d)
             try:
