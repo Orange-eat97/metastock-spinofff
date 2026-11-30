@@ -1,0 +1,55 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/unit/test_talib.py ___________________
+ImportError while importing test module '/tmp/s2work/services/signal/tests/unit/test_talib.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_talib.py:3: in <module>
+    from signal_service.adapters.talib_indicators import TalibBackend
+src/signal_service/adapters/talib_indicators.py:3: in <module>
+    import talib
+E   ModuleNotFoundError: No module named 'talib'
+________________ ERROR collecting tests/unit/test_v03_talib.py _________________
+ImportError while importing test module '/tmp/s2work/services/signal/tests/unit/test_v03_talib.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_v03_talib.py:4: in <module>
+    import talib
+E   ModuleNotFoundError: No module named 'talib'
+_________________ ERROR collecting tests/contract/test_http.py _________________
+ImportError while importing test module '/tmp/s2work/services/signal/tests/contract/test_http.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_http.py:4: in <module>
+    from signal_service.api.routes import app,repository
+src/signal_service/api/routes.py:8: in <module>
+    import psycopg
+E   ModuleNotFoundError: No module named 'psycopg'
+____________ ERROR collecting tests/contract/test_v03_discovery.py _____________
+ImportError while importing test module '/tmp/s2work/services/signal/tests/contract/test_v03_discovery.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_v03_discovery.py:3: in <module>
+    from signal_service.api.routes import app,repository
+src/signal_service/api/routes.py:8: in <module>
+    import psycopg
+E   ModuleNotFoundError: No module named 'psycopg'
+=========================== short test summary info ============================
+ERROR tests/unit/test_talib.py
+ERROR tests/unit/test_v03_talib.py
+ERROR tests/contract/test_http.py
+ERROR tests/contract/test_v03_discovery.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.39s

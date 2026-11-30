@@ -1,0 +1,10 @@
+Baseline target: d7dd6bf23bb2e0b52cfa786c385f683b52eb599d
+3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+Linux-6.18.57-x86_64-with-glibc2.41
+numpy 2.3.5 pytest 9.0.2 pydantic 2.13.5 fastapi 0.128.2
+talib unavailable
+psycopg unavailable
+python3.12 unavailable
+docker unavailable
+psql unavailable
+postgres unavailable
