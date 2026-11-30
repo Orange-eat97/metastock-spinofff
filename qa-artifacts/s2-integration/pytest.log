@@ -1,0 +1,89 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.1, pluggy-1.6.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\s2\Scripts\python.exe
+rootdir: C:\GitHub\metastock-local-qa\services\signal
+configfile: pyproject.toml
+plugins: anyio-4.9.0
+collecting ... collected 1 item
+
+tests/integration/test_postgres.py::test_durable_workflow FAILED         [100%]
+
+================================== FAILURES ===================================
+____________________________ test_durable_workflow ____________________________
+
+    def test_durable_workflow():
+        with psycopg.connect(DSN,autocommit=True) as conn:
+            assert conn.execute("SELECT current_user,current_database()").fetchone()==("signal_runtime","signal_test")
+            repo=Postgres(conn)
+            stop=threading.Event()
+            def work():
+                with psycopg.connect(DSN,autocommit=True) as worker_conn:
+                    Postgres(worker_conn,TalibBackend()).work(stop)
+            thread=threading.Thread(target=work,daemon=True)
+            def submit(op,p,key=None):
+                return repo.submit(op,uuid4(),key or str(uuid4()),p)[0]
+            def poll(run):
+                for _ in range(200):
+                    result=repo.get(run)
+                    if result["status"] in ("succeeded","failed"):
+                        assert result["status"]=="succeeded",result
+                        return result["result_ids"]
+                    time.sleep(.05)
+                pytest.fail("job timed out")
+            p=dict(strategy_id=None,name="test",semantics_version="explorer-1",entry={"call":"gt","args":[{"field":"close"},{"literal":10}]},exit=None,outputs={"close":{"field":"close"}})
+            key=str(uuid4())
+            r=submit("strategies",p,key)
+            assert r["status"]=="pending"
+            assert submit("strategies",p,key)["run_id"]==r["run_id"]
+            with pytest.raises(ServiceError) as err: submit("strategies",{**p,"name":"different"},key)
+            assert err.value.status==409
+            thread.start()
+            try:
+                ids=poll(r["run_id"])
+                q=dict(strategy_version_id=ids["strategy_version_id"],market_revision=1,instrument_ids=[1,2,3],start_date="2025-01-03",end_date="2025-01-03",diagnostics=True)
+                old=poll(submit("signals",q)["run_id"])["signal_run_id"]
+                new=poll(submit("signals",{**q,"market_revision":2})["run_id"])["signal_run_id"]
+                replay=poll(submit("signals",q)["run_id"])["signal_run_id"]
+                def values(run):
+                    return conn.execute("SELECT instrument_id,entry_signal FROM signal_read.signals_v1 WHERE signal_run_id=%s ORDER BY instrument_id",(run,)).fetchall()
+                assert values(old)==values(replay)==[(1,True),(2,False),(3,None)]
+                assert values(new)==[(1,False),(2,False),(3,None)]
+                s=poll(submit("screenings",dict(signal_run_id=old,as_of="2025-01-03",sort_output="close",descending=True))["run_id"])
+                with psycopg.connect(CONSUMER,autocommit=True) as consumer:
+                    assert consumer.execute("SELECT current_user").fetchone()[0]=="evaluation_runtime"
+                    assert consumer.execute("SELECT status FROM signal_read.screening_results_v1 WHERE screening_run_id=%s ORDER BY sort_rank",(s["screening_run_id"],)).fetchall()==[("passed",),("rejected",),("unavailable",)]
+                    for sql in ("SELECT run_id FROM signal_private.jobs","DELETE FROM signal_read.signals_v1","CREATE TABLE signal_read.probe(x int)"):
+>                       with pytest.raises(psycopg.errors.InsufficientPrivilege): consumer.execute(sql)
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_postgres.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <psycopg.Connection [BAD] at 0x1e5fe7936e0>
+query = 'DELETE FROM signal_read.signals_v1', params = None
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.ObjectNotInPrerequisiteState: cannot delete from view "signals_v1"
+E           DETAIL:  Views that do not select from a single table or view are not automatically updatable.
+E           HINT:  To enable deleting from the view, provide an INSTEAD OF DELETE trigger or an unconditional ON DELETE DO INSTEAD rule.
+
+..\..\..\metastock-spinofff\.qa-venvs\s2\Lib\site-packages\psycopg\connection.py:269: ObjectNotInPrerequisiteState
+- generated xml file: C:\GitHub\metastock-local-qa\qa-artifacts\s2-integration\junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/integration/test_postgres.py::test_durable_workflow - psycopg.er...
+============================== 1 failed in 2.19s ==============================

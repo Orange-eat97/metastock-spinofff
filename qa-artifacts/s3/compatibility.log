@@ -1,0 +1,3 @@
+C:\GitHub\metastock-local-qa\services\backtest\src\backtest\adapters\backtesting_py.py:128: UserWarning: Some trades remain open at the end of backtest. Use `Backtest(..., finalize_trades=True)` to close them and include them in stats.
+  margin=1,trade_on_close=False,hedging=False,exclusive_orders=False,finalize_trades=False).run()
+Compatibility spike passed

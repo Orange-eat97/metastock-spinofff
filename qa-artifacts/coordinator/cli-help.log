@@ -1,0 +1,10 @@
+usage: python -m coordinator [-h] [--deadline DEADLINE]
+                             {refresh,screen,batch-screen,backtest,forward,research,register,import-fixture,inspect,resume}
+                             ...
+
+positional arguments:
+  {refresh,screen,batch-screen,backtest,forward,research,register,import-fixture,inspect,resume}
+
+options:
+  -h, --help            show this help message and exit
+  --deadline DEADLINE

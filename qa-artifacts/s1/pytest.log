@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\s1\Scripts\python.exe
+rootdir: C:\GitHub\metastock-local-qa\services\market-data
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_domain.py::test_calendar PASSED                               [ 14%]
+tests/test_domain.py::test_duplicates_and_quality PASSED                 [ 28%]
+tests/test_domain.py::test_invalid[patch0] PASSED                        [ 42%]
+tests/test_domain.py::test_invalid[patch1] PASSED                        [ 57%]
+tests/test_domain.py::test_invalid[patch2] PASSED                        [ 71%]
+tests/test_domain.py::test_invalid[patch3] PASSED                        [ 85%]
+tests/test_domain.py::test_path PASSED                                   [100%]
+
+============================== warnings summary ===============================
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+tests/test_domain.py::test_calendar
+  C:\GitHub\metastock-spinofff\.qa-venvs\s1\Lib\site-packages\pandas\core\series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\GitHub\metastock-local-qa\qa-artifacts\s1\junit.xml --
+======================== 7 passed, 4 warnings in 1.37s ========================

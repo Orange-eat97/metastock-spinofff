@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\s4\Scripts\python.exe
+rootdir: C:\GitHub\metastock-local-qa\services\evaluation
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 2 items
+
+tests/integration/test_postgres.py::test_end_to_end_and_replay PASSED    [ 50%]
+tests/integration/test_postgres.py::test_private_staging_and_orphan_recovery PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-local-qa\qa-artifacts\s4-integration\junit.xml -
+============================== 2 passed in 5.12s ==============================
