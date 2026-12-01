@@ -3,7 +3,7 @@ param(
     [ValidateSet('Offline', 'Database', 'E2E', 'Benchmark', 'OptIn', 'All')]
     [string]$Scope = 'All',
     [ValidateSet('S3Replay', 'S3WorkerLoss', 'S3Explorer2', 'S4WorkerLoss',
-        'Outage', 'CoordinatorPartial', 'UpgradeReplay')]
+        'Outage', 'CoordinatorPartial', 'UpgradeReplay', 'ScaleFullStack')]
     [string]$OptInSuite,
     [switch]$InstallDependencies,
     [switch]$IncludeDisposable,
@@ -149,6 +149,7 @@ if ($Scope -eq 'OptIn') {
         RESEARCH_TEST_DSN="postgresql://coordinator_runtime:$($cfg.COORDINATOR_RUNTIME_PASSWORD)@127.0.0.1:$port/$db"
         BACKTEST_DATABASE_URL="postgresql://backtest_runtime:$($cfg.BACKTEST_RUNTIME_PASSWORD)@127.0.0.1:$port/$db"
         EVALUATION_DATABASE_URL="postgresql://evaluation_runtime:$($cfg.EVALUATION_RUNTIME_PASSWORD)@127.0.0.1:$port/$db"
+        QA_ADMIN_DSN="postgresql://postgres:$($cfg.POSTGRES_PASSWORD)@127.0.0.1:$port/$db"
         PYTHONPATH=(Join-Path $repoRoot 'coordinator/src')
     }
     switch ($OptInSuite) {
@@ -179,6 +180,10 @@ if ($Scope -eq 'OptIn') {
         'UpgradeReplay' {
             Require-ProcessEnvironment @('V03_UPGRADE_REPLAY')
             Invoke-QAStep 'Persisted v0.2 Explorer 1 replay after v0.3 upgrade' 'optin-upgrade-replay' $rootPython @('-m','pytest','tests/e2e/test_v03_upgrade_replay.py','-ra','-v',"--junitxml=$artifactRootPath/optin-upgrade-replay.xml") $repoRoot $common
+        }
+        'ScaleFullStack' {
+            Require-ProcessEnvironment @('V03_SCALE_DISPOSABLE')
+            Invoke-QAStep 'Coordinator full-stack 100/500/1000 x 1/3-year matrix' 'optin-scale-full-stack' $rootPython @('scripts/qa/benchmark-full-stack.py','run','--repeats','3') $repoRoot $common
         }
     }
 }

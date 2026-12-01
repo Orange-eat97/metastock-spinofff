@@ -54,9 +54,12 @@ and export the fixture IDs produced by `scripts/qa/`. For example:
 ```
 
 Available names are `S3Replay`, `S3WorkerLoss`, `S3Explorer2`, `S4WorkerLoss`,
-`Outage`, `CoordinatorPartial` and `UpgradeReplay`. The runner refuses to start
-an opt-in node when its externally prepared identifiers are absent, rather than
-silently skipping it or pointing it at the normal integrated volume.
+`Outage`, `CoordinatorPartial`, `UpgradeReplay` and `ScaleFullStack`. The scale
+node requires a fresh disposable stack seeded by
+`scripts/qa/benchmark-full-stack.py seed` and the explicit
+`V03_SCALE_DISPOSABLE` guard. The runner refuses to start an opt-in node when its
+externally prepared identifiers are absent, rather than silently skipping it or
+pointing it at the normal integrated volume.
 
 The destructive S1/S2/S4 suites are opt-in with `-IncludeDisposable`. The runner
 creates three isolated PostgreSQL clusters on ports 55433–55435 with random

@@ -1,0 +1,7 @@
+
+metastock-quant-engine-v03-scale-backtest-worker-1	0.10%	77.14MiB / 7.606GiB	0.99%
+metastock-quant-engine-v03-scale-evaluation-1	0.31%	51.08MiB / 7.606GiB	0.66%
+metastock-quant-engine-v03-scale-signal-1	0.68%	408.9MiB / 7.606GiB	5.25%
+metastock-quant-engine-v03-scale-market-data-1	12.03%	72.93MiB / 7.606GiB	0.94%
+metastock-quant-engine-v03-scale-backtest-api-1	11.02%	40.16MiB / 7.606GiB	0.52%
+metastock-quant-engine-v03-scale-db-1	3.10%	159.5MiB / 7.606GiB	2.05%

@@ -1,0 +1,4 @@
+ database_bytes |  bars  | signal_rows | screening_rows | evaluation_metrics | experiments
+----------------+--------+-------------+----------------+--------------------+-------------
+      241981107 | 756000 |       10600 |           9600 |                162 |          23
+(1 row)

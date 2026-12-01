@@ -1,0 +1,4 @@
+ database_bytes | signal_rows | screening_rows | evaluation_metrics | complete_experiments | incomplete_experiments
+----------------+-------------+----------------+--------------------+----------------------+------------------------
+      242398899 |       10600 |          10600 |                171 |                   23 |                      0
+(1 row)

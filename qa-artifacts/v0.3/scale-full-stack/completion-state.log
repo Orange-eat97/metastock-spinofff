@@ -1,0 +1,16 @@
+volume=metastock-quant-engine-v03-scale_quant_engine_pgdata
+NAME                                                 IMAGE                                              COMMAND                  SERVICE           CREATED       STATUS                      PORTS
+metastock-quant-engine-v03-scale-backtest-api-1      metastock-quant-engine-v03-scale-backtest-api      "uvicorn backtest.ap…"   backtest-api      5 hours ago   Exited (0) 38 seconds ago
+metastock-quant-engine-v03-scale-backtest-worker-1   metastock-quant-engine-v03-scale-backtest-worker   "python -m backtest.…"   backtest-worker   5 hours ago   Exited (0) 37 seconds ago
+metastock-quant-engine-v03-scale-db-1                postgres:17                                        "docker-entrypoint.s…"   db                5 hours ago   Exited (0) 36 seconds ago
+metastock-quant-engine-v03-scale-evaluation-1        metastock-quant-engine-v03-scale-evaluation        "uvicorn evaluation.…"   evaluation        5 hours ago   Exited (0) 38 seconds ago
+metastock-quant-engine-v03-scale-market-data-1       metastock-quant-engine-v03-scale-market-data       "uvicorn market_data…"   market-data       5 hours ago   Exited (0) 37 seconds ago
+metastock-quant-engine-v03-scale-migrate-1           postgres:17                                        "/bin/sh /workspace/…"   migrate           5 hours ago   Exited (0) 6 minutes ago
+metastock-quant-engine-v03-scale-signal-1            metastock-quant-engine-v03-scale-signal            "uvicorn signal_serv…"   signal            5 hours ago   Exited (0) 37 seconds ago
+NAME                                           IMAGE                                        COMMAND                  SERVICE           CREATED        STATUS                    PORTS
+metastock-quant-engine-v03-backtest-api-1      metastock-quant-engine-v03-backtest-api      "uvicorn backtest.ap…"   backtest-api      17 hours ago   Up 30 seconds (healthy)   127.0.0.1:8003->8000/tcp
+metastock-quant-engine-v03-backtest-worker-1   metastock-quant-engine-v03-backtest-worker   "python -m backtest.…"   backtest-worker   17 hours ago   Up 30 seconds             8000/tcp
+metastock-quant-engine-v03-db-1                postgres:17                                  "docker-entrypoint.s…"   db                17 hours ago   Up 36 seconds (healthy)   127.0.0.1:55432->5432/tcp
+metastock-quant-engine-v03-evaluation-1        metastock-quant-engine-v03-evaluation        "uvicorn evaluation.…"   evaluation        17 hours ago   Up 31 seconds (healthy)   127.0.0.1:8004->8000/tcp
+metastock-quant-engine-v03-market-data-1       metastock-quant-engine-v03-market-data       "uvicorn market_data…"   market-data       17 hours ago   Up 31 seconds (healthy)   127.0.0.1:8001->8000/tcp
+metastock-quant-engine-v03-signal-1            metastock-quant-engine-v03-signal            "uvicorn signal_serv…"   signal            17 hours ago   Up 30 seconds (healthy)   127.0.0.1:8002->8000/tcp

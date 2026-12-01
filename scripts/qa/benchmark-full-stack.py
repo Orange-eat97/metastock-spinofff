@@ -219,7 +219,14 @@ def strategy() -> dict:
     }
 
 
-def run_matrix(research_dsn: str, admin_dsn: str, repeats: int) -> list[dict]:
+def run_matrix(
+    research_dsn: str,
+    admin_dsn: str,
+    repeats: int,
+    only_years: int | None = None,
+    only_symbols: int | None = None,
+    start_repetition: int = 1,
+) -> list[dict]:
     from coordinator.adapters import HTTP, Postgres
     from coordinator.engine import Engine, validate
 
@@ -270,10 +277,14 @@ def run_matrix(research_dsn: str, admin_dsn: str, repeats: int) -> list[dict]:
                 "SELECT pg_database_size(current_database())"
             ).fetchone()[0]
             for years, revision in ((1, 1), (3, 2)):
+                if only_years is not None and years != only_years:
+                    continue
                 start, end = bounds[revision]
                 for symbol_count in (100, 500, 1000):
+                    if only_symbols is not None and symbol_count != only_symbols:
+                        continue
                     timings: list[float] = []
-                    for repetition in range(1, repeats + 1):
+                    for repetition in range(start_repetition, repeats + 1):
                         config = validate(
                             {
                                 "mode": "batch_screen",
@@ -338,7 +349,9 @@ def run_matrix(research_dsn: str, admin_dsn: str, repeats: int) -> list[dict]:
                         "event": "summary",
                         "symbols": symbol_count,
                         "years": years,
-                        "repeats": repeats,
+                        "repeats": len(timings),
+                        "repetition_start": start_repetition,
+                        "repetition_end": repeats,
                         "median_seconds": round(statistics.median(timings), 3),
                         "p95_seconds": round(percentile(timings, 0.95), 3),
                         "min_seconds": round(min(timings), 3),
@@ -368,6 +381,9 @@ def main() -> None:
     parser.add_argument("--end", type=date.fromisoformat, default=date(2026, 11, 30))
     parser.add_argument("--symbols", type=int, default=1000)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--only-years", type=int, choices=(1, 3))
+    parser.add_argument("--only-symbols", type=int, choices=(100, 500, 1000))
+    parser.add_argument("--start-repetition", type=int, default=1)
     args = parser.parse_args()
     admin_dsn = os.getenv("QA_ADMIN_DSN")
     if not admin_dsn:
@@ -378,7 +394,16 @@ def main() -> None:
     research_dsn = os.getenv("RESEARCH_TEST_DSN")
     if not research_dsn:
         parser.error("RESEARCH_TEST_DSN is required")
-    run_matrix(research_dsn, admin_dsn, args.repeats)
+    if not 1 <= args.start_repetition <= args.repeats:
+        parser.error("start repetition must be between one and repeats")
+    run_matrix(
+        research_dsn,
+        admin_dsn,
+        args.repeats,
+        args.only_years,
+        args.only_symbols,
+        args.start_repetition,
+    )
 
 
 if __name__ == "__main__":

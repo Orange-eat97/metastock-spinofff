@@ -25,12 +25,12 @@ complete S2/S4 benchmark matrix.
 
 Live S3 and S4 process-kill recovery, offline-upstream operation, backup/restore,
 pending-job survival, a v0.2→v0.3 upgrade on a cloned volume and live Coordinator
-partial-branch isolation now pass. The approved online Yahoo smoke, full
-SQL+publication/Coordinator scale benchmark and MetaStock desktop comparison
-remain unexecuted. No data-use approval or comparable MetaStock baseline was
-available. These items prevent a full-acceptance claim. Financial correctness,
-causality, corporate-action eligibility and database permissions were not
-weakened.
+partial-branch isolation now pass. The full SQL+publication/Coordinator scale
+benchmark also passes. The approved online Yahoo smoke and MetaStock desktop
+comparison remain unexecuted. No data-use approval or comparable MetaStock
+baseline was available. These items prevent a full-acceptance claim. Financial
+correctness, causality, corporate-action eligibility and database permissions
+were not weakened.
 
 ## Reviewed inputs
 
@@ -241,7 +241,7 @@ level guarantees. All requested 100/500/1000-symbol, one/three-year points ran.
 Raw JSON measurements are in the `benchmark-*.log` files under the final
 artifact directory.
 
-### Full-stack scale benchmark progress (incomplete)
+### Full-stack scale benchmark
 
 A separate disposable database was seeded with 1,000 instruments, 756 sessions
 and 756,000 deterministic bars. It occupies 228,390,579 bytes before timed
@@ -250,20 +250,33 @@ no provider or normal integrated volume was used.
 
 The live Coordinator → S2 TA-Lib → screening publication → S4 Pack A path was
 then timed, including SQL reads, HTTP polling and orchestration. Completed
-one-year results are:
+results are:
 
-| Symbols | Repetitions | Seconds | Median | p95 |
-|---:|---:|---|---:|---:|
-| 100 | 3 | 1.774, 2.468, 1.993 | 1.993 | 2.420 |
-| 500 | 3 | 4.178, 4.513, 4.999 | 4.513 | 4.951 |
-| 1,000 | 2 of 3 | 8.627, 8.698 | incomplete | incomplete |
+| Symbols | Years | Repetitions | Median seconds | p95 seconds |
+|---:|---:|---:|---:|---:|
+| 100 | 1 | 3 | 1.993 | 2.420 |
+| 500 | 1 | 3 | 4.513 | 4.951 |
+| 1,000 | 1 | 3 | 8.698 | 10.670 |
+| 100 | 3 | 3 | 3.326 | 3.375 |
+| 500 | 3 | 3 | 9.238 | 9.316 |
+| 1,000 | 3 | 3 | 15.100 | 15.659 |
 
-Every completed workflow published exactly one signal and screening row per
-instrument plus nine Pack A metrics. The user requested an immediate checkpoint
-during the third 1,000-symbol repetition, so that process was stopped. No
-three-year timed point has run yet and this partial matrix does not close the
-mandatory benchmark gate. The stopped disposable volume and separate failed,
-partial and seed logs are retained under `qa-artifacts/v0.3/scale-full-stack/`.
+Every timed workflow published exactly one signal and screening row per
+instrument plus nine Pack A metrics. The 18 timed workflows therefore published
+9,600 rows in each S2 result set and 162 Pack A metrics. Database size grew from
+228,390,579 bytes after the 756,000-bar seed to 241,981,107 bytes after the timed
+matrix, a 13,590,528-byte increase. A post-run snapshot observed S2 at 408.9 MiB,
+PostgreSQL at 159.5 MiB and S4 at 51.08 MiB; this is current memory, not a peak.
+
+The user-requested checkpoint interrupted one earlier 1,000-symbol attempt after
+its signal publication. It was excluded from timings. Coordinator resume reused
+that exact signal run, completed screening and Pack A without a new signal job,
+and left all 23 disposable experiments complete. Separate failed, partial,
+resolved and final logs are retained under
+`qa-artifacts/v0.3/scale-full-stack/`.
+The completed scale services are stopped. Their narrowly named disposable
+volume remains retained because destructive cleanup was not explicitly
+authorized; the normal v0.3 stack is healthy on its preserved volume.
 
 ## Resolved failures retained for audit
 
@@ -312,8 +325,6 @@ final green run.
 |---|---|---|
 | Yahoo 3-ticker/30-session online smoke | NOT RUN | Data-use approval was not supplied; no online market data was requested. |
 | Yahoo 10–20 ticker online screening | NOT RUN | Same approval boundary. Optional dependency/image/import only was verified. |
-| SQL+compute+publication benchmarks at 100/500/1000 × 1/3 years | INCOMPLETE | The synthetic 100×1 and 500×1 points completed three repetitions; 1000×1 completed two. The remaining repetition, all three-year points and final storage growth are unexecuted. |
-| Coordinator end-to-end repeated timing | INCOMPLETE | Median/p95 are recorded for 100×1 and 500×1 only; the rest of the matrix remains unexecuted. |
 | MetaStock desktop comparison | NOT RUN | No user-provided licensed MetaStock formula, universe, history and timing baseline was available. |
 
 The resolved distinct executed count is therefore 307 passed, 0 failed, 0

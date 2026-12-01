@@ -1,0 +1,92 @@
+evaluation-1  | INFO:     Started server process [1]
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/runs/c896637f-e524-416d-bc73-c73e53baace6 HTTP/1.1" 200 OK
+evaluation-1  | INFO:     Waiting for application startup.
+signal-1      | 2026-12-01 09:03:15,066 INFO signal.jobs job_started run_id=c896637f-e524-416d-bc73-c73e53baace6 operation=signals
+evaluation-1  | INFO:     Application startup complete.
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/runs/c896637f-e524-416d-bc73-c73e53baace6 HTTP/1.1" 200 OK
+evaluation-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/runs/c896637f-e524-416d-bc73-c73e53baace6 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/runs/c896637f-e524-416d-bc73-c73e53baace6 HTTP/1.1" 200 OK
+evaluation-1  | INFO:     Shutting down
+signal-1      | INFO:     127.0.0.1:40442 - "GET /health/ready HTTP/1.1" 200 OK
+evaluation-1  | INFO:     Waiting for application shutdown.
+evaluation-1  | INFO:     Application shutdown complete.
+evaluation-1  | INFO:     Finished server process [1]
+evaluation-1  | INFO:     Started server process [1]
+evaluation-1  | INFO:     Waiting for application startup.
+evaluation-1  | INFO:     Application startup complete.
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/runs/c896637f-e524-416d-bc73-c73e53baace6 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/runs/c896637f-e524-416d-bc73-c73e53baace6 HTTP/1.1" 200 OK
+signal-1      | INFO:     127.0.0.1:40492 - "GET /health/ready HTTP/1.1" 200 OK
+evaluation-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/runs/c896637f-e524-416d-bc73-c73e53baace6 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/runs/c896637f-e524-416d-bc73-c73e53baace6 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/runs/c896637f-e524-416d-bc73-c73e53baace6 HTTP/1.1" 200 OK
+signal-1      | INFO:     127.0.0.1:43338 - "GET /health/ready HTTP/1.1" 200 OK
+signal-1      | 2026-12-01 09:03:28,527 INFO signal.jobs job_finished run_id=c896637f-e524-416d-bc73-c73e53baace6
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/runs/c896637f-e524-416d-bc73-c73e53baace6 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/version HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/capabilities HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:34756 - "GET /v1/runs/by-key?operation=screenings&idempotency_key=7820ca45-dc15-4c4f-8fd4-b1c172735782%2Fexplorer%2F0%2Fscreen%2F1 HTTP/1.1" 404 Not Found
+signal-1      | INFO:     172.23.0.1:42442 - "POST /v1/screenings HTTP/1.1" 202 Accepted
+signal-1      | INFO:     172.23.0.1:42442 - "GET /v1/runs/239b5a26-aff7-4db2-9d60-e6c9ba5a6561 HTTP/1.1" 200 OK
+signal-1      | 2026-12-01 09:03:29,534 INFO signal.jobs job_started run_id=239b5a26-aff7-4db2-9d60-e6c9ba5a6561 operation=screenings
+signal-1      | 2026-12-01 09:03:29,567 INFO signal.jobs job_finished run_id=239b5a26-aff7-4db2-9d60-e6c9ba5a6561
+signal-1      | INFO:     172.23.0.1:42442 - "GET /v1/runs/239b5a26-aff7-4db2-9d60-e6c9ba5a6561 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42444 - "GET /v1/version HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42444 - "GET /v1/capabilities HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42444 - "GET /v1/runs/by-key?operation=signals&idempotency_key=81e9de0d-0e57-4ce2-85fb-ab2e4008f214%2Fexplorer%2F0%2Fsignals%2F1 HTTP/1.1" 404 Not Found
+signal-1      | INFO:     172.23.0.1:42446 - "POST /v1/signals HTTP/1.1" 202 Accepted
+signal-1      | 2026-12-01 09:03:31,341 INFO signal.jobs job_started run_id=6bd18019-e4b9-497c-9056-391792062bc1 operation=signals
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/runs/6bd18019-e4b9-497c-9056-391792062bc1 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/runs/6bd18019-e4b9-497c-9056-391792062bc1 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/runs/6bd18019-e4b9-497c-9056-391792062bc1 HTTP/1.1" 200 OK
+signal-1      | INFO:     127.0.0.1:43356 - "GET /health/ready HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/runs/6bd18019-e4b9-497c-9056-391792062bc1 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/runs/6bd18019-e4b9-497c-9056-391792062bc1 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/runs/6bd18019-e4b9-497c-9056-391792062bc1 HTTP/1.1" 200 OK
+signal-1      | INFO:     127.0.0.1:58202 - "GET /health/ready HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/runs/6bd18019-e4b9-497c-9056-391792062bc1 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/runs/6bd18019-e4b9-497c-9056-391792062bc1 HTTP/1.1" 200 OK
+signal-1      | 2026-12-01 09:03:42,983 INFO signal.jobs job_finished run_id=6bd18019-e4b9-497c-9056-391792062bc1
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/runs/6bd18019-e4b9-497c-9056-391792062bc1 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/version HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/capabilities HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:42446 - "GET /v1/runs/by-key?operation=screenings&idempotency_key=81e9de0d-0e57-4ce2-85fb-ab2e4008f214%2Fexplorer%2F0%2Fscreen%2F1 HTTP/1.1" 404 Not Found
+signal-1      | INFO:     172.23.0.1:37770 - "POST /v1/screenings HTTP/1.1" 202 Accepted
+signal-1      | INFO:     127.0.0.1:58240 - "GET /health/ready HTTP/1.1" 200 OK
+signal-1      | 2026-12-01 09:03:43,237 INFO signal.jobs job_started run_id=33661588-ebcf-49f6-bc2b-d6c7dec0cb17 operation=screenings
+signal-1      | 2026-12-01 09:03:43,275 INFO signal.jobs job_finished run_id=33661588-ebcf-49f6-bc2b-d6c7dec0cb17
+signal-1      | INFO:     172.23.0.1:37770 - "GET /v1/runs/33661588-ebcf-49f6-bc2b-d6c7dec0cb17 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37782 - "GET /v1/version HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37782 - "GET /v1/capabilities HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37782 - "GET /v1/runs/by-key?operation=signals&idempotency_key=a7790e7e-fcd9-447a-810a-d69fe3274d5e%2Fexplorer%2F0%2Fsignals%2F1 HTTP/1.1" 404 Not Found
+signal-1      | INFO:     172.23.0.1:37788 - "POST /v1/signals HTTP/1.1" 202 Accepted
+signal-1      | 2026-12-01 09:03:45,295 INFO signal.jobs job_started run_id=8c2c97dd-9bee-45e5-b268-ebb50ffbf450 operation=signals
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/runs/8c2c97dd-9bee-45e5-b268-ebb50ffbf450 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/runs/8c2c97dd-9bee-45e5-b268-ebb50ffbf450 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/runs/8c2c97dd-9bee-45e5-b268-ebb50ffbf450 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/runs/8c2c97dd-9bee-45e5-b268-ebb50ffbf450 HTTP/1.1" 200 OK
+signal-1      | INFO:     127.0.0.1:51100 - "GET /health/ready HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/runs/8c2c97dd-9bee-45e5-b268-ebb50ffbf450 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/runs/8c2c97dd-9bee-45e5-b268-ebb50ffbf450 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/runs/8c2c97dd-9bee-45e5-b268-ebb50ffbf450 HTTP/1.1" 200 OK
+signal-1      | INFO:     127.0.0.1:51138 - "GET /health/ready HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/runs/8c2c97dd-9bee-45e5-b268-ebb50ffbf450 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/runs/8c2c97dd-9bee-45e5-b268-ebb50ffbf450 HTTP/1.1" 200 OK
+signal-1      | 2026-12-01 09:03:57,101 INFO signal.jobs job_finished run_id=8c2c97dd-9bee-45e5-b268-ebb50ffbf450
+signal-1      | INFO:     127.0.0.1:33724 - "GET /health/ready HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/runs/8c2c97dd-9bee-45e5-b268-ebb50ffbf450 HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/version HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/capabilities HTTP/1.1" 200 OK
+signal-1      | INFO:     172.23.0.1:37788 - "GET /v1/runs/by-key?operation=screenings&idempotency_key=a7790e7e-fcd9-447a-810a-d69fe3274d5e%2Fexplorer%2F0%2Fscreen%2F1 HTTP/1.1" 404 Not Found
+signal-1      | INFO:     172.23.0.1:45608 - "POST /v1/screenings HTTP/1.1" 202 Accepted
+signal-1      | INFO:     172.23.0.1:45608 - "GET /v1/runs/aabd277c-dffe-4965-a3fa-b60fb9cd69dc HTTP/1.1" 200 OK
+signal-1      | 2026-12-01 09:03:59,372 INFO signal.jobs job_started run_id=aabd277c-dffe-4965-a3fa-b60fb9cd69dc operation=screenings
+signal-1      | 2026-12-01 09:03:59,411 INFO signal.jobs job_finished run_id=aabd277c-dffe-4965-a3fa-b60fb9cd69dc
+signal-1      | INFO:     172.23.0.1:45608 - "GET /v1/runs/aabd277c-dffe-4965-a3fa-b60fb9cd69dc HTTP/1.1" 200 OK
+signal-1      | INFO:     127.0.0.1:33772 - "GET /health/ready HTTP/1.1" 200 OK
+signal-1      | INFO:     127.0.0.1:38298 - "GET /health/ready HTTP/1.1" 200 OK
+signal-1      | INFO:     127.0.0.1:38346 - "GET /health/ready HTTP/1.1" 200 OK
+signal-1      | INFO:     127.0.0.1:45416 - "GET /health/ready HTTP/1.1" 200 OK
+signal-1      | INFO:     127.0.0.1:45440 - "GET /health/ready HTTP/1.1" 200 OK
