@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-root\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\market-data
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+services\market-data\tests\integration\test_postgres.py::test_fixture_publication_replay_and_permissions PASSED [ 50%]
+services\market-data\tests\integration\test_v03_live.py::test_gold_refresh_noop PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\reliability\upgrade-database\database-s1.xml -
+============================== 2 passed in 5.36s ==============================

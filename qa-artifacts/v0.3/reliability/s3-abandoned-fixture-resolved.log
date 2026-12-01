@@ -1,0 +1,1 @@
+{"idempotency_key": "c3dd9597-7428-4701-ada9-409fe0d03223", "payload": {"end_date": "2024-07-03", "execution": {"initial_cash": "1000", "quantity": 10, "use_exit_signal": true}, "market_revision": 4, "signal_run_id": "0da70cc6-55e3-4ba8-a1bc-2d6403dac34d", "start_date": "2024-07-01"}, "private_staged_rows": 1, "run_id": "827646a5-3073-4dba-ac0e-fdeb0c77eff6"}

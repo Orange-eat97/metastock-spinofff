@@ -1,0 +1,15 @@
+ALTER ROLE
+ALTER ROLE
+ALTER ROLE
+ALTER ROLE
+ALTER ROLE
+REVOKE
+GRANT
+GRANT
+REVOKE
+Already applied: services/market-data/migrations/001_market.sql
+Already applied: services/signal/migrations/001_signal.sql
+Already applied: services/backtest/migrations/001_initial.sql
+Already applied: services/evaluation/migrations/001_evaluation.sql
+Already applied: coordinator/migrations/001_research.sql
+All database migrations are ready.

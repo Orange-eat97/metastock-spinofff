@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.561" timestamp="2026-12-01T11:11:40.990471+08:00" hostname="jamesChiLaptop"><testcase classname="tests.integration.test_v03_live_replay" name="test_explorer2_actual_published_mixed_universe" time="0.077"><failure message="AssertionError: assert (None is None and [True, False, False] == [True, None, False]&#10;  &#10;  At index 1 diff: False != None&#10;  &#10;  Full diff:&#10;    [&#10;        True,&#10;  -     None,...&#10;  &#10;  ...Full output truncated (3 lines hidden), use '-vv' to show)">def test_explorer2_actual_published_mixed_universe():
+        """Lead publishes the documented synthetic fixture through producer owners."""
+        from backtest.adapters.market_signal_sql import MarketSignalReader
+        from backtest.domain.execution import Payload
+    
+        fixture = json.loads(setting("BACKTEST_V03_EXPLORER2_FIXTURE"))
+        ids = fixture["ids"]
+        expected = dict(unknown_coverage="ACTION_COVERAGE_UNKNOWN", unverified_basis="UNSUPPORTED_PRICE_BASIS",
+                        split="CORPORATE_ACTION", dividend="CORPORATE_ACTION", gap="MISSING_SESSION", zero="ZERO_VOLUME_UNSUPPORTED")
+        assert set(ids) == {"clean", "adjusted", *expected} and len(set(ids.values())) == len(ids)
+        payload = dict(signal_run_id=fixture["signal_run_id"], market_revision=fixture["market_revision"],
+                       start_date="2024-07-01", end_date="2024-07-03",
+                       execution=dict(initial_cash="1000", quantity=10, use_exit_signal=True))
+        p = Payload.model_validate(payload)
+        with db() as conn:
+            reader = MarketSignalReader(conn)
+            m = reader.admit(p)
+            assert m["signal"]["semantics_version"] == "explorer-2"
+            assert set(m["universe"]) == set(ids.values())
+            batches = {instrument: (data, error) for instrument, data, error in reader.batches(p, m)}
+            for label, code in expected.items():
+                data, error = batches[ids[label]]
+                assert data is None and error.code == code
+            for label in ("clean", "adjusted"):
+                data, error = batches[ids[label]]
+&gt;               assert error is None and data[1] == [True, None, False] and data[2] == [False, True, False]
+E               AssertionError: assert (None is None and [True, False, False] == [True, None, False]
+E                 
+E                 At index 1 diff: False != None
+E                 
+E                 Full diff:
+E                   [
+E                       True,
+E                 -     None,...
+E                 
+E                 ...Full output truncated (3 lines hidden), use '-vv' to show)
+
+services\backtest\tests\integration\test_v03_live_replay.py:180: AssertionError</failure></testcase></testsuite></testsuites>

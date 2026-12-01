@@ -1,7 +1,10 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('Offline', 'Database', 'E2E', 'Benchmark', 'All')]
+    [ValidateSet('Offline', 'Database', 'E2E', 'Benchmark', 'OptIn', 'All')]
     [string]$Scope = 'All',
+    [ValidateSet('S3Replay', 'S3WorkerLoss', 'S3Explorer2', 'S4WorkerLoss',
+        'Outage', 'CoordinatorPartial', 'UpgradeReplay')]
+    [string]$OptInSuite,
     [switch]$InstallDependencies,
     [switch]$IncludeDisposable,
     [switch]$KeepDisposable,
@@ -43,12 +46,18 @@ function Invoke-QAStep {
         [Environment]::SetEnvironmentVariable($key, $Environment[$key], 'Process')
     }
     Push-Location $WorkingDirectory
+    $savedErrorActionPreference = $ErrorActionPreference
     try {
+        # Native tools legitimately write warnings to stderr (for example the
+        # backtesting.py compatibility spike). Keep those records in the log
+        # and use the native exit code as the test result.
+        $ErrorActionPreference = 'Continue'
         & $Python @Arguments 2>&1 | Tee-Object -FilePath (Join-Path $artifactRootPath "$Slug.log")
         $exitCode = $LASTEXITCODE
         if ($exitCode -ne 0) { $failures.Add($Name) }
     }
     finally {
+        $ErrorActionPreference = $savedErrorActionPreference
         Pop-Location
         foreach ($key in $Environment.Keys) { [Environment]::SetEnvironmentVariable($key, $saved[$key], 'Process') }
     }
@@ -70,6 +79,14 @@ function Read-LocalEnvironment {
 
 function New-QAPassword { return [guid]::NewGuid().ToString('N') }
 
+function Require-ProcessEnvironment {
+    param([string[]]$Names)
+    $missing = @($Names | Where-Object { -not [Environment]::GetEnvironmentVariable($_, 'Process') })
+    if ($missing.Count) {
+        throw ('The selected opt-in suite requires externally prepared disposable fixture values: ' + ($missing -join ', '))
+    }
+}
+
 New-Item -ItemType Directory -Force $artifactRootPath | Out-Null
 $rootPython = Ensure-Venv 'v03-root' @('-r', (Join-Path $repoRoot 'requirements-qa.lock'))
 
@@ -87,6 +104,7 @@ if ($Scope -in @('Offline', 'All')) {
     Invoke-QAStep 'S4 unit, contract and numerical parity' 'offline-s4' $s4Python @('-m','pytest','tests/unit','tests/contract','-ra','-v',"--junitxml=$artifactRootPath/offline-s4.xml") (Join-Path $repoRoot 'services/evaluation')
     Invoke-QAStep 'Coordinator v0.2 and v0.3 orchestration' 'offline-coordinator' $coordinatorPython @('-m','pytest','tests/test_engine.py','tests/test_refresh_v03.py','-ra','-v',"--junitxml=$artifactRootPath/offline-coordinator.xml") (Join-Path $repoRoot 'coordinator')
     Invoke-QAStep 'Coordinator CLI surface' 'offline-coordinator-cli' $coordinatorPython @('-m','coordinator','--help') (Join-Path $repoRoot 'coordinator')
+    Invoke-QAStep 'Cross-service production source boundary' 'offline-boundaries' $rootPython @('-m','pytest','tests/integration/test_source_boundaries.py','-ra','-v',"--junitxml=$artifactRootPath/offline-boundaries.xml") $repoRoot
 }
 
 if ($Scope -in @('Database', 'All')) {
@@ -111,10 +129,57 @@ if ($Scope -in @('Database', 'All')) {
 
 if ($Scope -in @('E2E', 'All')) {
     $cfg=Read-LocalEnvironment; $db=$cfg.POSTGRES_DB; $port=$cfg.POSTGRES_PORT
-    Invoke-QAStep 'Golden pipeline and Coordinator workflows' 'e2e' $rootPython @('-m','pytest','tests/e2e','-ra','-v',"--junitxml=$artifactRootPath/e2e.xml") $repoRoot @{
+    Invoke-QAStep 'Golden pipeline and Coordinator workflows' 'e2e' $rootPython @('-m','pytest',
+        'tests/e2e/test_coordinator_workflow.py','tests/e2e/test_golden_pipeline.py',
+        'tests/e2e/test_v03_expanded_fixture.py','tests/e2e/test_v03_refresh_batch.py',
+        '-ra','-v',"--junitxml=$artifactRootPath/e2e.xml") $repoRoot @{
         E2E_READER_DSN="postgresql://evaluation_runtime:$($cfg.EVALUATION_RUNTIME_PASSWORD)@127.0.0.1:$port/$db"
         RESEARCH_TEST_DSN="postgresql://coordinator_runtime:$($cfg.COORDINATOR_RUNTIME_PASSWORD)@127.0.0.1:$port/$db"
         PYTHONPATH=(Join-Path $repoRoot 'coordinator/src')
+    }
+}
+
+if ($Scope -eq 'OptIn') {
+    if (-not $OptInSuite) { throw '-Scope OptIn requires -OptInSuite.' }
+    $cfg=Read-LocalEnvironment; $db=$cfg.POSTGRES_DB; $port=$cfg.POSTGRES_PORT
+    $rootPython=Ensure-Venv 'v03-root' @('-r',(Join-Path $repoRoot 'requirements-qa.lock'))
+    $s3Python=Ensure-Venv 'v03-s3' @('-r',(Join-Path $repoRoot 'services/backtest/requirements.lock'),'-e',(Join-Path $repoRoot 'services/backtest'))
+    $common=@{
+        E2E_READER_DSN="postgresql://evaluation_runtime:$($cfg.EVALUATION_RUNTIME_PASSWORD)@127.0.0.1:$port/$db"
+        RESEARCH_TEST_DSN="postgresql://coordinator_runtime:$($cfg.COORDINATOR_RUNTIME_PASSWORD)@127.0.0.1:$port/$db"
+        BACKTEST_DATABASE_URL="postgresql://backtest_runtime:$($cfg.BACKTEST_RUNTIME_PASSWORD)@127.0.0.1:$port/$db"
+        EVALUATION_DATABASE_URL="postgresql://evaluation_runtime:$($cfg.EVALUATION_RUNTIME_PASSWORD)@127.0.0.1:$port/$db"
+        PYTHONPATH=(Join-Path $repoRoot 'coordinator/src')
+    }
+    switch ($OptInSuite) {
+        'S3Replay' {
+            Require-ProcessEnvironment @('BACKTEST_V03_GOLDEN_RUN_ID','BACKTEST_V03_CORRECTED_REVISION','BACKTEST_V03_UPSTREAM_STOPPED')
+            Invoke-QAStep 'S3 pinned old-revision replay with S1/S2 offline' 'optin-s3-replay' $s3Python @('-m','pytest','services/backtest/tests/integration/test_v03_live_replay.py::test_actual_golden_old_revision_replays_after_correction_with_upstream_offline','-ra','-v',"--junitxml=$artifactRootPath/optin-s3-replay.xml") $repoRoot $common
+        }
+        'S3WorkerLoss' {
+            Require-ProcessEnvironment @('BACKTEST_V03_ABANDONED_RUN_ID','BACKTEST_V03_ABANDONED_KEY','BACKTEST_V03_ABANDONED_PAYLOAD')
+            Invoke-QAStep 'S3 killed-worker recovery and retry' 'optin-s3-worker-loss' $s3Python @('-m','pytest','services/backtest/tests/integration/test_v03_live_replay.py::test_abandoned_job_hidden_same_key_failed_new_key_retry','-ra','-v',"--junitxml=$artifactRootPath/optin-s3-worker-loss.xml") $repoRoot $common
+        }
+        'S3Explorer2' {
+            Require-ProcessEnvironment @('BACKTEST_V03_EXPLORER2_FIXTURE')
+            Invoke-QAStep 'S3 actual Explorer 2 mixed universe' 'optin-s3-explorer2' $s3Python @('-m','pytest','services/backtest/tests/integration/test_v03_live_replay.py::test_explorer2_actual_published_mixed_universe','-ra','-v',"--junitxml=$artifactRootPath/optin-s3-explorer2.xml") $repoRoot $common
+        }
+        'S4WorkerLoss' {
+            Require-ProcessEnvironment @('EVALUATION_V03_ABANDONED_RUN_ID','EVALUATION_V03_ABANDONED_KEY','EVALUATION_V03_ABANDONED_PAYLOAD')
+            Invoke-QAStep 'S4 killed-process recovery and retry' 'optin-s4-worker-loss' $rootPython @('-m','pytest','tests/e2e/test_v03_evaluation_worker_loss.py','-ra','-v',"--junitxml=$artifactRootPath/optin-s4-worker-loss.xml") $repoRoot $common
+        }
+        'Outage' {
+            Require-ProcessEnvironment @('OUTAGE_BACKTEST_RUN_ID','OUTAGE_SIGNAL_RUN_ID')
+            Invoke-QAStep 'S4 with S1/S2/S3 HTTP offline' 'optin-upstream-outage' $rootPython @('-m','pytest','tests/e2e/test_v03_outage_independence.py','-ra','-v',"--junitxml=$artifactRootPath/optin-upstream-outage.xml") $repoRoot $common
+        }
+        'CoordinatorPartial' {
+            Require-ProcessEnvironment @('PARTIAL_VALID_STRATEGY_VERSION_ID','PARTIAL_MARKET_REVISION','PARTIAL_INSTRUMENT_ID')
+            Invoke-QAStep 'Coordinator live partial-branch isolation' 'optin-coordinator-partial' $rootPython @('-m','pytest','tests/e2e/test_v03_coordinator_partial.py','-ra','-v',"--junitxml=$artifactRootPath/optin-coordinator-partial.xml") $repoRoot $common
+        }
+        'UpgradeReplay' {
+            Require-ProcessEnvironment @('V03_UPGRADE_REPLAY')
+            Invoke-QAStep 'Persisted v0.2 Explorer 1 replay after v0.3 upgrade' 'optin-upgrade-replay' $rootPython @('-m','pytest','tests/e2e/test_v03_upgrade_replay.py','-ra','-v',"--junitxml=$artifactRootPath/optin-upgrade-replay.xml") $repoRoot $common
+        }
     }
 }
 

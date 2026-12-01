@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.390" timestamp="2026-12-01T11:20:08.826612+08:00" hostname="jamesChiLaptop"><testcase classname="tests.integration.test_v03_live_replay" name="test_abandoned_job_hidden_same_key_failed_new_key_retry" time="0.872" /></testsuite></testsuites>

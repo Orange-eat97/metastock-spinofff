@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.882" timestamp="2026-12-01T11:35:49.868190+08:00" hostname="jamesChiLaptop"><testcase classname="tests.integration.test_source_boundaries" name="test_no_service_imports_another_services_code" time="0.824" /></testsuite></testsuites>

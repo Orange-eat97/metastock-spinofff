@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s3\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\backtest
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+services\backtest\tests\integration\test_v03_live_replay.py::test_explorer2_actual_published_mixed_universe PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\reliability\s3-explorer2-mixed-resolved.xml -
+============================== 1 passed in 1.19s ==============================

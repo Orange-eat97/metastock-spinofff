@@ -1,0 +1,55 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.5, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-s3\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff\services\backtest
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+services\backtest\tests\integration\test_v03_live_replay.py::test_explorer2_actual_published_mixed_universe FAILED [100%]
+
+================================== FAILURES ===================================
+_______________ test_explorer2_actual_published_mixed_universe ________________
+
+    def test_explorer2_actual_published_mixed_universe():
+        """Lead publishes the documented synthetic fixture through producer owners."""
+        from backtest.adapters.market_signal_sql import MarketSignalReader
+        from backtest.domain.execution import Payload
+    
+        fixture = json.loads(setting("BACKTEST_V03_EXPLORER2_FIXTURE"))
+        ids = fixture["ids"]
+        expected = dict(unknown_coverage="ACTION_COVERAGE_UNKNOWN", unverified_basis="UNSUPPORTED_PRICE_BASIS",
+                        split="CORPORATE_ACTION", dividend="CORPORATE_ACTION", gap="MISSING_SESSION", zero="ZERO_VOLUME_UNSUPPORTED")
+        assert set(ids) == {"clean", "adjusted", *expected} and len(set(ids.values())) == len(ids)
+        payload = dict(signal_run_id=fixture["signal_run_id"], market_revision=fixture["market_revision"],
+                       start_date="2024-07-01", end_date="2024-07-03",
+                       execution=dict(initial_cash="1000", quantity=10, use_exit_signal=True))
+        p = Payload.model_validate(payload)
+        with db() as conn:
+            reader = MarketSignalReader(conn)
+            m = reader.admit(p)
+            assert m["signal"]["semantics_version"] == "explorer-2"
+            assert set(m["universe"]) == set(ids.values())
+            batches = {instrument: (data, error) for instrument, data, error in reader.batches(p, m)}
+            for label, code in expected.items():
+                data, error = batches[ids[label]]
+                assert data is None and error.code == code
+            for label in ("clean", "adjusted"):
+                data, error = batches[ids[label]]
+>               assert error is None and data[1] == [True, None, False] and data[2] == [False, True, False]
+E               AssertionError: assert (None is None and [True, False, False] == [True, None, False]
+E                 
+E                 At index 1 diff: False != None
+E                 
+E                 Full diff:
+E                   [
+E                       True,
+E                 -     None,...
+E                 
+E                 ...Full output truncated (3 lines hidden), use '-vv' to show)
+
+services\backtest\tests\integration\test_v03_live_replay.py:180: AssertionError
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\reliability\s3-explorer2-mixed.xml -
+=========================== short test summary info ===========================
+FAILED services\backtest\tests\integration\test_v03_live_replay.py::test_explorer2_actual_published_mixed_universe
+============================== 1 failed in 0.74s ==============================

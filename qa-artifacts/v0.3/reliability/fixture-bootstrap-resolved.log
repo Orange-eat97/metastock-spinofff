@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.7.0 -- C:\GitHub\metastock-spinofff\.qa-venvs\v03-root\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\GitHub\metastock-spinofff
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/e2e/test_golden_pipeline.py::test_actual_golden_pipeline PASSED    [ 50%]
+tests/e2e/test_v03_expanded_fixture.py::test_expanded_fixture_actual_services_and_eligibility PASSED [100%]
+
+- generated xml file: C:\GitHub\metastock-spinofff\qa-artifacts\v0.3\reliability\fixture-bootstrap-resolved.xml -
+============================= 2 passed in 12.60s ==============================

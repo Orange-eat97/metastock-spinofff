@@ -1,0 +1,1 @@
+{"idempotency_key": "81a039cd-dd40-401b-87da-fee67d5a3018", "payload": {"baseline": false, "end_date": "2024-07-29", "horizons": [1, 5, 10, 20], "metric_set_version": "metrics-1", "signal_run_id": "30cbf8a3-48d4-4a93-ac4f-05f7a6cb1d9c", "start_date": "2024-07-01"}, "private_event_rows": 0, "private_metric_rows": 53, "run_id": "2568afdf-928f-4e0a-b429-1bb46ea8ab09"}

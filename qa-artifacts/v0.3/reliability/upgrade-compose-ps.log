@@ -1,0 +1,7 @@
+NAME                                                   IMAGE                                                COMMAND                  SERVICE           CREATED          STATUS                    PORTS
+metastock-quant-engine-v03-upgrade-backtest-api-1      metastock-quant-engine-v03-upgrade-backtest-api      "uvicorn backtest.ap…"   backtest-api      19 seconds ago   Up 12 seconds (healthy)   127.0.0.1:8003->8000/tcp
+metastock-quant-engine-v03-upgrade-backtest-worker-1   metastock-quant-engine-v03-upgrade-backtest-worker   "python -m backtest.…"   backtest-worker   19 seconds ago   Up 13 seconds             8000/tcp
+metastock-quant-engine-v03-upgrade-db-1                postgres:17                                          "docker-entrypoint.s…"   db                19 seconds ago   Up 18 seconds (healthy)   127.0.0.1:55432->5432/tcp
+metastock-quant-engine-v03-upgrade-evaluation-1        metastock-quant-engine-v03-upgrade-evaluation        "uvicorn evaluation.…"   evaluation        19 seconds ago   Up 13 seconds (healthy)   127.0.0.1:8004->8000/tcp
+metastock-quant-engine-v03-upgrade-market-data-1       metastock-quant-engine-v03-upgrade-market-data       "uvicorn market_data…"   market-data       19 seconds ago   Up 13 seconds (healthy)   127.0.0.1:8001->8000/tcp
+metastock-quant-engine-v03-upgrade-signal-1            metastock-quant-engine-v03-upgrade-signal            "uvicorn signal_serv…"   signal            19 seconds ago   Up 12 seconds (healthy)   127.0.0.1:8002->8000/tcp

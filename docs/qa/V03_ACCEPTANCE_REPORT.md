@@ -4,6 +4,7 @@ Date: 1 December 2026 (Asia/Singapore)
 Candidate branch: `v03/integration`  
 Merged integration input: `18579b333ec9239c1ac56af18f5ad15a646e9a40`  
 Preserved implementation/QA checkpoint: `c1e493a1cad8047ca1940f50cf18729add6a55f0`  
+Preserved report checkpoint: `01951196e20fc7ac446aaffec289619ca5cc9254`
 Remote push/merge: not performed
 
 ## Decision
@@ -11,18 +12,23 @@ Remote push/merge: not performed
 The candidate is a **passing offline integration candidate, but full v0.3
 acceptance is withheld**.
 
-The complete local runner passed 299 of 299 executed pytest cases, with no
-failures, errors or skips. The S3 compatibility spike and Coordinator CLI smoke
-also passed. This run exercised isolated dependencies, real PostgreSQL role
+The preserved complete local runner passed 299 of 299 executed pytest cases,
+with no failures, errors or skips. A subsequent production-import boundary case
+and seven opt-in reliability/upgrade nodes also passed, for **307 distinct
+passing pytest cases** in the acceptance evidence. The S3 compatibility spike
+and Coordinator CLI smoke also passed. This work exercised isolated
+dependencies and real PostgreSQL role
 boundaries, three disposable destructive-test databases, S1 refresh, correction
 and replay, both S2 Explorer versions through TA-Lib, S3 backtesting.py, S4
 parity, the expanded five-instrument pipeline, Coordinator recovery and the
 complete S2/S4 benchmark matrix.
 
-Mandatory live process-kill recovery, preserved-volume v0.2→v0.3 upgrade boot,
-backup/restore, and the approved online Yahoo smoke were not executed. No data-use
-approval was available, so no online market-data request was made. These items
-are recorded below and prevent a full-acceptance claim. Financial correctness,
+Live S3 and S4 process-kill recovery, offline-upstream operation, backup/restore,
+pending-job survival, a v0.2→v0.3 upgrade on a cloned volume and live Coordinator
+partial-branch isolation now pass. The approved online Yahoo smoke, full
+SQL+publication/Coordinator scale benchmark and MetaStock desktop comparison
+remain unexecuted. No data-use approval or comparable MetaStock baseline was
+available. These items prevent a full-acceptance claim. Financial correctness,
 causality, corporate-action eligibility and database permissions were not
 weakened.
 
@@ -79,7 +85,20 @@ The final green run used:
 | Integrated database suites | 6 | 0 | 0 | 0 |
 | Direct and Coordinator E2E | 4 | 0 | 0 | 0 |
 | Disposable S1/S2/S4 PostgreSQL | 8 | 0 | 0 | 0 |
-| **Total pytest** | **299** | **0** | **0** | **0** |
+| Production source-import boundary | 1 | 0 | 0 | 0 |
+| **Core distinct pytest** | **300** | **0** | **0** | **0** |
+
+Seven additional opt-in nodes passed: three S3 live replay/recovery cases, S4
+live worker loss, S4 operation with S1–S3 HTTP stopped, live Coordinator partial-
+branch isolation, and persisted v0.2 Explorer 1 replay after upgrade. The total
+distinct executed pytest inventory is therefore **307 passed, 0 failed, 0
+errors, 0 skipped**. Re-executions of six database cases on the upgraded clone
+and four core E2E cases are not double-counted.
+
+After adding the boundary case and named opt-in runner surface, every offline
+selector was executed again: 282 passed, 0 failed, 0 errors and 0 skipped. The
+S3 compatibility spike and Coordinator CLI surface passed in that same run.
+Evidence is retained under `qa-artifacts/v0.3/reliability/offline-post-fixed/`.
 
 The non-pytest S3 backtesting.py compatibility spike and Coordinator CLI smoke
 both passed. JUnit and console evidence is in
@@ -118,9 +137,15 @@ both passed. JUnit and console evidence is in
 - The expanded fixture verified next-session-open execution and the required
   `MISSING_SESSION`, `ZERO_VOLUME_UNSUPPORTED` and
   `ACTION_COVERAGE_UNKNOWN` rejection reasons.
-- Three opt-in live replay/reliability nodes that require externally provisioned
-  correction IDs or deliberate worker termination were not executed; see the
-  mandatory-gap table.
+- All three opt-in live nodes passed. A pinned GOLD run replayed identically
+  after a real correction while S1 and S2 HTTP were stopped. The exact
+  eight-instrument Explorer 2 publication produced the required clean, adjusted,
+  unknown-coverage, unsupported-basis, split, dividend, gap and zero-volume
+  outcomes.
+- A real worker was killed after private staging and before publication. Restart
+  marked the job `WORKER_LOST`; public views remained empty, the same key returned
+  the terminal failure and a new key succeeded. A separately accepted pending
+  job remained `pending` while the worker was stopped and succeeded after restart.
 
 ### S4 evaluation
 
@@ -129,6 +154,10 @@ both passed. JUnit and console evidence is in
 - The direct accepted golden fixture produced the expected Pack A, B and C
   values. The expanded fixture produced exact Pack A eligibility counts for its
   pass, reject and unavailable paths.
+- S4 completed Packs B and C after S1, S2 and S3 HTTP processes were stopped.
+  A real evaluation process was killed after 53 private metric rows were staged
+  and before its manifest was published; restart produced `WORKER_LOST`, no
+  public rows, same-key terminal replay and a successful new-key retry.
 
 ### Coordinator
 
@@ -139,6 +168,27 @@ both passed. JUnit and console evidence is in
 - Persistence, advisory locking, metadata-only permissions and ordinary failure
   recovery passed. The Coordinator has only required metadata access and cannot
   read or mutate service-owned research data.
+- A live batch containing one valid Explorer 2 strategy and one nonexistent
+  strategy finished `partial`: the valid branch and Pack A succeeded exactly
+  once, the invalid branch was isolated as `STRATEGY_NOT_FOUND`, and resume did
+  not duplicate successful attempts.
+
+## Reliability, restore and upgrade evidence
+
+- A logical backup of the synthetic reliability database was restored into a
+  separate tmpfs PostgreSQL 17 container. Source and restored counts matched:
+  head 4, datasets 4, bars 126, signal runs 4, backtest runs 5, evaluation runs
+  6 and experiments 0. The dump was 151,307 bytes with SHA-256
+  `a0364006d6b5bbd39c8e2d207b2a8dbad66ba81d0ef1f4d5fa001245f3290fe3`.
+- The preserved v0.2 volume was mounted read-only and copied to a separately
+  named upgrade volume. The original was never started or modified. Current v0.3
+  Compose booted the clone, reported every migration already applied and brought
+  all services healthy. A physically stored Explorer 1 strategy replayed with an
+  exact row-for-row match, and all six live database/permission cases passed on
+  the upgraded clone.
+- Disposable reliability and upgrade volumes were removed after testing. The
+  original v0.3 stack was restarted; the accepted v0.2 and original v0.3 volumes
+  remain present.
 
 ## Expanded fixture and numerical contract
 
@@ -206,6 +256,21 @@ artifact directory.
   metric float typing were aligned to the published contracts.
 - Existing S1 integration: the test now handles either an absent or already-
   published GOLD parent revision without depending on suite order.
+- Reliability bootstrap: the first run was blocked by the sandbox localhost
+  policy (`WinError 10013`) and passed unchanged with approved localhost access.
+- Explorer 2 lead fixture: the first entry expression returned `False` rather
+  than the required independent `None` on the exit session. The test-only
+  strategy was corrected to an explicit undefined division on that session;
+  production behavior and the strict oracle were unchanged.
+- Worker-kill harness: two preliminary S3 jobs reached private staging but hit
+  the configured lock timeout before the slow container poll could kill the
+  worker. Direct runtime-role polling made the real kill deterministic. Neither
+  preliminary job became public.
+- Unified runner: PowerShell initially treated the compatibility spike's
+  expected backtesting.py warning on native stderr as a terminating
+  `NativeCommandError` after S1 and S2 had passed. The runner now retains native
+  stderr while using the process exit code as the result; the complete offline
+  rerun then passed.
 
 Failed attempts and the corresponding resolved runs are stored in separate
 artifact directories beneath `qa-artifacts/v0.3/`; none was overwritten by the
@@ -217,18 +282,13 @@ final green run.
 |---|---|---|
 | Yahoo 3-ticker/30-session online smoke | NOT RUN | Data-use approval was not supplied; no online market data was requested. |
 | Yahoo 10–20 ticker online screening | NOT RUN | Same approval boundary. Optional dependency/image/import only was verified. |
-| S3 old-revision replay with S1/S2 HTTP stopped | NOT RUN | Opt-in test needs externally provisioned correction/revision identifiers. |
-| S3 worker termination, abandoned-job detection and new-key retry | NOT RUN | Requires deliberate process termination and external setup. |
-| Exact S3 opt-in mixed-universe published-data node | NOT RUN | The root expanded E2E covers the product path, but this exact opt-in node was not executed. |
-| Live process termination before publication | NOT RUN | No real service process was killed. |
-| Orphan-process recovery | NOT RUN | Deterministic recovery tests passed; real orphan recovery was not exercised. |
-| Backup and restore | NOT RUN | No destructive restore drill was authorized/executed. |
-| v0.2 preserved-volume upgrade boot | NOT RUN | Fresh v0.3 bootstrap passed; the v0.2 volume was intentionally left untouched. |
-| Live partial Coordinator branch failure | NOT RUN | Unit failure isolation and live lost-response recovery passed, but live partial-branch injection did not run. |
+| SQL+compute+publication benchmarks at 100/500/1000 × 1/3 years | NOT RUN | Pure S2/S4 kernels were measured; no approved or generated producer dataset exists at full scale, so SQL/publication and storage growth were not measured. |
+| Coordinator end-to-end repeated timing | NOT RUN | No adequate repeated 100/500/1000-symbol population exists for defensible median/p95 orchestration timing. |
+| MetaStock desktop comparison | NOT RUN | No user-provided licensed MetaStock formula, universe, history and timing baseline was available. |
 
-The final executed count is therefore 299 passed, 0 failed, 0 errors, 0 skipped;
-the rows above are unexecuted and are not disguised as skips. They must be
-closed before declaring full v0.3 acceptance.
+The resolved distinct executed count is therefore 307 passed, 0 failed, 0
+errors, 0 skipped. The rows above are unexecuted and are not disguised as skips.
+They must be closed before declaring full v0.3 acceptance.
 
 ## Reproducible operation
 
@@ -248,6 +308,14 @@ Repeat run:
 
 ```powershell
 ./scripts/test-all.ps1 -Scope All -IncludeDisposable
+```
+
+Externally orchestrated process-kill and upgrade cases are exposed as named
+runner nodes after their disposable fixture IDs are prepared, for example:
+
+```powershell
+./scripts/test-all.ps1 -Scope OptIn -OptInSuite S3WorkerLoss
+./scripts/test-all.ps1 -Scope OptIn -OptInSuite UpgradeReplay
 ```
 
 The startup uses Compose project `metastock-quant-engine-v03`; the disposable

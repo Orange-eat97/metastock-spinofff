@@ -1,0 +1,1 @@
+{"run_id":"b1e7eb37-dcb4-4817-93da-a65e3f23de3c","idempotency_key":"7e177921-9c13-487f-97c2-7820eaa9acdb","public_manifest_count":0,"payload":{"market_revision":4,"execution":{"use_exit_signal":true,"initial_cash":"1000","quantity":10},"signal_run_id":"0da70cc6-55e3-4ba8-a1bc-2d6403dac34d","end_date":"2024-07-03","start_date":"2024-07-01"},"private_stage_state":"running|8"}

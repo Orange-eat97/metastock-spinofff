@@ -35,13 +35,28 @@ environment. The first run installs them; later runs can omit the switch:
 ./scripts/test-all.ps1 -Scope All -IncludeDisposable
 ```
 
-`Offline` runs all five independent unit/contract suites and the S3 compatibility
-spike. `Database` checks the live S1, S3 and Coordinator integrations plus the
-published SQL/permission matrix. `E2E` runs the accepted and expanded numerical
+`Offline` runs all five independent unit/contract suites, the S3 compatibility
+spike and the production cross-service import boundary. `Database` checks the
+live S1, S3 and Coordinator integrations plus the published SQL/permission
+matrix. `E2E` runs the accepted and expanded numerical
 S1→S2→S3→S4 pipelines plus the Coordinator refresh, recovery and pinned mixed-
 Explorer batch workflows. `Benchmark` runs the S2 expression and S4 forward-
 return matrices at 100/500/1000 symbols over one and three years. `All` runs all
 four scopes in order and returns nonzero on any failure.
+
+Process-kill, upstream-outage and upgrade-volume checks are deliberately named
+opt-in suites because an integration lead must first prepare a disposable stack
+and export the fixture IDs produced by `scripts/qa/`. For example:
+
+```powershell
+./scripts/test-all.ps1 -Scope OptIn -OptInSuite S3WorkerLoss
+./scripts/test-all.ps1 -Scope OptIn -OptInSuite CoordinatorPartial
+```
+
+Available names are `S3Replay`, `S3WorkerLoss`, `S3Explorer2`, `S4WorkerLoss`,
+`Outage`, `CoordinatorPartial` and `UpgradeReplay`. The runner refuses to start
+an opt-in node when its externally prepared identifiers are absent, rather than
+silently skipping it or pointing it at the normal integrated volume.
 
 The destructive S1/S2/S4 suites are opt-in with `-IncludeDisposable`. The runner
 creates three isolated PostgreSQL clusters on ports 55433–55435 with random
