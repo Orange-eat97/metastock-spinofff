@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\GitHub\metastock-spinofff\scripts\qa\benchmark-full-stack.py", line 384, in <module>
+    main()
+  File "C:\GitHub\metastock-spinofff\scripts\qa\benchmark-full-stack.py", line 380, in main
+    run_matrix(research_dsn, admin_dsn, args.repeats)
+  File "C:\GitHub\metastock-spinofff\scripts\qa\benchmark-full-stack.py", line 235, in run_matrix
+    row[0]
+    ~~~^^^
+KeyError: 0

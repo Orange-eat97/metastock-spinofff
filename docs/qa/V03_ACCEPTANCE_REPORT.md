@@ -241,6 +241,30 @@ level guarantees. All requested 100/500/1000-symbol, one/three-year points ran.
 Raw JSON measurements are in the `benchmark-*.log` files under the final
 artifact directory.
 
+### Full-stack scale benchmark progress (incomplete)
+
+A separate disposable database was seeded with 1,000 instruments, 756 sessions
+and 756,000 deterministic bars. It occupies 228,390,579 bytes before timed
+workflows. Two immutable revisions expose 252-session and 756-session coverage;
+no provider or normal integrated volume was used.
+
+The live Coordinator → S2 TA-Lib → screening publication → S4 Pack A path was
+then timed, including SQL reads, HTTP polling and orchestration. Completed
+one-year results are:
+
+| Symbols | Repetitions | Seconds | Median | p95 |
+|---:|---:|---|---:|---:|
+| 100 | 3 | 1.774, 2.468, 1.993 | 1.993 | 2.420 |
+| 500 | 3 | 4.178, 4.513, 4.999 | 4.513 | 4.951 |
+| 1,000 | 2 of 3 | 8.627, 8.698 | incomplete | incomplete |
+
+Every completed workflow published exactly one signal and screening row per
+instrument plus nine Pack A metrics. The user requested an immediate checkpoint
+during the third 1,000-symbol repetition, so that process was stopped. No
+three-year timed point has run yet and this partial matrix does not close the
+mandatory benchmark gate. The stopped disposable volume and separate failed,
+partial and seed logs are retained under `qa-artifacts/v0.3/scale-full-stack/`.
+
 ## Resolved failures retained for audit
 
 - S2: five TA-Lib reference-input type failures; fixed in the test harness.
@@ -271,6 +295,12 @@ artifact directory.
   `NativeCommandError` after S1 and S2 had passed. The runner now retains native
   stderr while using the process exit code as the result; the complete offline
   rerun then passed.
+- Full-stack scale harness: the first seed call used connection-level
+  `executemany`, and two matrix preflights assumed tuple rows and attempted a
+  coverage read through the deliberately restricted Coordinator role. The seed
+  transaction rolled back; result access was corrected and measurement-only
+  coverage discovery was moved to the disposable admin channel. The permission
+  denial is retained evidence that Coordinator privileges were not widened.
 
 Failed attempts and the corresponding resolved runs are stored in separate
 artifact directories beneath `qa-artifacts/v0.3/`; none was overwritten by the
@@ -282,8 +312,8 @@ final green run.
 |---|---|---|
 | Yahoo 3-ticker/30-session online smoke | NOT RUN | Data-use approval was not supplied; no online market data was requested. |
 | Yahoo 10–20 ticker online screening | NOT RUN | Same approval boundary. Optional dependency/image/import only was verified. |
-| SQL+compute+publication benchmarks at 100/500/1000 × 1/3 years | NOT RUN | Pure S2/S4 kernels were measured; no approved or generated producer dataset exists at full scale, so SQL/publication and storage growth were not measured. |
-| Coordinator end-to-end repeated timing | NOT RUN | No adequate repeated 100/500/1000-symbol population exists for defensible median/p95 orchestration timing. |
+| SQL+compute+publication benchmarks at 100/500/1000 × 1/3 years | INCOMPLETE | The synthetic 100×1 and 500×1 points completed three repetitions; 1000×1 completed two. The remaining repetition, all three-year points and final storage growth are unexecuted. |
+| Coordinator end-to-end repeated timing | INCOMPLETE | Median/p95 are recorded for 100×1 and 500×1 only; the rest of the matrix remains unexecuted. |
 | MetaStock desktop comparison | NOT RUN | No user-provided licensed MetaStock formula, universe, history and timing baseline was available. |
 
 The resolved distinct executed count is therefore 307 passed, 0 failed, 0
