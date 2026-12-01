@@ -1,0 +1,13 @@
+{"event": "capabilities", "market_yahoo": {"action_policy": "refuse", "basis": "vendor_reported_unverified", "exchange": "XNYS", "identity": "provisional"}, "talib": {"core": "0.6.4 (Oct 20 2025 20:23:51)", "name": "TA-Lib", "settings": {"compatibility": 0, "unstable_period": 0}, "wrapper": "0.6.8"}}
+Traceback (most recent call last):
+  File "C:\GitHub\metastock-spinofff\scripts\qa\run-yahoo-acceptance.py", line 241, in <module>
+    main()
+  File "C:\GitHub\metastock-spinofff\scripts\qa\run-yahoo-acceptance.py", line 125, in main
+    store = Postgres(research_dsn)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\metastock-spinofff\coordinator\src\coordinator\adapters.py", line 45, in __init__
+    self.db=psycopg.connect(dsn,autocommit=True,row_factory=dict_row,connect_timeout=5,options='-c statement_timeout=5000')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\metastock-spinofff\.qa-venvs\v03-root\Lib\site-packages\psycopg\connection.py", line 120, in connect
+    raise last_ex.with_traceback(None)
+psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 55432 failed: fe_sendauth: no password supplied

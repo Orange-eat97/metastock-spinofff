@@ -54,12 +54,26 @@ and export the fixture IDs produced by `scripts/qa/`. For example:
 ```
 
 Available names are `S3Replay`, `S3WorkerLoss`, `S3Explorer2`, `S4WorkerLoss`,
-`Outage`, `CoordinatorPartial`, `UpgradeReplay` and `ScaleFullStack`. The scale
+`Outage`, `CoordinatorPartial`, `UpgradeReplay`, `ScaleFullStack` and
+`YahooLive`. The scale
 node requires a fresh disposable stack seeded by
 `scripts/qa/benchmark-full-stack.py seed` and the explicit
 `V03_SCALE_DISPOSABLE` guard. The runner refuses to start an opt-in node when its
 externally prepared identifiers are absent, rather than silently skipping it or
 pointing it at the normal integrated volume.
+
+`YahooLive` performs real online market-data requests and writes two workflows
+to the current database. Stop the normal stack without deleting its volume, then
+start a fresh stack with a separate project name:
+
+```powershell
+./scripts/start-local.ps1 -ProjectName metastock-quant-engine-v03-yahoo -EnableYahoo
+```
+
+Then set both `V03_YAHOO_DATA_APPROVED` and `V03_YAHOO_DISPOSABLE` in the
+process environment before selecting the node.
+The two affirmative guards make data-use approval and the operator's disposable-
+database attestation explicit.
 
 The destructive S1/S2/S4 suites are opt-in with `-IncludeDisposable`. The runner
 creates three isolated PostgreSQL clusters on ports 55433–55435 with random

@@ -1,0 +1,27 @@
+{
+  "contract_version": "1",
+  "providers": [
+    "csv",
+    "fixture",
+    "yahoo"
+  ],
+  "price_bases": [
+    "raw_verified",
+    "vendor_split_adjusted",
+    "vendor_total_return_adjusted",
+    "vendor_reported_unverified"
+  ],
+  "verified_actions": "fixture_only",
+  "refresh": true,
+  "refresh_preview": false,
+  "provider_limits": {
+    "yahoo": {
+      "exchange": "XNYS",
+      "basis": "vendor_reported_unverified",
+      "action_policy": "refuse",
+      "identity": "provisional"
+    }
+  },
+  "action_import": false,
+  "max_universe": 1000
+}

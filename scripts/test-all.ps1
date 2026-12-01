@@ -3,7 +3,8 @@ param(
     [ValidateSet('Offline', 'Database', 'E2E', 'Benchmark', 'OptIn', 'All')]
     [string]$Scope = 'All',
     [ValidateSet('S3Replay', 'S3WorkerLoss', 'S3Explorer2', 'S4WorkerLoss',
-        'Outage', 'CoordinatorPartial', 'UpgradeReplay', 'ScaleFullStack')]
+        'Outage', 'CoordinatorPartial', 'UpgradeReplay', 'ScaleFullStack',
+        'YahooLive')]
     [string]$OptInSuite,
     [switch]$InstallDependencies,
     [switch]$IncludeDisposable,
@@ -84,6 +85,17 @@ function Require-ProcessEnvironment {
     $missing = @($Names | Where-Object { -not [Environment]::GetEnvironmentVariable($_, 'Process') })
     if ($missing.Count) {
         throw ('The selected opt-in suite requires externally prepared disposable fixture values: ' + ($missing -join ', '))
+    }
+}
+
+function Require-AffirmativeProcessEnvironment {
+    param([string[]]$Names)
+    Require-ProcessEnvironment $Names
+    foreach ($name in $Names) {
+        $value = [Environment]::GetEnvironmentVariable($name, 'Process')
+        if ($value.ToLowerInvariant() -notin @('1','true','yes','approved')) {
+            throw "$name must explicitly be one of: 1, true, yes, approved."
+        }
     }
 }
 
@@ -184,6 +196,10 @@ if ($Scope -eq 'OptIn') {
         'ScaleFullStack' {
             Require-ProcessEnvironment @('V03_SCALE_DISPOSABLE')
             Invoke-QAStep 'Coordinator full-stack 100/500/1000 x 1/3-year matrix' 'optin-scale-full-stack' $rootPython @('scripts/qa/benchmark-full-stack.py','run','--repeats','3') $repoRoot $common
+        }
+        'YahooLive' {
+            Require-AffirmativeProcessEnvironment @('V03_YAHOO_DATA_APPROVED','V03_YAHOO_DISPOSABLE')
+            Invoke-QAStep 'Yahoo 3-symbol smoke and 12-symbol live screening' 'optin-yahoo-live' $rootPython @('scripts/qa/run-yahoo-acceptance.py') $repoRoot $common
         }
     }
 }

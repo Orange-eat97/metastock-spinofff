@@ -5,11 +5,12 @@ Candidate branch: `v03/integration`
 Merged integration input: `18579b333ec9239c1ac56af18f5ad15a646e9a40`  
 Preserved implementation/QA checkpoint: `c1e493a1cad8047ca1940f50cf18729add6a55f0`  
 Preserved report checkpoint: `01951196e20fc7ac446aaffec289619ca5cc9254`
-Remote push/merge: not performed
+Latest preserved remote checkpoint before this Yahoo run: `3bdc851`
+Merge: not performed
 
 ## Decision
 
-The candidate is a **passing offline integration candidate, but full v0.3
+The candidate is a **passing integration candidate, but full v0.3
 acceptance is withheld**.
 
 The preserved complete local runner passed 299 of 299 executed pytest cases,
@@ -26,9 +27,10 @@ complete S2/S4 benchmark matrix.
 Live S3 and S4 process-kill recovery, offline-upstream operation, backup/restore,
 pending-job survival, a v0.2→v0.3 upgrade on a cloned volume and live Coordinator
 partial-branch isolation now pass. The full SQL+publication/Coordinator scale
-benchmark also passes. The approved online Yahoo smoke and MetaStock desktop
-comparison remain unexecuted. No data-use approval or comparable MetaStock
-baseline was available. These items prevent a full-acceptance claim. Financial
+benchmark also passes. After explicit data-use approval, both online Yahoo
+acceptance workflows passed. The MetaStock desktop comparison remains
+unexecuted because no comparable licensed baseline was available. That item
+prevents a full-acceptance claim. Financial
 correctness, causality, corporate-action eligibility and database permissions
 were not weakened.
 
@@ -116,7 +118,8 @@ both passed. JUnit and console evidence is in
   capability assertion protects that state.
 - The Docker image supports optional Yahoo installation. The optional image
   built successfully and imported yfinance 0.2.66; the provider appeared in the
-  capability list. No online data call was made.
+  capability list. After explicit approval, the live acceptance tests below
+  exercised the provider without relaxing its identity or action policy.
 
 ### S2 signal/explorer
 
@@ -314,22 +317,49 @@ authorized; the normal v0.3 stack is healthy on its preserved volume.
   transaction rolled back; result access was corrected and measurement-only
   coverage discovery was moved to the disposable admin channel. The permission
   denial is retained evidence that Coordinator privileges were not widened.
+- Yahoo live harness: the first preflight used the wrong local name for the
+  Coordinator runtime password and failed before any Yahoo request. The next
+  attempt passed the 3-symbol smoke, then correctly rejected `SHOP` because
+  Yahoo currently reports exchange `NMS`, not the required `NYQ`. `PATH` was
+  independently verified as NYSE/USD/equity/New York with 30 rows and no
+  dividend, split or capital-gain event in the test window; the unchanged
+  identity and corporate-action gates then passed both workflows.
 
 Failed attempts and the corresponding resolved runs are stored in separate
 artifact directories beneath `qa-artifacts/v0.3/`; none was overwritten by the
 final green run.
 
-## Mandatory gaps and explicitly unexecuted tests
+## Online Yahoo acceptance
+
+Explicit data-use approval was supplied on 1 December 2026. The tests used a
+fresh Compose project, `metastock-quant-engine-v03-yahoo`, with its own
+PostgreSQL volume. yfinance 0.2.66 and TA-Lib wrapper 0.6.8 were observed in the
+running images. The Yahoo stack was stopped after evidence capture; its narrowly
+named volume was retained, and the normal v0.3 stack was restored healthy.
+
+| Workflow | Result | Actual result |
+|---|---|---|
+| 3-ticker/30-session smoke | PASS | `BA`, `BRK-B`, `UBER`; 90 accepted bars; revision 1; all three had 30/30 verified XNYS sessions, zero missing sessions, `vendor_reported_unverified` basis and `unknown` action coverage. |
+| 12-ticker online screening | PASS | `BA`, `BRK-B`, `CPNG`, `CVNA`, `NET`, `PATH`, `RBLX`, `SNAP`, `SNOW`, `SPOT`, `TWLO`, `UBER`; 360 visible bars at revision 2; nested SMA20/RSI14 Explorer 2 strategy; 12/12 signal rows available; 12/12 screening rows available; 5 passed and 7 rejected; Pack A completed; 36 diagnostic condition rows. |
+
+Both workflows used the live Coordinator. The screening workflow performed an
+S1 refresh and publication, S2 registration and actual TA-Lib execution, then
+S4 screening evaluation against the pinned revision. Every coverage row retained
+`UNKNOWN_ACTION_COVERAGE`, provisional-identity and retrospective warnings.
+No provider result was upgraded to verified action data. Separate attempt logs
+are retained in `qa-artifacts/v0.3/yahoo-live/`.
+
+## Mandatory gap and explicitly unexecuted test
 
 | Item | Status | Reason/impact |
 |---|---|---|
-| Yahoo 3-ticker/30-session online smoke | NOT RUN | Data-use approval was not supplied; no online market data was requested. |
-| Yahoo 10–20 ticker online screening | NOT RUN | Same approval boundary. Optional dependency/image/import only was verified. |
 | MetaStock desktop comparison | NOT RUN | No user-provided licensed MetaStock formula, universe, history and timing baseline was available. |
 
 The resolved distinct executed count is therefore 307 passed, 0 failed, 0
-errors, 0 skipped. The rows above are unexecuted and are not disguised as skips.
-They must be closed before declaring full v0.3 acceptance.
+errors, 0 skipped. The Yahoo workflows are non-pytest acceptance harnesses and
+are recorded separately rather than inflating that count. The row above is
+unexecuted and is not disguised as a skip. It must be closed before declaring
+full v0.3 acceptance.
 
 ## Reproducible operation
 
@@ -359,7 +389,17 @@ runner nodes after their disposable fixture IDs are prepared, for example:
 ./scripts/test-all.ps1 -Scope OptIn -OptInSuite UpgradeReplay
 ```
 
+The live Yahoo node is additionally guarded by explicit data-use and disposable-
+database process variables:
+
+```powershell
+$env:V03_YAHOO_DATA_APPROVED='yes'
+$env:V03_YAHOO_DISPOSABLE='yes'
+./scripts/test-all.ps1 -Scope OptIn -OptInSuite YahooLive
+```
+
 The startup uses Compose project `metastock-quant-engine-v03`; the disposable
 runner uses three separate tmpfs-backed PostgreSQL 17 clusters and removes them
-after the run. No push, merge, feature expansion, optimization or RAG integration
+after the run. The Yahoo node requires a separately named, Yahoo-enabled
+disposable stack. No merge, feature expansion, optimization or RAG integration
 was performed.
