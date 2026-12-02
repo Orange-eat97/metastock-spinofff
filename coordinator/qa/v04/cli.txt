@@ -1,0 +1,32 @@
+usage: python -m coordinator [-h] [--deadline DEADLINE]
+                             {refresh,screen,batch-screen,backtest,forward,research,register,import-fixture,inspect,resume,export} ...
+
+positional arguments:
+  {refresh,screen,batch-screen,backtest,forward,research,register,import-fixture,inspect,resume,export}
+    refresh             ingest and publish once (mode=refresh by default)
+    screen
+    batch-screen        screen stored Explorers on one pinned revision;
+                        optional one refresh
+    backtest            run an existing signal; strict by default
+    forward             forward-return evaluation; strict by default
+    research            historical A/B/C workflow; optional explicit
+                        price_series
+    export              export a bounded published-result page (separate
+                        approved read-only role)
+
+options:
+  -h, --help            show this help message and exit
+  --deadline DEADLINE
+usage: python -m coordinator export [-h] --experiment EXPERIMENT
+                                    --table {backtest-run,conditions,coverage,dataset,equity,forward-events,instruments,pack-A-metrics,pack-A-run,pack-B-metrics,pack-B-run,pack-C-metrics,pack-C-run,screening,screening-run,signal-run,signals,trades}
+                                    [--branch BRANCH] [--limit LIMIT]
+                                    [--offset OFFSET] --filename FILENAME
+
+options:
+  -h, --help            show this help message and exit
+  --experiment EXPERIMENT
+  --table {backtest-run,conditions,coverage,dataset,equity,forward-events,instruments,pack-A-metrics,pack-A-run,pack-B-metrics,pack-B-run,pack-C-metrics,pack-C-run,screening,screening-run,signal-run,signals,trades}
+  --branch BRANCH
+  --limit LIMIT
+  --offset OFFSET
+  --filename FILENAME

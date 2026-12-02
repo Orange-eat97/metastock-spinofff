@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.131" timestamp="2026-12-01T16:07:27.749101+00:00" hostname="5900e5c98dd8"><testcase classname="" name="tests.integration.test_postgres" time="0.000"><error message="collection failure">ImportError while importing test module '/mnt/data/v04-work/coordinator/tests/integration/test_postgres.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_postgres.py:5: in &lt;module&gt;
+    import psycopg
+E   ModuleNotFoundError: No module named 'psycopg'</error></testcase></testsuite></testsuites>

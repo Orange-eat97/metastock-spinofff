@@ -13,3 +13,16 @@ No runtime or numerical dependency was added or upgraded. Existing dependency bo
 `requirements.lock` remains a **provisional direct-pin file**, not a complete platform-resolved or hash-locked dependency set. It must be installed and resolved in the isolated Python 3.12 target environment, and the lead must retain a freeze and successful `pip check`. No package downloads, provider access, numerical libraries, calendar dependencies, or database extensions were added. Full transitive licence/binary verification remains a release task, not evidence of completed compliance.
 
 Replacement boundary: the existing `HTTP` and `Postgres` adapters are injected into `Engine`; tests use in-memory doubles and HTTPX's transport interface. A future replacement must preserve the envelope, by-key semantics, persisted attempt history, SQL view restrictions and exact revision/strategy lineage. No cross-service library imports.
+
+## v0.4 increment
+
+No dependencies added or updated. The presentation consumer uses the existing
+psycopg driver plus standard-library CSV/path/JSON facilities; no Pandas,
+Streamlit, model SDK or RAG dependency. Exact original direct pins and Dockerfile
+are preserved. The current execution host has Python 3.13.5, HTTPX 0.28.1 and
+pytest 9.0.2; Python 3.12, psycopg and PostgreSQL/Docker are unavailable.
+The attempted Python 3.12 venv failed (command not found), so isolated install,
+editable install and isolated `pip check` could not run. The read-only host
+`pip check` failed on unrelated MoviePy/Pillow versions; no host packages were
+changed. See QA_V04.md and qa/v04 logs. Lead must use the existing isolated
+Python 3.12 environments before integration acceptance.

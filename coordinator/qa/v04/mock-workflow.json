@@ -1,0 +1,17 @@
+{
+  "fixture": "synthetic producer-shaped responses, no HTTP/DB/network",
+  "elapsed_seconds": 0.008446018000086042,
+  "posts": 8,
+  "operations": [
+    "ingestions",
+    "publications",
+    "signals",
+    "screenings",
+    "screening-evaluations",
+    "backtests",
+    "backtest-evaluations",
+    "forward-evaluations"
+  ],
+  "pinned_revision": 8,
+  "state": "complete"
+}

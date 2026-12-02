@@ -7,6 +7,8 @@ from uuid import UUID, uuid4, uuid5
 
 LIMIT = 65536
 EXPLORER_VERSIONS = {'explorer-1', 'explorer-2'}
+RESEARCH_MODES = ('strict', 'price_series')
+ACTION_POLICIES = ('refuse', 'allow_reported')
 
 
 def canonical(v):
@@ -27,12 +29,18 @@ class Failed(Exception):
 
 def validate_refresh(payload):
     """Validate the control plane only; S1 resolves dates, identity and coverage."""
-    allowed = {'provider', 'tickers', 'start_date', 'end_date', 'mode'}
+    allowed = {'provider', 'tickers', 'start_date', 'end_date', 'mode', 'action_policy'}
     if not isinstance(payload, dict) or set(payload) - allowed:
         raise ValueError('refresh must be an S1 ingestion object')
     provider = payload.get('provider')
     if not isinstance(provider, str) or not provider.strip():
         raise ValueError('refresh provider required')
+    if 'action_policy' in payload:
+        policy = payload['action_policy']
+        if policy not in ACTION_POLICIES:
+            raise ValueError('invalid action_policy')
+        if policy == 'allow_reported' and provider != 'yahoo':
+            raise ValueError('allow_reported requires Yahoo')
     tickers = payload.get('tickers')
     if (not isinstance(tickers, list) or not tickers or
             any(not isinstance(t, str) or not t.strip() for t in tickers)):
@@ -53,6 +61,45 @@ def validate_refresh(payload):
         raise ValueError('repair requires explicit dates')
 
 
+def validate_research_mode(config):
+    """Omission is strict; do not add new default fields to legacy hashes."""
+    policy = config.get('research_mode', 'strict')
+    if policy not in RESEARCH_MODES:
+        raise ValueError('invalid research_mode')
+    execution = config.get('execution', {})
+    if not isinstance(execution, dict):
+        raise ValueError('execution must be an object')
+    if 'research_mode' in execution:
+        if execution['research_mode'] not in RESEARCH_MODES or execution['research_mode'] != policy:
+            raise ValueError('execution.research_mode conflicts with top-level research_mode')
+    if policy == 'price_series' and config['mode'] == 'research' and not {'B', 'C'}.intersection(config.get('packs', [])):
+        raise ValueError('research_mode requires Pack B or C')
+    if 'research_mode' in execution and config['mode'] == 'research' and 'B' not in config.get('packs', []):
+        raise ValueError('execution.research_mode requires Pack B')
+    # Explicit strict is canonically identical to omission for new requests.
+    if policy == 'strict':
+        config.pop('research_mode', None)
+        execution.pop('research_mode', None)
+
+
+def execution_payload(config):
+    payload = dict(config.get('execution', {}))
+    if config.get('research_mode') == 'price_series':
+        payload['research_mode'] = 'price_series'
+    return payload
+
+
+def forward_policy(config):
+    return {'research_mode': 'price_series'} if config.get('research_mode') == 'price_series' else {}
+
+
+def require_advertised(values, value, error):
+    if not isinstance(values, list):
+        raise Pending('INVALID_CAPABILITIES')
+    if value not in values:
+        raise Failed(error)
+
+
 def check_capabilities(metadata, service, operation, payload, semantics=None):
     """Check only advertised features, not AST or financial semantics."""
     caps = metadata.get('capabilities', {})
@@ -66,6 +113,21 @@ def check_capabilities(metadata, service, operation, payload, semantics=None):
             raise Pending('INVALID_CAPABILITIES')
         if payload['provider'] not in providers:
             raise Failed('UNSUPPORTED_PROVIDER')
+    if service == 'market' and operation == 'ingestions' and 'action_policy' in payload:
+        # Only Yahoo advertises the new opt-in; other providers retain refusal.
+        if payload.get('provider') == 'yahoo':
+            require_advertised(caps.get('providers', []), 'yahoo', 'UNSUPPORTED_PROVIDER')
+            limits = caps.get('provider_limits', {})
+            if not isinstance(limits, dict) or not isinstance(limits.get('yahoo', {}), dict):
+                raise Pending('INVALID_CAPABILITIES')
+            require_advertised(limits.get('yahoo', {}).get('action_policies', []),
+                               payload['action_policy'], 'UNSUPPORTED_ACTION_POLICY')
+    if service == 'backtest' and operation == 'backtests':
+        if payload.get('execution', {}).get('research_mode') == 'price_series':
+            require_advertised(caps.get('research_modes', []), 'price_series', 'UNSUPPORTED_RESEARCH_MODE')
+    if service == 'evaluation' and operation == 'forward-evaluations':
+        if payload.get('research_mode') == 'price_series':
+            require_advertised(caps.get('research_modes', []), 'price_series', 'UNSUPPORTED_RESEARCH_MODE')
     if service == 'signal' and operation in ('strategies', 'signals'):
         version = semantics or payload.get('semantics_version', 'explorer-1')
         versions = caps.get('semantics_versions', [])
@@ -78,7 +140,7 @@ def check_capabilities(metadata, service, operation, payload, semantics=None):
 def retryable_failure(error):
     """Explicit retries only; deterministic input/conflict failures need a new experiment."""
     code = str((error or {}).get('code') or '')
-    return not (code.startswith(('HTTP_4', 'INVALID_', 'UNSUPPORTED_')) or code.endswith('_NOT_FOUND') or code in {
+    return not (code.startswith(('HTTP_4', 'INVALID_', 'UNSUPPORTED_')) or code.endswith(('_NOT_FOUND', '_RECONCILIATION_REQUIRED')) or code in {
         'STALE_PARENT', 'IDEMPOTENCY_CONFLICT', 'REFRESH_UNAVAILABLE',
         'MIXED_SERIES', 'IDENTITY_REVIEW_REQUIRED', 'CALENDAR_CHANGE',
         'STRUCTURAL_ERRORS', 'CONFLICTING_DUPLICATE', 'MISSING_INGEST',
@@ -102,9 +164,9 @@ def validate(c):
         'register': {'strategy'},
         'screen': universe | {'strategy_version_id', 'as_of', 'diagnostics', 'evaluate_screening'} | metrics,
         'batch_screen': universe | {'strategy_version_ids', 'as_of', 'diagnostics', 'evaluate_screening', 'continue_on_independent_failure'} | metrics,
-        'backtest': dates | {'signal_run_id', 'market_revision', 'execution', 'evaluate_backtest'} | metrics,
-        'forward': dates | {'signal_run_id', 'market_revision', 'horizons', 'baseline'} | metrics,
-        'research': universe | dates | {'strategy', 'strategy_version_id', 'signal_run_id', 'as_of', 'diagnostics', 'packs', 'execution', 'horizons', 'baseline'} | metrics,
+        'backtest': dates | {'signal_run_id', 'market_revision', 'execution', 'evaluate_backtest', 'research_mode'} | metrics,
+        'forward': dates | {'signal_run_id', 'market_revision', 'horizons', 'baseline', 'research_mode'} | metrics,
+        'research': universe | dates | {'strategy', 'strategy_version_id', 'signal_run_id', 'as_of', 'diagnostics', 'packs', 'execution', 'horizons', 'baseline', 'research_mode'} | metrics,
     }
     if mode not in allowed or set(c) - allowed[mode] - common:
         raise ValueError('unknown mode or fields')
@@ -163,6 +225,8 @@ def validate(c):
             raise ValueError('invalid horizons')
     for m,k in [('refresh','refresh'),('import_fixture','import_config'),('register','strategy')]:
         if mode == m and not isinstance(c.get(k),dict): raise ValueError(k+' required')
+    if mode in ('backtest', 'forward', 'research'):
+        validate_research_mode(c)
     if 'refresh' in c:
         validate_refresh(c['refresh'])
     if 'expected_parent_revision' in c:
@@ -263,6 +327,18 @@ class Engine:
                 except (ValueError, TypeError, AttributeError):
                     raise Pending('INVALID_JOB_RESPONSE') from None
                 if s.get('run_id') and s['run_id']!=rid: raise Pending('RUN_ID_CHANGED')
+                # New policy workflows need producer counts/semantics, including
+                # terminal POST responses whose compact envelope omits summary.
+                # Persist the accepted ID before requesting details; a lost GET
+                # recovers by ID without a new submission.
+                explicit_policy = (self.c.get('research_mode') == 'price_series' or
+                                   'action_policy' in self.c.get('refresh', {}))
+                if explicit_policy and status in ('succeeded', 'failed') and 'summary' not in r:
+                    s.update(run_id=rid, state='running'); self.save()
+                    r=self.client.poll(service,rid)
+                    if 'summary' not in r:
+                        raise Pending('RESULT_SUMMARY_MISSING')
+                    continue
                 s.update(run_id=rid,result_ids=r.get('result_ids',{}),warnings=r.get('warnings',[]),summary=r.get('summary',{}),error=r.get('error'))
                 if status=='succeeded' and result_key not in s['result_ids']:
                     self.save(); raise Pending('RESULT_ID_MISSING')
@@ -391,12 +467,12 @@ class Engine:
                 actions.append(screening)
             if mode=='backtest' or 'B' in packs:
                 def backtest():
-                    bt=self.step(prefix+'/backtest','backtest','backtests',{'signal_run_id':sig,'market_revision':rev,'start_date':start,'end_date':end,'execution':c.get('execution',{})},'backtest_run_id',sig_deps)
+                    bt=self.step(prefix+'/backtest','backtest','backtests',{'signal_run_id':sig,'market_revision':rev,'start_date':start,'end_date':end,'execution':execution_payload(c)},'backtest_run_id',sig_deps)
                     if c.get('evaluate_backtest') or 'B' in packs:
                         self.step(prefix+'/B','evaluation','backtest-evaluations',{'backtest_run_id':bt,'metric_set_version':metric},'evaluation_run_id',(prefix+'/backtest',))
                 actions.append(backtest)
             if mode=='forward' or 'C' in packs:
-                actions.append(lambda: self.step(prefix+'/C','evaluation','forward-evaluations',{'signal_run_id':sig,'metric_set_version':metric,'start_date':start,'end_date':end,'horizons':c.get('horizons',[1,5,10,20]),'baseline':c.get('baseline',False)},'evaluation_run_id',sig_deps))
+                actions.append(lambda: self.step(prefix+'/C','evaluation','forward-evaluations',{'signal_run_id':sig,'metric_set_version':metric,'start_date':start,'end_date':end,'horizons':c.get('horizons',[1,5,10,20]),'baseline':c.get('baseline',False),**forward_policy(c)},'evaluation_run_id',sig_deps))
             for action in actions:
                 try: action(); success+=1
                 except Failed as exc:

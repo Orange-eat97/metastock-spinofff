@@ -1,0 +1,438 @@
+{
+  "config": {
+    "as_of": "2024-07-03",
+    "diagnostics": true,
+    "end_date": "2024-07-03",
+    "execution": {
+      "quantity": 10
+    },
+    "horizons": [
+      1,
+      2
+    ],
+    "market_revision": "head_at_submission",
+    "mode": "research",
+    "packs": [
+      "A",
+      "B",
+      "C"
+    ],
+    "refresh": {
+      "action_policy": "allow_reported",
+      "end_date": "2024-07-03",
+      "mode": "refresh",
+      "provider": "yahoo",
+      "start_date": "2024-07-01",
+      "tickers": [
+        "A",
+        "B"
+      ]
+    },
+    "research_mode": "price_series",
+    "start_date": "2024-07-01",
+    "strategy_version_id": "00000000-0000-0000-0000-000000000001",
+    "tickers": [
+      "A",
+      "B"
+    ]
+  },
+  "resolved": {
+    "expected_parent_revision": 7,
+    "market_revision": 8,
+    "publication_unchanged": false,
+    "dataset": {
+      "revision": 8
+    },
+    "instrument_ids": [
+      101,
+      102
+    ],
+    "strategies": {
+      "00000000-0000-0000-0000-000000000001": {
+        "strategy_version_id": "00000000-0000-0000-0000-000000000001",
+        "strategy_hash": "immutable",
+        "semantics_version": "explorer-1"
+      }
+    }
+  },
+  "steps": {
+    "ingest": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "market",
+      "operation": "ingestions",
+      "dependencies": [],
+      "envelope": {
+        "request_id": "f0a7c021-063c-5223-8464-f6caa0f144c9",
+        "idempotency_key": "cf38b733-42f6-4efb-b1bf-7a4d391a741d/ingest/1",
+        "payload": {
+          "action_policy": "allow_reported",
+          "end_date": "2024-07-03",
+          "mode": "refresh",
+          "provider": "yahoo",
+          "start_date": "2024-07-01",
+          "tickers": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "request_hash": "316dadc2e4443cb5150453f819e39bd05c55b137e513475993c7ee2fd27c4f50",
+      "metadata": {
+        "version": {
+          "build": "test",
+          "dependency_digest": "test"
+        },
+        "capabilities": {
+          "refresh": true,
+          "providers": [
+            "fixture",
+            "yahoo"
+          ],
+          "provider_limits": {
+            "yahoo": {
+              "action_policy": "refuse",
+              "action_policies": [
+                "refuse",
+                "allow_reported"
+              ]
+            }
+          }
+        }
+      },
+      "run_id": "335bfe80-edc8-461d-a8ab-6789aaf75d19",
+      "result_ids": {
+        "ingest_run_id": "0e4da1a4-cd89-46fe-b009-dce849001a8a"
+      },
+      "warnings": [
+        "UNKNOWN_ACTION_COVERAGE",
+        "RETROSPECTIVE",
+        "REPORTED_CORPORATE_ACTIONS"
+      ],
+      "summary": {
+        "refresh_plan_id": "96015ea1-e9f5-4242-934f-e1103a6f6856",
+        "requested_ranges": 2
+      },
+      "error": null
+    },
+    "publish": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "market",
+      "operation": "publications",
+      "dependencies": [
+        "ingest"
+      ],
+      "envelope": {
+        "request_id": "ab47f7ad-21c0-56c5-8fb0-9891257a6311",
+        "idempotency_key": "cf38b733-42f6-4efb-b1bf-7a4d391a741d/publish/1",
+        "payload": {
+          "ingest_run_ids": [
+            "0e4da1a4-cd89-46fe-b009-dce849001a8a"
+          ],
+          "expected_parent_revision": 7,
+          "allow_partial": false
+        }
+      },
+      "request_hash": "e5e1caa1ee32b08677a42911894a51a1ee796a2614672a71daf70db785ad0a92",
+      "metadata": {
+        "version": {
+          "build": "test",
+          "dependency_digest": "test"
+        },
+        "capabilities": {
+          "refresh": true,
+          "providers": [
+            "fixture",
+            "yahoo"
+          ],
+          "provider_limits": {
+            "yahoo": {
+              "action_policy": "refuse",
+              "action_policies": [
+                "refuse",
+                "allow_reported"
+              ]
+            }
+          }
+        }
+      },
+      "run_id": "e2c8c6f8-8bef-4569-bd8b-5b07f7e20c0f",
+      "result_ids": {
+        "market_revision": 8
+      },
+      "warnings": [],
+      "summary": {},
+      "error": null
+    },
+    "explorer/0/signals": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "signals",
+      "dependencies": [],
+      "envelope": {
+        "request_id": "1c11e8f4-9023-5621-8b5d-27e85c75f1d4",
+        "idempotency_key": "cf38b733-42f6-4efb-b1bf-7a4d391a741d/explorer/0/signals/1",
+        "payload": {
+          "strategy_version_id": "00000000-0000-0000-0000-000000000001",
+          "market_revision": 8,
+          "instrument_ids": [
+            101,
+            102
+          ],
+          "start_date": "2024-07-01",
+          "end_date": "2024-07-03",
+          "diagnostics": true
+        }
+      },
+      "request_hash": "7568c0950041fabfd622f1c0f7fe3f4b60058d61faa2ecad8649aa11cc39c816",
+      "metadata": {
+        "version": {
+          "build": "test",
+          "dependency_digest": "test"
+        },
+        "capabilities": {
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ]
+        }
+      },
+      "run_id": "95a1698e-e4c4-4068-837e-8aa4a05043f1",
+      "result_ids": {
+        "signal_run_id": "a131ebb9-f13c-4649-bc19-9ee23a8afc47"
+      },
+      "warnings": [],
+      "summary": {},
+      "error": null
+    },
+    "explorer/0/screen": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "screenings",
+      "dependencies": [
+        "explorer/0/signals"
+      ],
+      "envelope": {
+        "request_id": "88b11597-7e56-5a5e-988a-f2f0e8e28ee3",
+        "idempotency_key": "cf38b733-42f6-4efb-b1bf-7a4d391a741d/explorer/0/screen/1",
+        "payload": {
+          "signal_run_id": "a131ebb9-f13c-4649-bc19-9ee23a8afc47",
+          "as_of": "2024-07-03"
+        }
+      },
+      "request_hash": "9f51059ec94326a6af1a4c975beb6603a45a9f4ec921605b641addd4a30744d9",
+      "metadata": {
+        "version": {
+          "build": "test",
+          "dependency_digest": "test"
+        },
+        "capabilities": {
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ]
+        }
+      },
+      "run_id": "d7b0c7b6-0c26-4cc5-93d4-14130b3626b2",
+      "result_ids": {
+        "screening_run_id": "96fd6976-c393-4c03-92d9-02c14beae03f"
+      },
+      "warnings": [],
+      "summary": {},
+      "error": null
+    },
+    "explorer/0/A": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "evaluation",
+      "operation": "screening-evaluations",
+      "dependencies": [
+        "explorer/0/screen"
+      ],
+      "envelope": {
+        "request_id": "944f16b7-23e1-5644-81cf-18ec571ce932",
+        "idempotency_key": "cf38b733-42f6-4efb-b1bf-7a4d391a741d/explorer/0/A/1",
+        "payload": {
+          "screening_run_id": "96fd6976-c393-4c03-92d9-02c14beae03f",
+          "metric_set_version": "metrics-1"
+        }
+      },
+      "request_hash": "2c3f9c93ba58c4dd6598d1d9eace7629ab25b4990f3a4e7b65806b3958ed8ff3",
+      "metadata": {
+        "version": {
+          "build": "test",
+          "dependency_digest": "test"
+        },
+        "capabilities": {
+          "research_modes": [
+            "strict",
+            "price_series"
+          ]
+        }
+      },
+      "run_id": "3923235d-f791-4ac3-990d-19f3153c6099",
+      "result_ids": {
+        "evaluation_run_id": "7d8de786-d66d-44e6-9f96-2d1883b4b5b5"
+      },
+      "warnings": [],
+      "summary": {},
+      "error": null
+    },
+    "explorer/0/backtest": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "backtest",
+      "operation": "backtests",
+      "dependencies": [
+        "explorer/0/signals"
+      ],
+      "envelope": {
+        "request_id": "ad39ea71-7ebe-5776-9019-b3bb68029091",
+        "idempotency_key": "cf38b733-42f6-4efb-b1bf-7a4d391a741d/explorer/0/backtest/1",
+        "payload": {
+          "signal_run_id": "a131ebb9-f13c-4649-bc19-9ee23a8afc47",
+          "market_revision": 8,
+          "start_date": "2024-07-01",
+          "end_date": "2024-07-03",
+          "execution": {
+            "quantity": 10,
+            "research_mode": "price_series"
+          }
+        }
+      },
+      "request_hash": "cdff6af67735595aecaf57a3122aa5ab2c8f79491bf3d70037576aebe2c68955",
+      "metadata": {
+        "version": {
+          "build": "test",
+          "dependency_digest": "test"
+        },
+        "capabilities": {
+          "research_modes": [
+            "strict",
+            "price_series"
+          ],
+          "execution_semantics_by_mode": {
+            "strict": "hypothetical-1",
+            "price_series": "hypothetical-price-series-1"
+          }
+        }
+      },
+      "run_id": "251a8584-bad1-4328-affa-75565375189e",
+      "result_ids": {
+        "backtest_run_id": "90f281a4-5139-45d0-a870-40205d30392e"
+      },
+      "warnings": [
+        "PRICE_SERIES_HYPOTHETICAL",
+        "CORPORATE_ACTION_ACCOUNTING_NOT_MODELED",
+        "UNKNOWN_ACTION_COVERAGE"
+      ],
+      "summary": {
+        "succeeded": 1,
+        "unavailable": 1,
+        "reasons": {
+          "MISSING_SESSION": 1
+        },
+        "research_mode": "price_series",
+        "execution_semantics": "hypothetical-price-series-1"
+      },
+      "error": null
+    },
+    "explorer/0/B": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "evaluation",
+      "operation": "backtest-evaluations",
+      "dependencies": [
+        "explorer/0/backtest"
+      ],
+      "envelope": {
+        "request_id": "5f2cb2cf-2239-5e00-ad41-7a51c68464a8",
+        "idempotency_key": "cf38b733-42f6-4efb-b1bf-7a4d391a741d/explorer/0/B/1",
+        "payload": {
+          "backtest_run_id": "90f281a4-5139-45d0-a870-40205d30392e",
+          "metric_set_version": "metrics-1"
+        }
+      },
+      "request_hash": "a0026b8de77daa02b099dc5686ab38facce1bc948c4ca26b4b6493b8bb0ad76d",
+      "metadata": {
+        "version": {
+          "build": "test",
+          "dependency_digest": "test"
+        },
+        "capabilities": {
+          "research_modes": [
+            "strict",
+            "price_series"
+          ]
+        }
+      },
+      "run_id": "a6424f12-f33f-4cf2-a26c-5f4110a8ed49",
+      "result_ids": {
+        "evaluation_run_id": "cb53fcdb-38be-4f0a-b2df-8393ad3ce0d6"
+      },
+      "warnings": [],
+      "summary": {},
+      "error": null
+    },
+    "explorer/0/C": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "evaluation",
+      "operation": "forward-evaluations",
+      "dependencies": [
+        "explorer/0/signals"
+      ],
+      "envelope": {
+        "request_id": "95bdbb03-7b4a-52b1-b372-dea4905fe54a",
+        "idempotency_key": "cf38b733-42f6-4efb-b1bf-7a4d391a741d/explorer/0/C/1",
+        "payload": {
+          "signal_run_id": "a131ebb9-f13c-4649-bc19-9ee23a8afc47",
+          "metric_set_version": "metrics-1",
+          "start_date": "2024-07-01",
+          "end_date": "2024-07-03",
+          "horizons": [
+            1,
+            2
+          ],
+          "baseline": false,
+          "research_mode": "price_series"
+        }
+      },
+      "request_hash": "affe68ab5a92d01106db7f80b5688511de4802a211c8483f8675dfdb3187f505",
+      "metadata": {
+        "version": {
+          "build": "test",
+          "dependency_digest": "test"
+        },
+        "capabilities": {
+          "research_modes": [
+            "strict",
+            "price_series"
+          ]
+        }
+      },
+      "run_id": "34b9044b-3820-4aa8-ae6c-539758a0055a",
+      "result_ids": {
+        "evaluation_run_id": "e6a53e2c-c65b-4d5d-ac83-cc51fdc7d648"
+      },
+      "warnings": [
+        "PRICE_SERIES_HYPOTHETICAL",
+        "CORPORATE_ACTION_ACCOUNTING_NOT_MODELED",
+        "UNKNOWN_ACTION_COVERAGE"
+      ],
+      "summary": {
+        "succeeded": 1,
+        "unavailable": 1,
+        "reasons": {
+          "MISSING_SESSION": 1
+        },
+        "research_mode": "price_series"
+      },
+      "error": null
+    }
+  },
+  "state": "complete"
+}
