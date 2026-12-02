@@ -1,0 +1,50 @@
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/unit/test_v03_talib.py _________________
+ImportError while importing test module '/tmp/v04-s2/services/signal/tests/unit/test_v03_talib.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_v03_talib.py:4: in <module>
+    import talib
+E   ModuleNotFoundError: No module named 'talib'
+______________ ERROR collecting tests/unit/test_v04_uat_talib.py _______________
+ImportError while importing test module '/tmp/v04-s2/services/signal/tests/unit/test_v04_uat_talib.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/test_v04_uat_talib.py:7: in <module>
+    import talib
+E   ModuleNotFoundError: No module named 'talib'
+____________ ERROR collecting tests/contract/test_v03_discovery.py _____________
+ImportError while importing test module '/tmp/v04-s2/services/signal/tests/contract/test_v03_discovery.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_v03_discovery.py:3: in <module>
+    from signal_service.api.routes import app,repository
+E   ModuleNotFoundError: No module named 'signal_service.api.routes'
+________ ERROR collecting tests/contract/test_v04_manifest_discovery.py ________
+ImportError while importing test module '/tmp/v04-s2/services/signal/tests/contract/test_v04_manifest_discovery.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/contract/test_v04_manifest_discovery.py:5: in <module>
+    from signal_service.api.routes import app
+E   ModuleNotFoundError: No module named 'signal_service.api.routes'
+=========================== short test summary info ============================
+ERROR tests/unit/test_v03_talib.py
+ERROR tests/unit/test_v04_uat_talib.py
+ERROR tests/contract/test_v03_discovery.py
+ERROR tests/contract/test_v04_manifest_discovery.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+4 errors in 0.36s
+exit=2

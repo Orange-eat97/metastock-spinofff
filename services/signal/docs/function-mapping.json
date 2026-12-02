@@ -15,11 +15,23 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_frozen_golden",
         "test_wrapper_parity[rsi]"
-      ]
+      ],
+      "engine_functions": [
+        "rsi"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[rsi]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Mov",
@@ -34,10 +46,28 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_wrapper_parity"
-      ]
+      ],
+      "engine_functions": [
+        "sma",
+        "ema",
+        "wma",
+        "trima"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[sma]",
+          "test_wrapper_parity[ema]",
+          "test_wrapper_parity[wma]",
+          "test_wrapper_parity[trima]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Cross",
@@ -52,10 +82,24 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_cross_lag_and_gaps"
-      ]
+      ],
+      "engine_functions": [
+        "cross_above",
+        "cross_below"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[cross_above]",
+          "test_numpy_registry_dispatch[cross_below]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Ref",
@@ -70,11 +114,23 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_invalid",
         "test_numpy_registry_dispatch"
-      ]
+      ],
+      "engine_functions": [
+        "lag"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[lag]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "HHV",
@@ -89,10 +145,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_hand_oracles"
-      ]
+      ],
+      "engine_functions": [
+        "rolling_max"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[rolling_max]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "LLV",
@@ -107,10 +175,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_wrapper_parity[rolling_min]"
-      ]
+      ],
+      "engine_functions": [
+        "rolling_min"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[rolling_min]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "MACD",
@@ -125,11 +205,27 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_frozen_golden",
         "test_wrapper_parity"
-      ]
+      ],
+      "engine_functions": [
+        "macd_line",
+        "macd_signal",
+        "macd_hist"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[macd_line]",
+          "test_wrapper_parity[macd_signal]",
+          "test_wrapper_parity[macd_hist]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "If",
@@ -144,10 +240,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_strict_unknown_and_selected_branch"
-      ]
+      ],
+      "engine_functions": [
+        "if_else"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[if_else]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Abs",
@@ -162,10 +270,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_numpy_registry_dispatch[abs]"
-      ]
+      ],
+      "engine_functions": [
+        "abs"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[abs]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Sum",
@@ -180,11 +300,25 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_event_oracles",
         "test_wrapper_parity[rolling_sum]"
-      ]
+      ],
+      "engine_functions": [
+        "rolling_sum",
+        "count_true"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[rolling_sum]",
+          "test_numpy_registry_dispatch[count_true]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "ROC",
@@ -199,11 +333,27 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_hand_oracles",
         "test_math"
-      ]
+      ],
+      "engine_functions": [
+        "roc",
+        "sub",
+        "lag"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[roc]",
+          "test_numpy_registry_dispatch[sub]",
+          "test_numpy_registry_dispatch[lag]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "ATR",
@@ -218,11 +368,23 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_frozen_golden",
         "test_wrapper_parity[atr]"
-      ]
+      ],
+      "engine_functions": [
+        "atr"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[atr]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Max",
@@ -237,10 +399,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_math"
-      ]
+      ],
+      "engine_functions": [
+        "maximum"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[maximum]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Min",
@@ -255,10 +429,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_math"
-      ]
+      ],
+      "engine_functions": [
+        "minimum"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[minimum]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Cum",
@@ -273,10 +459,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_cum_wilders"
-      ]
+      ],
+      "engine_functions": [
+        "cum"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[cum]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "ValueWhen",
@@ -291,11 +489,23 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_event_oracles",
         "test_unknown_event_value_not_skipped"
-      ]
+      ],
+      "engine_functions": [
+        "value_when"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[value_when]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "BarsSince",
@@ -310,11 +520,23 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_event_oracles",
         "test_gap_reset"
-      ]
+      ],
+      "engine_functions": [
+        "bars_since"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[bars_since]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "LastValue",
@@ -330,7 +552,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "ADX",
@@ -345,10 +570,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_wrapper_parity[adx]"
-      ]
+      ],
+      "engine_functions": [
+        "adx"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[adx]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Alert",
@@ -363,11 +600,23 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_event_oracles",
         "test_gap_reset"
-      ]
+      ],
+      "engine_functions": [
+        "recent_event"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[recent_event]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "AroonDown",
@@ -382,10 +631,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_wrapper_parity[aroon_down]"
-      ]
+      ],
+      "engine_functions": [
+        "aroon_down"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[aroon_down]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "AroonUp",
@@ -400,10 +661,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_wrapper_parity[aroon_up]"
-      ]
+      ],
+      "engine_functions": [
+        "aroon_up"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[aroon_up]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "ATAN",
@@ -418,10 +691,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_trig_and_domain"
-      ]
+      ],
+      "engine_functions": [
+        "atan2"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[atan2]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "BBandBot",
@@ -436,10 +721,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_frozen_golden"
-      ]
+      ],
+      "engine_functions": [
+        "bollinger_lower"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[bollinger_lower]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "BBandTop",
@@ -454,10 +751,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_frozen_golden"
-      ]
+      ],
+      "engine_functions": [
+        "bollinger_upper"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[bollinger_upper]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Cos",
@@ -472,10 +781,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_trig_and_domain"
-      ]
+      ],
+      "engine_functions": [
+        "cos"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[cos]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Divergence",
@@ -491,7 +812,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "Fml",
@@ -507,7 +831,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "FmlVar",
@@ -523,7 +850,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "Input",
@@ -539,7 +869,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "MDI",
@@ -554,10 +887,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_wrapper_parity[minus_di]"
-      ]
+      ],
+      "engine_functions": [
+        "minus_di"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[minus_di]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "PDI",
@@ -572,10 +917,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_wrapper_parity[plus_di]"
-      ]
+      ],
+      "engine_functions": [
+        "plus_di"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[plus_di]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Peak",
@@ -591,7 +948,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "PeakBars",
@@ -607,7 +967,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "RVI",
@@ -623,7 +986,10 @@
       "parity_status": "not_applicable",
       "disposition": "optional_not_implemented",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "Security",
@@ -639,7 +1005,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "Sin",
@@ -654,10 +1023,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_trig_and_domain"
-      ]
+      ],
+      "engine_functions": [
+        "sin"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[sin]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Sqrt",
@@ -672,10 +1053,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_trig_and_domain"
-      ]
+      ],
+      "engine_functions": [
+        "sqrt"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[sqrt]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Stdev",
@@ -690,10 +1083,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_hand_oracles"
-      ]
+      ],
+      "engine_functions": [
+        "rolling_std"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[rolling_std]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Stoch",
@@ -708,11 +1113,25 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_wrapper_parity",
         "test_flat_zero_range_and_boundary"
-      ]
+      ],
+      "engine_functions": [
+        "stoch_k",
+        "stoch_d"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[stoch_k]",
+          "test_wrapper_parity[stoch_d]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "StochMomentum",
@@ -728,7 +1147,10 @@
       "parity_status": "not_applicable",
       "disposition": "optional_not_implemented",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "Trough",
@@ -744,7 +1166,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "TroughBars",
@@ -760,7 +1185,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "Typical",
@@ -775,10 +1203,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_hand_oracles"
-      ]
+      ],
+      "engine_functions": [
+        "typical"
+      ],
+      "mapping_kind": "documented_subset",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[typical]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Var",
@@ -793,10 +1233,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_hand_oracles"
-      ]
+      ],
+      "engine_functions": [
+        "variance"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[variance]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "Wilders",
@@ -811,10 +1263,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "local_reference_tests_passed",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_cum_wilders"
-      ]
+      ],
+      "engine_functions": [
+        "wilders"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_numpy_registry_dispatch[wilders]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "WillR",
@@ -829,10 +1293,22 @@
       "unsupported_reason": null,
       "parity_status": "not_established",
       "disposition": "implemented",
-      "qa_status": "TA_Lib_or_mixed_tests_pending",
+      "qa_status": "v03_integrated_engine_tests_passed",
       "tests": [
         "test_flat_zero_range_and_boundary"
-      ]
+      ],
+      "engine_functions": [
+        "willr"
+      ],
+      "mapping_kind": "approximation_or_convention_unverified",
+      "engine_test_evidence": {
+        "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+        "baseline": "193b70fa27276ae2d0b72c2a9883bdf13021bb79",
+        "test_nodes": [
+          "test_wrapper_parity[willr]"
+        ],
+        "scope": "engine behavior, not MetaStock equivalence"
+      }
     },
     {
       "name": "WriteIf",
@@ -848,7 +1324,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "WriteVal",
@@ -864,7 +1343,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     },
     {
       "name": "Zig",
@@ -880,7 +1362,10 @@
       "parity_status": "not_applicable",
       "disposition": "deferred",
       "qa_status": "not_applicable",
-      "tests": []
+      "tests": [],
+      "engine_functions": [],
+      "mapping_kind": "unsupported",
+      "engine_test_evidence": null
     }
   ],
   "extras": [
@@ -902,5 +1387,3415 @@
       "disposition": "optional_not_implemented",
       "reason": "no established equivalent to TA-Lib long-line patterns"
     }
-  ]
+  ],
+  "manifest_version": "s2-function-mapping-1",
+  "qa_evidence": {
+    "source": "https://github.com/Orange-eat97/metastock-spinofff/blob/193b70fa27276ae2d0b72c2a9883bdf13021bb79/qa-artifacts/v0.3/unified-green/offline-s2.xml",
+    "junit_blob_sha": "ce563ea9b941d4f292bd839bd20396a0f4d1460f",
+    "passed": 106,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "talib_wrapper": "0.6.8",
+    "scope": "historical integrated v0.3 run; not a new v0.4 run or MetaStock parity"
+  },
+  "ast_contract": {
+    "node_shapes": [
+      {
+        "field": "one allowed field"
+      },
+      {
+        "literal": "finite number or Boolean"
+      },
+      {
+        "call": "canonical engine name",
+        "args": "ordered AST list"
+      }
+    ],
+    "fields": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ],
+    "types": {
+      "N": "numeric expression",
+      "B": "Boolean expression",
+      "T": "same generic numeric or Boolean type",
+      "I": "bounded positive integer literal",
+      "L": "bounded nonnegative integer literal",
+      "P": "bounded positive numeric literal"
+    },
+    "limits": {
+      "nodes": 256,
+      "depth": 24,
+      "outputs": 64,
+      "period": 2000,
+      "request_bytes": 65536
+    },
+    "entry": "B",
+    "exit": "B or null",
+    "aliases_executable": false,
+    "default_discovery_version": "explorer-1"
+  },
+  "engine_registry": {
+    "explorer-1": {
+      "abs": {
+        "name": "abs",
+        "aliases": [],
+        "arguments": [
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "add": {
+        "name": "add",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "and": {
+        "name": "and",
+        "aliases": [],
+        "arguments": [
+          "B",
+          "B"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "atr": {
+        "name": "atr",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N",
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "high",
+          "low",
+          "close",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "bollinger_lower": {
+        "name": "bollinger_lower",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I",
+          "P"
+        ],
+        "result": "N",
+        "output_fields": [
+          "upper",
+          "mid",
+          "lower"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "period",
+          "multiplier"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 0,
+            "exclusive_minimum": true,
+            "maximum": 2000,
+            "integer": false
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "bollinger_mid": {
+        "name": "bollinger_mid",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I",
+          "P"
+        ],
+        "result": "N",
+        "output_fields": [
+          "upper",
+          "mid",
+          "lower"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "period",
+          "multiplier"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 0,
+            "exclusive_minimum": true,
+            "maximum": 2000,
+            "integer": false
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "bollinger_upper": {
+        "name": "bollinger_upper",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I",
+          "P"
+        ],
+        "result": "N",
+        "output_fields": [
+          "upper",
+          "mid",
+          "lower"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "period",
+          "multiplier"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 0,
+            "exclusive_minimum": true,
+            "maximum": 2000,
+            "integer": false
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "cross_above": {
+        "name": "cross_above",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "1",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "cross_below": {
+        "name": "cross_below",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "1",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "div": {
+        "name": "div",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "ema": {
+        "name": "ema",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "eq": {
+        "name": "eq",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "ge": {
+        "name": "ge",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "gt": {
+        "name": "gt",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "if_else": {
+        "name": "if_else",
+        "aliases": [],
+        "arguments": [
+          "B",
+          "T",
+          "T"
+        ],
+        "result": "T",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "condition",
+          "when_true",
+          "when_false"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "lag": {
+        "name": "lag",
+        "aliases": [],
+        "arguments": [
+          "T",
+          "L"
+        ],
+        "result": "T",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "lag",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "lag"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 0,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "le": {
+        "name": "le",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "lt": {
+        "name": "lt",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "macd_hist": {
+        "name": "macd_hist",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I",
+          "I",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "line",
+          "signal",
+          "hist"
+        ],
+        "lookback": "slow+signal-2",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "fast",
+          "slow",
+          "signal"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [
+          "fast < slow"
+        ],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "macd_line": {
+        "name": "macd_line",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I",
+          "I",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "line",
+          "signal",
+          "hist"
+        ],
+        "lookback": "slow+signal-2",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "fast",
+          "slow",
+          "signal"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [
+          "fast < slow"
+        ],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "macd_signal": {
+        "name": "macd_signal",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I",
+          "I",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "line",
+          "signal",
+          "hist"
+        ],
+        "lookback": "slow+signal-2",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "fast",
+          "slow",
+          "signal"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [
+          "fast < slow"
+        ],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "mul": {
+        "name": "mul",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "ne": {
+        "name": "ne",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "not": {
+        "name": "not",
+        "aliases": [],
+        "arguments": [
+          "B"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "or": {
+        "name": "or",
+        "aliases": [],
+        "arguments": [
+          "B",
+          "B"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "roc": {
+        "name": "roc",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "rolling_max": {
+        "name": "rolling_max",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "rolling_min": {
+        "name": "rolling_min",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "rolling_std": {
+        "name": "rolling_std",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "rolling_sum": {
+        "name": "rolling_sum",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "rsi": {
+        "name": "rsi",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "sma": {
+        "name": "sma",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "sub": {
+        "name": "sub",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-1",
+        "scalar_broadcast": true,
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      }
+    },
+    "explorer-2": {
+      "abs": {
+        "name": "abs",
+        "aliases": [
+          "Abs"
+        ],
+        "arguments": [
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "add": {
+        "name": "add",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "adx": {
+        "name": "adx",
+        "aliases": [
+          "ADX"
+        ],
+        "arguments": [
+          "N",
+          "N",
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "2*period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "index_0_100",
+        "initialization": "TA-Lib recursive seed; full contiguous history",
+        "minimums": {
+          "3": 2
+        },
+        "argument_names": [
+          "high",
+          "low",
+          "close",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "and": {
+        "name": "and",
+        "aliases": [],
+        "arguments": [
+          "B",
+          "B"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "aroon_down": {
+        "name": "aroon_down",
+        "aliases": [
+          "AroonDown"
+        ],
+        "arguments": [
+          "N",
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "down",
+          "up"
+        ],
+        "lookback": "period",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "index_0_100",
+        "initialization": "finite contiguous input",
+        "minimums": {
+          "2": 2
+        },
+        "argument_names": [
+          "high",
+          "low",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "aroon_up": {
+        "name": "aroon_up",
+        "aliases": [
+          "AroonUp"
+        ],
+        "arguments": [
+          "N",
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "down",
+          "up"
+        ],
+        "lookback": "period",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "index_0_100",
+        "initialization": "finite contiguous input",
+        "minimums": {
+          "2": 2
+        },
+        "argument_names": [
+          "high",
+          "low",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "atan2": {
+        "name": "atan2",
+        "aliases": [
+          "Atan"
+        ],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "radians (y,x)",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "y",
+          "x"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "atr": {
+        "name": "atr",
+        "aliases": [
+          "ATR"
+        ],
+        "arguments": [
+          "N",
+          "N",
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "TA-Lib recursive seed; full contiguous history",
+        "argument_names": [
+          "high",
+          "low",
+          "close",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "bars_since": {
+        "name": "bars_since",
+        "aliases": [
+          "BarsSince"
+        ],
+        "arguments": [
+          "B"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "full segment",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "sessions",
+        "initialization": "unknown until first event; reset on unknown condition",
+        "minimums": {},
+        "argument_names": [
+          "condition"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "bollinger_lower": {
+        "name": "bollinger_lower",
+        "aliases": [
+          "BBandBot"
+        ],
+        "arguments": [
+          "N",
+          "I",
+          "P"
+        ],
+        "result": "N",
+        "output_fields": [
+          "upper",
+          "mid",
+          "lower"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "series",
+          "period",
+          "multiplier"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 0,
+            "exclusive_minimum": true,
+            "maximum": 2000,
+            "integer": false
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "bollinger_mid": {
+        "name": "bollinger_mid",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "I",
+          "P"
+        ],
+        "result": "N",
+        "output_fields": [
+          "upper",
+          "mid",
+          "lower"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "series",
+          "period",
+          "multiplier"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 0,
+            "exclusive_minimum": true,
+            "maximum": 2000,
+            "integer": false
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "bollinger_upper": {
+        "name": "bollinger_upper",
+        "aliases": [
+          "BBandTop"
+        ],
+        "arguments": [
+          "N",
+          "I",
+          "P"
+        ],
+        "result": "N",
+        "output_fields": [
+          "upper",
+          "mid",
+          "lower"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "series",
+          "period",
+          "multiplier"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 0,
+            "exclusive_minimum": true,
+            "maximum": 2000,
+            "integer": false
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "cos": {
+        "name": "cos",
+        "aliases": [
+          "Cos"
+        ],
+        "arguments": [
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "dimensionless (radian input)",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "argument_0"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "count_true": {
+        "name": "count_true",
+        "aliases": [
+          "Sum"
+        ],
+        "arguments": [
+          "B",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "count",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "condition",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "cross_above": {
+        "name": "cross_above",
+        "aliases": [
+          "Cross"
+        ],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "1",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "cross_below": {
+        "name": "cross_below",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "1",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "cum": {
+        "name": "cum",
+        "aliases": [
+          "Cum"
+        ],
+        "arguments": [
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "full segment",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "reset on unknown input",
+        "minimums": {},
+        "argument_names": [
+          "argument_0"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "div": {
+        "name": "div",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "ema": {
+        "name": "ema",
+        "aliases": [
+          "Mov"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "TA-Lib recursive seed; full contiguous history",
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "eq": {
+        "name": "eq",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "ge": {
+        "name": "ge",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "gt": {
+        "name": "gt",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "if_else": {
+        "name": "if_else",
+        "aliases": [
+          "If"
+        ],
+        "arguments": [
+          "B",
+          "T",
+          "T"
+        ],
+        "result": "T",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "condition",
+          "when_true",
+          "when_false"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "lag": {
+        "name": "lag",
+        "aliases": [
+          "Ref"
+        ],
+        "arguments": [
+          "T",
+          "L"
+        ],
+        "result": "T",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "lag expected sessions",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "series",
+          "lag"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 0,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "le": {
+        "name": "le",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "lt": {
+        "name": "lt",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "macd_hist": {
+        "name": "macd_hist",
+        "aliases": [
+          "MACD"
+        ],
+        "arguments": [
+          "N",
+          "I",
+          "I",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "line",
+          "signal",
+          "hist"
+        ],
+        "lookback": "slow+signal-2",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "TA-Lib recursive seed; full contiguous history",
+        "argument_names": [
+          "series",
+          "fast",
+          "slow",
+          "signal"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [
+          "fast < slow"
+        ],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "macd_line": {
+        "name": "macd_line",
+        "aliases": [
+          "MACD"
+        ],
+        "arguments": [
+          "N",
+          "I",
+          "I",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "line",
+          "signal",
+          "hist"
+        ],
+        "lookback": "slow+signal-2",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "TA-Lib recursive seed; full contiguous history",
+        "argument_names": [
+          "series",
+          "fast",
+          "slow",
+          "signal"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [
+          "fast < slow"
+        ],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "macd_signal": {
+        "name": "macd_signal",
+        "aliases": [
+          "MACD"
+        ],
+        "arguments": [
+          "N",
+          "I",
+          "I",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "line",
+          "signal",
+          "hist"
+        ],
+        "lookback": "slow+signal-2",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "TA-Lib recursive seed; full contiguous history",
+        "argument_names": [
+          "series",
+          "fast",
+          "slow",
+          "signal"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 2,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [
+          "fast < slow"
+        ],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "maximum": {
+        "name": "maximum",
+        "aliases": [
+          "Max"
+        ],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "minimum": {
+        "name": "minimum",
+        "aliases": [
+          "Min"
+        ],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "minus_di": {
+        "name": "minus_di",
+        "aliases": [
+          "MDI"
+        ],
+        "arguments": [
+          "N",
+          "N",
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "index_0_100",
+        "initialization": "TA-Lib recursive seed; full contiguous history",
+        "minimums": {
+          "3": 2
+        },
+        "argument_names": [
+          "high",
+          "low",
+          "close",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "mul": {
+        "name": "mul",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "ne": {
+        "name": "ne",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "not": {
+        "name": "not",
+        "aliases": [],
+        "arguments": [
+          "B"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "or": {
+        "name": "or",
+        "aliases": [],
+        "arguments": [
+          "B",
+          "B"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "plus_di": {
+        "name": "plus_di",
+        "aliases": [
+          "PDI"
+        ],
+        "arguments": [
+          "N",
+          "N",
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "index_0_100",
+        "initialization": "TA-Lib recursive seed; full contiguous history",
+        "minimums": {
+          "3": 2
+        },
+        "argument_names": [
+          "high",
+          "low",
+          "close",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "recent_event": {
+        "name": "recent_event",
+        "aliases": [
+          "Alert"
+        ],
+        "arguments": [
+          "B",
+          "I"
+        ],
+        "result": "B",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "boolean",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "condition",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "roc": {
+        "name": "roc",
+        "aliases": [
+          "ROC"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "percentage_points",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "rolling_max": {
+        "name": "rolling_max",
+        "aliases": [
+          "HHV"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "rolling_min": {
+        "name": "rolling_min",
+        "aliases": [
+          "LLV"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "rolling_std": {
+        "name": "rolling_std",
+        "aliases": [
+          "Stdev"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input_unit (population ddof=0)",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "rolling_sum": {
+        "name": "rolling_sum",
+        "aliases": [
+          "Sum"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "rsi": {
+        "name": "rsi",
+        "aliases": [
+          "RSI"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "index_0_100",
+        "initialization": "TA-Lib recursive seed; full contiguous history",
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "sin": {
+        "name": "sin",
+        "aliases": [
+          "Sin"
+        ],
+        "arguments": [
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "dimensionless (radian input)",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "argument_0"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "sma": {
+        "name": "sma",
+        "aliases": [
+          "Mov"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "sqrt": {
+        "name": "sqrt",
+        "aliases": [
+          "Sqrt"
+        ],
+        "arguments": [
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "sqrt(input_unit)",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "argument_0"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "stoch_d": {
+        "name": "stoch_d",
+        "aliases": [
+          "Stoch"
+        ],
+        "arguments": [
+          "N",
+          "N",
+          "N",
+          "I",
+          "I",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "slow_k",
+          "slow_d"
+        ],
+        "lookback": "fast_k+slow_k+slow_d-3",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "index_0_100",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "high",
+          "low",
+          "close",
+          "fast_k",
+          "slow_k",
+          "slow_d"
+        ],
+        "parameters": [
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 4,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 5,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "stoch_k": {
+        "name": "stoch_k",
+        "aliases": [
+          "Stoch"
+        ],
+        "arguments": [
+          "N",
+          "N",
+          "N",
+          "I",
+          "I",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "slow_k",
+          "slow_d"
+        ],
+        "lookback": "fast_k+slow_k+slow_d-3",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "index_0_100",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "high",
+          "low",
+          "close",
+          "fast_k",
+          "slow_k",
+          "slow_d"
+        ],
+        "parameters": [
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 4,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          },
+          {
+            "index": 5,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "sub": {
+        "name": "sub",
+        "aliases": [],
+        "arguments": [
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input; full applicable history",
+        "argument_names": [
+          "argument_0",
+          "argument_1"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-1",
+          "explorer-2"
+        ]
+      },
+      "trima": {
+        "name": "trima",
+        "aliases": [
+          "Mov"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input",
+        "minimums": {
+          "1": 2
+        },
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "typical": {
+        "name": "typical",
+        "aliases": [
+          "Typical"
+        ],
+        "arguments": [
+          "N",
+          "N",
+          "N"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "0",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "price",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "high",
+          "low",
+          "close"
+        ],
+        "parameters": [],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "value_when": {
+        "name": "value_when",
+        "aliases": [
+          "ValueWhen"
+        ],
+        "arguments": [
+          "I",
+          "B",
+          "T"
+        ],
+        "result": "T",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "full segment",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "n-th latest true event; reset on unknown condition; selected unknown value retained",
+        "minimums": {},
+        "argument_names": [
+          "occurrence",
+          "condition",
+          "value"
+        ],
+        "parameters": [
+          {
+            "index": 0,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "variance": {
+        "name": "variance",
+        "aliases": [
+          "Var"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input_squared",
+        "initialization": "finite contiguous input",
+        "minimums": {},
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "wilders": {
+        "name": "wilders",
+        "aliases": [
+          "Wilders"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "numpy",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "first n mean, then alpha=1/n; reset on unknown input",
+        "minimums": {},
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 1,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "willr": {
+        "name": "willr",
+        "aliases": [
+          "WillR"
+        ],
+        "arguments": [
+          "N",
+          "N",
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "index_minus100_0",
+        "initialization": "finite contiguous input",
+        "minimums": {
+          "3": 2
+        },
+        "argument_names": [
+          "high",
+          "low",
+          "close",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 3,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      },
+      "wma": {
+        "name": "wma",
+        "aliases": [
+          "Mov"
+        ],
+        "arguments": [
+          "N",
+          "I"
+        ],
+        "result": "N",
+        "output_fields": [
+          "value"
+        ],
+        "lookback": "period-1",
+        "backend": "talib",
+        "causal": true,
+        "semantics_version": "explorer-2",
+        "scalar_broadcast": true,
+        "unit": "input-dependent",
+        "initialization": "finite contiguous input",
+        "minimums": {
+          "1": 2
+        },
+        "argument_names": [
+          "series",
+          "period"
+        ],
+        "parameters": [
+          {
+            "index": 1,
+            "literal_only": true,
+            "minimum": 2,
+            "exclusive_minimum": false,
+            "maximum": 2000,
+            "integer": true
+          }
+        ],
+        "constraints": [],
+        "available_in": [
+          "explorer-2"
+        ]
+      }
+    }
+  }
 }

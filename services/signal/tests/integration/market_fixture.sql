@@ -16,5 +16,47 @@ INSERT INTO market_read.daily_ohlcv_v1 VALUES
 (2,'2025-01-02',10,10,10,10,100,'raw_verified',1,NULL),
 (2,'2025-01-03',9,9,9,9,100,'raw_verified',1,NULL),
 (3,'2025-01-02',10,10,10,10,100,'raw_verified',1,NULL);
+-- Production v1 bars have an explicit source, which must match coverage.
+-- Preserve every legacy fixture bar, date, revision and numerical oracle.
+ALTER TABLE market_read.daily_ohlcv_v1 ADD COLUMN source text NOT NULL DEFAULT 'fixture';
+
+-- Additional synthetic symbols and independent revisions for v0.4 only.
+-- Never modify the original symbols/revisions. Revision 4 corrects only symbol 11.
+INSERT INTO market_read.published_datasets_v1 VALUES
+    (3,'2025-01-10T00:00Z','clean'),(4,'2025-01-11T00:00Z','clean'),
+    (5,'2025-01-12T00:00Z','clean');
+INSERT INTO market_read.instruments_v1 VALUES
+    (11,'XNYS','2025-01-06',NULL,'USD','equity',3,NULL),
+    (12,'XNAS','2025-01-06',NULL,'USD','equity',3,NULL),
+    (13,'XNAS','2025-01-06',NULL,'USD','equity',3,NULL),
+    (14,'XNYS','2025-01-06',NULL,'USD','equity',5,NULL),
+    (15,'XNAS','2025-01-06',NULL,'USD','equity',5,NULL);
+INSERT INTO market_read.sessions_v1
+    SELECT e,d::date,(d::date+time '21:00') AT TIME ZONE 'UTC',3,NULL
+    FROM (VALUES ('XNYS'),('XNAS')) exchanges(e)
+    CROSS JOIN generate_series('2025-01-06'::date,'2025-01-09'::date,interval '1 day') d;
+INSERT INTO market_read.coverage_v1
+    SELECT r,i,'2025-01-06','2025-01-09','vendor_reported_unverified','verified',
+        CASE WHEN i=11 THEN '["UNKNOWN_ACTION_COVERAGE","RETROSPECTIVE","REPORTED_CORPORATE_ACTIONS","PROVISIONAL_TICKER_IDENTITY"]'::jsonb
+             WHEN i=13 THEN '["UNKNOWN_ACTION_COVERAGE","RETROSPECTIVE","MISSING_SESSIONS"]'::jsonb
+             ELSE '["UNKNOWN_ACTION_COVERAGE","RETROSPECTIVE"]'::jsonb END,
+        'unknown','yahoo' FROM generate_series(3,4) r CROSS JOIN generate_series(11,13) i;
+INSERT INTO market_read.coverage_v1 VALUES
+    (5,14,'2025-01-06','2025-01-09','vendor_reported_unverified','verified','[]','unknown','yahoo'),
+    (5,15,'2025-01-06','2025-01-09','vendor_reported_unverified','verified','[]','unknown','yahoo');
+INSERT INTO market_read.daily_ohlcv_v1
+    (instrument_id,session_date,open,high,low,close,volume,price_basis,valid_from_rev,valid_to_rev,source)
+    SELECT i,d,p,p,p,p,v,'vendor_reported_unverified',3,vt,'yahoo' FROM (VALUES
+        (11,'2025-01-06'::date,100,100,NULL::bigint), (11,'2025-01-07',50,100,NULL),
+        (11,'2025-01-08',51,0,NULL), (11,'2025-01-09',52,100,4),
+        (12,'2025-01-06',30,100,NULL), (12,'2025-01-07',29,100,NULL),
+        (12,'2025-01-08',28,100,NULL), (12,'2025-01-09',27,100,NULL),
+        (13,'2025-01-06',70,100,NULL), (13,'2025-01-07',71,100,NULL),
+        (13,'2025-01-09',72,100,NULL)) AS bars(i,d,p,v,vt);
+INSERT INTO market_read.daily_ohlcv_v1
+    (instrument_id,session_date,open,high,low,close,volume,price_basis,valid_from_rev,valid_to_rev,source)
+    VALUES (11,'2025-01-09',49,49,49,49,100,'vendor_reported_unverified',4,NULL,'yahoo'),
+           (14,'2025-01-06',10,10,10,10,100,'vendor_reported_unverified',5,NULL,'fixture'),
+           (15,'2025-01-06',10,10,10,10,100,'raw_verified',5,NULL,'yahoo');
 GRANT USAGE ON SCHEMA market_read TO signal_runtime;
 GRANT SELECT ON ALL TABLES IN SCHEMA market_read TO signal_runtime;

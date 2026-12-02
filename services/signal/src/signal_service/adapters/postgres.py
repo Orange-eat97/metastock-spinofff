@@ -13,6 +13,7 @@ from ..domain.strategy import canonical_strategy,strategy_hash
 from ..domain.errors import ServiceError
 from ..application.evaluate import evaluate_symbol
 from ..application.screen import screen_rows
+from ..application.provenance import market_provenance, signal_warnings
 from .market_sql import MarketSQL
 
 LOG=logging.getLogger("signal.jobs")
@@ -121,15 +122,7 @@ class Postgres:
         rev,ids,start,end=p["market_revision"],p["instrument_ids"],day(p["start_date"]),day(p["end_date"])
         info=self.market.check(rev,ids)
         basis={str(i):info["coverage"][i][2] for i in ids}
-        warnings=["FIXED_UNIVERSE_SURVIVORSHIP_RISK"]
-        if any(b in ("vendor_split_adjusted","vendor_total_return_adjusted","vendor_reported_unverified") for b in basis.values()):
-            warnings.append("RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS")
-        if any(info["coverage"][i][5]!="verified" for i in ids):
-            warnings.append("ACTION_COVERAGE_UNKNOWN")
-        if any(info["coverage"][i][4] for i in ids):
-            warnings.append("UPSTREAM_COVERAGE_WARNINGS")
-        if info["quality_status"] not in ("valid","clean","verified","ok"):
-            warnings.append("UPSTREAM_DATA_QUALITY_CHECK_REQUIRED")
+        warnings=signal_warnings(info,basis)
         backend={"name":"TA-Lib","wrapper":self.backend.version,"core":self.backend.core_version,"settings":self.backend.settings}
         self.conn.execute("INSERT INTO signal_private.signal_runs(signal_run_id,strategy_version_id,market_revision,universe,start_date,end_date,input_basis,"
                           "implementation_version,semantics_version,config_hash,strategy_hash,diagnostics,backend,build,dependency_digest) "
@@ -162,6 +155,7 @@ class Postgres:
                         if len(rows)>=500 or len(conditions)>=5000:
                             flush(rows,conditions); rows=[]; conditions=[]
                     if rows: flush(rows,conditions)
+                c["market"]=market_provenance(info,i)
                 coverage[str(i)]=c
             self.heartbeat(run)
         if not counts["rows"]:

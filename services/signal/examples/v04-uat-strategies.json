@@ -1,0 +1,616 @@
+{
+  "description": "Manual AST translation examples for audit and retrieval, not investment recommendations.",
+  "valid_payloads": [
+    {
+      "name": "audit_close_positive",
+      "entry": {
+        "call": "gt",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 0
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "close": {
+          "field": "close"
+        },
+        "sma20": {
+          "call": "sma",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 20
+            }
+          ]
+        },
+        "sma50": {
+          "call": "sma",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 50
+            }
+          ]
+        },
+        "sma200": {
+          "call": "sma",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 200
+            }
+          ]
+        },
+        "ema20": {
+          "call": "ema",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 20
+            }
+          ]
+        },
+        "rsi14": {
+          "call": "rsi",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 14
+            }
+          ]
+        },
+        "atr14": {
+          "call": "atr",
+          "args": [
+            {
+              "field": "high"
+            },
+            {
+              "field": "low"
+            },
+            {
+              "field": "close"
+            },
+            {
+              "literal": 14
+            }
+          ]
+        },
+        "adx14": {
+          "call": "adx",
+          "args": [
+            {
+              "field": "high"
+            },
+            {
+              "field": "low"
+            },
+            {
+              "field": "close"
+            },
+            {
+              "literal": 14
+            }
+          ]
+        },
+        "macd_line": {
+          "call": "macd_line",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 12
+            },
+            {
+              "literal": 26
+            },
+            {
+              "literal": 9
+            }
+          ]
+        },
+        "macd_signal": {
+          "call": "macd_signal",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 12
+            },
+            {
+              "literal": 26
+            },
+            {
+              "literal": 9
+            }
+          ]
+        },
+        "macd_hist": {
+          "call": "macd_hist",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 12
+            },
+            {
+              "literal": 26
+            },
+            {
+              "literal": 9
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    },
+    {
+      "name": "rsi14_below_30",
+      "entry": {
+        "call": "lt",
+        "args": [
+          {
+            "call": "rsi",
+            "args": [
+              {
+                "field": "close"
+              },
+              {
+                "literal": 14
+              }
+            ]
+          },
+          {
+            "literal": 30
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "rsi14": {
+          "call": "rsi",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 14
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    },
+    {
+      "name": "close_above_sma50",
+      "entry": {
+        "call": "gt",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "call": "sma",
+            "args": [
+              {
+                "field": "close"
+              },
+              {
+                "literal": 50
+              }
+            ]
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "close": {
+          "field": "close"
+        },
+        "sma50": {
+          "call": "sma",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 50
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    },
+    {
+      "name": "sma50_crosses_sma200",
+      "entry": {
+        "call": "cross_above",
+        "args": [
+          {
+            "call": "sma",
+            "args": [
+              {
+                "field": "close"
+              },
+              {
+                "literal": 50
+              }
+            ]
+          },
+          {
+            "call": "sma",
+            "args": [
+              {
+                "field": "close"
+              },
+              {
+                "literal": 200
+              }
+            ]
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "sma50": {
+          "call": "sma",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 50
+            }
+          ]
+        },
+        "sma200": {
+          "call": "sma",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 200
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    },
+    {
+      "name": "adx14_above_25",
+      "entry": {
+        "call": "gt",
+        "args": [
+          {
+            "call": "adx",
+            "args": [
+              {
+                "field": "high"
+              },
+              {
+                "field": "low"
+              },
+              {
+                "field": "close"
+              },
+              {
+                "literal": 14
+              }
+            ]
+          },
+          {
+            "literal": 25
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "adx14": {
+          "call": "adx",
+          "args": [
+            {
+              "field": "high"
+            },
+            {
+              "field": "low"
+            },
+            {
+              "field": "close"
+            },
+            {
+              "literal": 14
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    },
+    {
+      "name": "recent_rsi_recovery",
+      "entry": {
+        "call": "recent_event",
+        "args": [
+          {
+            "call": "cross_above",
+            "args": [
+              {
+                "call": "rsi",
+                "args": [
+                  {
+                    "field": "close"
+                  },
+                  {
+                    "literal": 14
+                  }
+                ]
+              },
+              {
+                "literal": 30
+              }
+            ]
+          },
+          {
+            "literal": 5
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "rsi14": {
+          "call": "rsi",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 14
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    },
+    {
+      "name": "rsi14_below_40_and_adx14_above_25",
+      "entry": {
+        "call": "and",
+        "args": [
+          {
+            "call": "lt",
+            "args": [
+              {
+                "call": "rsi",
+                "args": [
+                  {
+                    "field": "close"
+                  },
+                  {
+                    "literal": 14
+                  }
+                ]
+              },
+              {
+                "literal": 40
+              }
+            ]
+          },
+          {
+            "call": "gt",
+            "args": [
+              {
+                "call": "adx",
+                "args": [
+                  {
+                    "field": "high"
+                  },
+                  {
+                    "field": "low"
+                  },
+                  {
+                    "field": "close"
+                  },
+                  {
+                    "literal": 14
+                  }
+                ]
+              },
+              {
+                "literal": 25
+              }
+            ]
+          }
+        ]
+      },
+      "exit": null,
+      "outputs": {
+        "rsi14": {
+          "call": "rsi",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 14
+            }
+          ]
+        },
+        "adx14": {
+          "call": "adx",
+          "args": [
+            {
+              "field": "high"
+            },
+            {
+              "field": "low"
+            },
+            {
+              "field": "close"
+            },
+            {
+              "literal": 14
+            }
+          ]
+        }
+      },
+      "semantics_version": "explorer-2"
+    }
+  ],
+  "rejected_payloads": [
+    {
+      "name": "Security",
+      "payload": {
+        "name": "reject_Security",
+        "entry": {
+          "call": "gt",
+          "args": [
+            {
+              "call": "Security",
+              "args": [
+                {
+                  "field": "close"
+                },
+                {
+                  "literal": 1
+                }
+              ]
+            },
+            {
+              "literal": 0
+            }
+          ]
+        },
+        "exit": null,
+        "outputs": {},
+        "semantics_version": "explorer-2"
+      }
+    },
+    {
+      "name": "Zig",
+      "payload": {
+        "name": "reject_Zig",
+        "entry": {
+          "call": "gt",
+          "args": [
+            {
+              "call": "Zig",
+              "args": [
+                {
+                  "field": "close"
+                },
+                {
+                  "literal": 5
+                }
+              ]
+            },
+            {
+              "literal": 0
+            }
+          ]
+        },
+        "exit": null,
+        "outputs": {},
+        "semantics_version": "explorer-2"
+      }
+    },
+    {
+      "name": "LastValue",
+      "payload": {
+        "name": "reject_LastValue",
+        "entry": {
+          "call": "gt",
+          "args": [
+            {
+              "call": "LastValue",
+              "args": [
+                {
+                  "field": "close"
+                }
+              ]
+            },
+            {
+              "literal": 0
+            }
+          ]
+        },
+        "exit": null,
+        "outputs": {},
+        "semantics_version": "explorer-2"
+      }
+    },
+    {
+      "name": "future_Ref",
+      "payload": {
+        "name": "reject_future_Ref",
+        "entry": {
+          "call": "gt",
+          "args": [
+            {
+              "call": "lag",
+              "args": [
+                {
+                  "field": "close"
+                },
+                {
+                  "literal": -1
+                }
+              ]
+            },
+            {
+              "literal": 0
+            }
+          ]
+        },
+        "exit": null,
+        "outputs": {},
+        "semantics_version": "explorer-2"
+      }
+    },
+    {
+      "name": "dynamic_period",
+      "payload": {
+        "name": "reject_dynamic_period",
+        "entry": {
+          "call": "gt",
+          "args": [
+            {
+              "call": "sma",
+              "args": [
+                {
+                  "field": "close"
+                },
+                {
+                  "field": "close"
+                }
+              ]
+            },
+            {
+              "literal": 0
+            }
+          ]
+        },
+        "exit": null,
+        "outputs": {},
+        "semantics_version": "explorer-2"
+      }
+    }
+  ]
+}

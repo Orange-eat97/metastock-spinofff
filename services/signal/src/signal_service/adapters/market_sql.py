@@ -27,8 +27,14 @@ class MarketSQL:
             "SELECT instrument_id,start_date,end_date,price_basis,calendar_status,warnings,action_coverage,source "
             "FROM market_read.coverage_v1 WHERE revision=%s AND instrument_id=ANY(%s) ORDER BY instrument_id",
             (revision,instruments)).fetchall()
-        if len(coverage)!=len(instruments):
+        if len(coverage)!=len(instruments) or {r[0] for r in coverage}!=set(instruments):
             raise ServiceError("COVERAGE_UNAVAILABLE","coverage metadata missing",409)
+        # Source and warnings are part of the published S1 contract. Reject
+        # malformed metadata rather than silently losing provenance.
+        if any(not isinstance(r[7], str) or not r[7] or
+               not isinstance(r[5], list) or any(not isinstance(w, str) or not w for w in r[5])
+               for r in coverage):
+            raise ServiceError("INCONSISTENT_MARKET_DATA","invalid source or coverage warnings",409)
         if any(r[4]!="USD" for r in metadata):
             raise ServiceError("UNSUPPORTED_CURRENCY","only USD supported",409)
         return {"published_at":dataset[0],"quality_status":dataset[1],"metadata":{r[0]:r[1:] for r in metadata},
@@ -55,12 +61,13 @@ class MarketSQL:
                 (exchanges,minimum,end,info["published_at"],revision,revision)):
                 calendar[exchange].append(day)
             bars=defaultdict(dict)
-            for i,day,o,h,l,c,v,basis in self.conn.execute(
-                "SELECT instrument_id,session_date,open,high,low,close,volume,price_basis "
+            for i,day,o,h,l,c,v,basis,source in self.conn.execute(
+                "SELECT instrument_id,session_date,open,high,low,close,volume,price_basis,source "
                 "FROM market_read.daily_ohlcv_v1 WHERE instrument_id=ANY(%s) AND session_date BETWEEN %s AND %s AND "+INTERVAL+
                 " ORDER BY instrument_id,session_date",(ids,minimum,end,revision,revision)):
-                if day in bars[i] or basis!=info["coverage"][i][2]:
-                    raise ServiceError("INCONSISTENT_MARKET_DATA","duplicate bar or inconsistent basis",409)
+                if (day in bars[i] or basis!=info["coverage"][i][2]
+                        or source!=info["coverage"][i][6]):
+                    raise ServiceError("INCONSISTENT_MARKET_DATA","duplicate bar or inconsistent source/basis",409)
                 bars[i][day]=(o,h,l,c,v)
             batch=[]
             for i in ids:
