@@ -8,7 +8,12 @@ def simulate(run_id,payload,reader,repository,simulator):
     reasons=Counter()
     for instrument,data,error in reader.batches(payload,manifest):
         if error:
-            repository.unavailable(run_id,instrument,error.code,payload.execution.initial_cash)
+            if payload.execution.research_mode == "price_series":
+                evidence = manifest["instrument_inputs"][str(instrument)]
+                repository.unavailable(run_id,instrument,error.code,payload.execution.initial_cash,
+                                       warnings=evidence["warnings"],basis=evidence["price_basis"])
+            else:
+                repository.unavailable(run_id,instrument,error.code,payload.execution.initial_cash)
             counts["unavailable"]+=1
             reasons[error.code]+=1
         else:

@@ -5,7 +5,7 @@ from fastapi.exceptions import RequestValidationError
 from uuid import UUID
 from psycopg import Error
 from .. import SEMANTICS
-from ..domain.execution import Envelope,Fault
+from ..domain.execution import Envelope,Fault,EXECUTION_SEMANTICS_BY_MODE
 from ..adapters.postgres import db,Repository,versions
 from ..adapters.market_signal_sql import MarketSignalReader
 from ..application.admit import admit
@@ -72,6 +72,7 @@ def version():
 @app.get("/v1/capabilities")
 def capabilities():
     return dict(contract_version="v1",execution_semantics=SEMANTICS,**versions(),mode="independent_long",
+        research_modes=list(EXECUTION_SEMANTICS_BY_MODE),execution_semantics_by_mode=dict(EXECUTION_SEMANTICS_BY_MODE),
         fill_policy="next_session_open",end_policy="mark_to_market",quantity="fixed_whole_shares",
         target_return=True,explicit_exit=True,holding_limit=True,nonzero_costs=False,
         corporate_actions=False,zero_volume=False,partial_universe=True,batch=False,limits=dict(instruments=1000,days=3660,request_bytes=65536))

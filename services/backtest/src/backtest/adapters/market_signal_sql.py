@@ -1,7 +1,7 @@
 from collections import defaultdict
 from ..domain.execution import Fault
 from ..domain.events import Bar
-from ..domain.quality import validate
+from ..domain.quality import validate,research_input
 
 INTERVAL="valid_from_rev <= %(rev)s AND (valid_to_rev IS NULL OR %(rev)s < valid_to_rev)"
 
@@ -25,7 +25,10 @@ class MarketSignalReader:
             FROM market_read.published_datasets_v1 WHERE revision=%s""",(p.market_revision,)).fetchone()
         if d is None:
             raise Fault("MARKET_REVISION_NOT_FOUND","Published market revision not found",404)
-        return dict(signal=s,market=d,universe=sorted(u))
+        manifest = dict(signal=s,market=d,universe=sorted(u))
+        if p.execution.research_mode == "price_series":
+            manifest.update(research_mode="price_series", instrument_inputs={})
+        return manifest
     def batches(self,p,manifest):
         u=manifest["universe"]
         for offset in range(0,len(u),25):
@@ -49,8 +52,12 @@ class MarketSignalReader:
             sessions=read("""SELECT exchange,session_date FROM market_read.sessions_v1 WHERE exchange=ANY(%(exchanges)s)
                 AND session_date BETWEEN %(start)s AND %(end)s AND """+INTERVAL+" ORDER BY exchange,session_date","exchange")
             for id_ in ids:
+                ir,cr=instruments[id_],coverage[id_]
+                evidence = None
+                if p.execution.research_mode == "price_series":
+                    evidence = research_input(cr[0] if len(cr)==1 else None, actions[id_], p.start_date, p.end_date)
+                    manifest["instrument_inputs"][str(id_)] = evidence
                 try:
-                    ir,cr=instruments[id_],coverage[id_]
                     if len(ir)!=1 or len(cr)!=1:
                         raise Fault("MISSING_METADATA","Missing or ambiguous instrument or coverage")
                     inst,cov=ir[0],cr[0]
@@ -58,7 +65,7 @@ class MarketSignalReader:
                         if (inst["listed_on"] is None or x["session_date"]>=inst["listed_on"])
                         and (inst["delisted_on"] is None or x["session_date"]<=inst["delisted_on"])]
                     br=bars[id_]
-                    warnings=validate(inst,cov,actions[id_],dates,br,p.start_date,p.end_date)
+                    warnings=validate(inst,cov,actions[id_],dates,br,p.start_date,p.end_date,p.execution.research_mode)
                     sr=signals[id_]
                     sig={x["session_date"]:x for x in sr}
                     if len(sig)!=len(sr) or set(sig)!=set(dates):
@@ -77,4 +84,6 @@ class MarketSignalReader:
                     yield id_,([Bar(b["session_date"],b["open"],b["high"],b["low"],b["close"],b["volume"]) for b in br],
                         [sig[d]["entry_signal"] for d in dates],[sig[d]["exit_signal"] for d in dates],warnings,cov["price_basis"]),None
                 except Fault as exc:
+                    if evidence is not None:
+                        evidence["reason"] = exc.code
                     yield id_,None,exc

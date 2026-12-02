@@ -1,0 +1,180 @@
+S3 v0.4 local QA summary (actual local source mirror, not full stack)
+
+=== baseline-unit.log ===
+............                                                             [100%]
+12 passed in 0.08s
+
+=== baseline-executable.log ===
+.....................................................                    [100%]
+53 passed in 0.13s
+
+=== baseline-full.log ===
+    return BacktestingPy().run(bars, entries, exits, Execution(initial_cash="1000", quantity=10, **config), RUN, INSTRUMENT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backtest.adapters.backtesting_py.BacktestingPy object at 0x7f72c1337150>
+bars = [Bar(session=datetime.date(2024, 7, 1), open=Decimal('10'), high=Decimal('10'), low=Decimal('10'), close=Decimal('10')...datetime.date(2024, 7, 3), open=Decimal('11'), high=Decimal('11'), low=Decimal('11'), close=Decimal('11'), volume=100)]
+entry_mask = [True, False, False], exit_mask = [False, False, False]
+config = Execution(mode='independent_long', initial_cash=Decimal('1000'), quantity=10, target_return=Decimal('0.20'), use_exit_... commission_rate=Decimal('0'), slippage_bps=Decimal('0'), fill_policy='next_session_open', end_policy='mark_to_market')
+run_id = UUID('00000000-0000-0000-0000-00000000007b'), instrument_id = 7
+
+    def run(self,bars,entry_mask,exit_mask,config,run_id,instrument_id):
+        import pandas as pd
+>       from backtesting import Backtest, Strategy
+E       ModuleNotFoundError: No module named 'backtesting'
+
+src/backtest/adapters/backtesting_py.py:12: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/contract/test_backend.py::test_spike - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_gold_exact_events_and_accounting - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_target_is_close_trigger_not_guaranteed_profit[11.5-pnl0] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_target_is_close_trigger_not_guaranteed_profit[9-pnl1] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_unknown_entry_known_exit_closes_existing_position - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_unknown_exit_does_not_close_position - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_last_bar_entry_has_no_fill - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_last_bar_exit_stays_open_and_marked - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_future_perturbation_preserves_completed_prefix_events - ModuleNotFoundError: No module named 'backtesting'
+10 failed, 53 passed in 0.25s
+
+=== red.log ===
+execution.research_mode
+  Extra inputs are not permitted [type=extra_forbidden, input_value='price_series', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+FAILED tests/contract/test_v04_price_series_inputs.py::test_nullable_entry_known_exit_preserved[undefined_expression-explorer-2] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Payload
+execution.research_mode
+  Extra inputs are not permitted [type=extra_forbidden, input_value='price_series', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+FAILED tests/contract/test_v04_price_series_inputs.py::test_relaxed_admission_still_pinned[kwargs0-REVISION_MISMATCH] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Payload
+execution.research_mode
+  Extra inputs are not permitted [type=extra_forbidden, input_value='price_series', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+FAILED tests/contract/test_v04_price_series_inputs.py::test_relaxed_admission_still_pinned[kwargs1-DATE_RANGE_MISMATCH] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Payload
+execution.research_mode
+  Extra inputs are not permitted [type=extra_forbidden, input_value='price_series', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+FAILED tests/contract/test_v04_price_series_inputs.py::test_relaxed_admission_still_pinned[kwargs2-DATE_RANGE_MISMATCH] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Payload
+execution.research_mode
+  Extra inputs are not permitted [type=extra_forbidden, input_value='price_series', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+FAILED tests/contract/test_v04_price_series_inputs.py::test_policy_replayed_on_persisted_payload_and_historical_revision - pydantic_core._pydantic_core.ValidationError: 1 validation error for Payload
+execution.research_mode
+  Extra inputs are not permitted [type=extra_forbidden, input_value='price_series', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+FAILED tests/contract/test_v04_price_series_inputs.py::test_relaxed_all_unavailable_never_publishes_or_simulates - pydantic_core._pydantic_core.ValidationError: 1 validation error for Payload
+execution.research_mode
+  Extra inputs are not permitted [type=extra_forbidden, input_value='price_series', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+46 failed, 5 passed in 0.64s
+
+=== green-executable.log ===
+........................................................................ [ 69%]
+................................                                         [100%]
+104 passed in 0.19s
+
+=== local-final.log ===
+........................................................................ [ 65%]
+......................................                                   [100%]
+110 passed in 0.21s
+
+=== full-final.log ===
+src/backtest/api/routes.py:6: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/contract/test_backend.py::test_spike - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_backend.py::test_future_price_does_not_change_earlier_equity - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_gold_exact_events_and_accounting - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_target_is_close_trigger_not_guaranteed_profit[11.5-pnl0] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_target_is_close_trigger_not_guaranteed_profit[9-pnl1] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_unknown_entry_known_exit_closes_existing_position - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_unknown_exit_does_not_close_position - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_last_bar_entry_has_no_fill - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_last_bar_exit_stays_open_and_marked - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v03_execution.py::test_future_perturbation_preserves_completed_prefix_events - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v04_execution.py::test_opt_in_gold_has_exact_strict_arithmetic_and_policy_warnings[vendor_reported_unverified] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v04_execution.py::test_opt_in_gold_has_exact_strict_arithmetic_and_policy_warnings[vendor_total_return_adjusted] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v04_execution.py::test_opt_in_gold_has_exact_strict_arithmetic_and_policy_warnings[vendor_split_adjusted] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v04_execution.py::test_opt_in_gold_has_exact_strict_arithmetic_and_policy_warnings[raw_verified] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v04_execution.py::test_split_shaped_input_retains_quantity_and_unrealised_arithmetic_loss - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v04_execution.py::test_target_is_unchanged_in_price_series[11.5-net0] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v04_execution.py::test_target_is_unchanged_in_price_series[9-net1] - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v04_execution.py::test_last_bar_exit_remains_unfilled_in_price_series - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v04_execution.py::test_last_bar_entry_remains_unfilled_in_price_series - ModuleNotFoundError: No module named 'backtesting'
+FAILED tests/contract/test_v04_persistence.py::test_repository_replays_old_hash_and_conflicts_on_opt_in - ModuleNotFoundError: No module named 'psycopg'
+FAILED tests/contract/test_v04_persistence.py::test_submit_and_claim_use_persisted_opt_in - ModuleNotFoundError: No module named 'psycopg'
+FAILED tests/contract/test_v04_persistence.py::test_publish_stores_policy_specific_manifest_and_job_warnings[strict] - ModuleNotFoundError: No module named 'psycopg'
+FAILED tests/contract/test_v04_persistence.py::test_publish_stores_policy_specific_manifest_and_job_warnings[price_series] - ModuleNotFoundError: No module named 'psycopg'
+FAILED tests/contract/test_v04_persistence.py::test_unavailable_row_never_invents_zero_performance - ModuleNotFoundError: No module named 'psycopg'
+FAILED tests/contract/test_v04_persistence.py::test_capability_and_schema_are_additive - ModuleNotFoundError: No module named 'psycopg'
+25 failed, 110 passed in 0.58s
+
+=== integration.log ===
+ImportError while importing test module '/mnt/data/s3-v04-work/services/backtest/tests/integration/test_v04_price_series.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_v04_price_series.py:13: in <module>
+    from backtest.adapters.postgres import db
+src/backtest/adapters/postgres.py:7: in <module>
+    from psycopg import connect
+E   ModuleNotFoundError: No module named 'psycopg'
+=========================== short test summary info ============================
+ERROR tests/integration/test_database.py
+ERROR tests/integration/test_v04_price_series.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.16s
+
+=== compatibility.log ===
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/data/s3-v04-work/services/backtest/src/backtest/compatibility.py", line 40, in <module>
+    spike()
+    ~~~~~^^
+  File "/mnt/data/s3-v04-work/services/backtest/src/backtest/compatibility.py", line 21, in spike
+    r=run([("10","10"),("11","12"),("13","13")],[True,False,False],[False,True,False],use_exit_signal=True)
+  File "/mnt/data/s3-v04-work/services/backtest/src/backtest/compatibility.py", line 14, in run
+    return BacktestingPy().run(bars(prices),entry,exit_,Execution(initial_cash=D("1000"),quantity=10,**kw),UUID(int=1),1)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/s3-v04-work/services/backtest/src/backtest/adapters/backtesting_py.py", line 12, in run
+    from backtesting import Backtest, Strategy
+ModuleNotFoundError: No module named 'backtesting'
+
+=== dependency-install.log ===
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+ERROR: Could not find a version that satisfies the requirement backtesting==0.6.5 (from versions: none)
+ERROR: No matching distribution found for backtesting==0.6.5
+
+=== pip-check.log ===
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+moviepy 2.2.1 has requirement pillow<12.0,>=9.2.0, but you have pillow 12.3.0.
+
+=== environment.log ===
+Python 3.13.5
+pip 25.1.1 from /opt/pyvenv/lib/python3.13/site-packages/pip (python 3.13)
+backtesting NOT INSTALLED
+pandas 2.2.3
+numpy 2.3.5
+bokeh 3.8.2
+psycopg NOT INSTALLED
+pydantic 2.13.5
+fastapi 0.128.2
+uvicorn 0.48.0
+pytest 9.0.2
+setuptools 82.0.1
+python3.12 NOT FOUND
+docker NOT FOUND
+psql NOT FOUND
+
+=== hash-oracle.log ===
+omitted 71f43556658768f43be863c8b1ff6140729e9052ea0eece48a8da0b066c01e4b 90df7538845c272c5cd59a7d9b4b66674840fcc9dea2df94ca4600493c86052e
+{"end_date":"2024-07-03","execution":{"commission_fixed":"0","commission_rate":"0","end_policy":"mark_to_market","fill_policy":"next_session_open","initial_cash":"10000","max_holding_sessions":null,"mode":"independent_long","quantity":10,"slippage_bps":"0","target_return":"0.2","use_exit_signal":false},"market_revision":1,"signal_run_id":"00000000-0000-0000-0000-000000000014","start_date":"2024-07-01"}
+strict 71f43556658768f43be863c8b1ff6140729e9052ea0eece48a8da0b066c01e4b 90df7538845c272c5cd59a7d9b4b66674840fcc9dea2df94ca4600493c86052e
+{"end_date":"2024-07-03","execution":{"commission_fixed":"0","commission_rate":"0","end_policy":"mark_to_market","fill_policy":"next_session_open","initial_cash":"10000","max_holding_sessions":null,"mode":"independent_long","quantity":10,"slippage_bps":"0","target_return":"0.2","use_exit_signal":false},"market_revision":1,"signal_run_id":"00000000-0000-0000-0000-000000000014","start_date":"2024-07-01"}
+price_series 2f35f965ce2b1161765efcf990e295fd40cbca015d31da20a73d8eff84abba0f b4f9240a3e5da1a5c389c92efd96df891fdb278c603842b85d2ae0c8d753970a
+{"end_date":"2024-07-03","execution":{"commission_fixed":"0","commission_rate":"0","end_policy":"mark_to_market","fill_policy":"next_session_open","initial_cash":"10000","max_holding_sessions":null,"mode":"independent_long","quantity":10,"research_mode":"price_series","slippage_bps":"0","target_return":"0.2","use_exit_signal":false},"market_revision":1,"signal_run_id":"00000000-0000-0000-0000-000000000014","start_date":"2024-07-01"}
+
+=== compile.log ===
+python -m compileall -q src tests: exit 0

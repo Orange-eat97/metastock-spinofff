@@ -6,6 +6,11 @@ from typing import Literal
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .. import SEMANTICS
+
+ResearchMode = Literal["strict", "price_series"]
+EXECUTION_SEMANTICS_BY_MODE = {"strict": SEMANTICS, "price_series": "hypothetical-price-series-1"}
+
 class Model(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
@@ -21,6 +26,7 @@ class Execution(Model):
     slippage_bps: Decimal = Field(default=Decimal("0"), ge=0)
     fill_policy: Literal["next_session_open"] = "next_session_open"
     end_policy: Literal["mark_to_market"] = "mark_to_market"
+    research_mode: ResearchMode = "strict"
 
 class Payload(Model):
     signal_run_id: UUID
@@ -43,6 +49,9 @@ class Envelope(Model):
 def canonical(model):
     obj = model.model_dump(mode="json")
     cfg = obj.get("execution", obj)
+    # Keep legacy stored canonical payloads and hashes byte-for-byte compatible.
+    if cfg.get("research_mode") == "strict":
+        cfg.pop("research_mode")
     for k in ("initial_cash","target_return","commission_fixed","commission_rate","slippage_bps"):
         if k in cfg:
             d = Decimal(cfg[k])

@@ -7,8 +7,9 @@ from uuid import uuid4
 from psycopg import connect
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
-from .. import VERSION,BACKEND_VERSION,SEMANTICS
-from ..domain.execution import Fault,canonical,digest
+from .. import VERSION,BACKEND_VERSION
+from ..domain.execution import Fault,canonical,digest,EXECUTION_SEMANTICS_BY_MODE
+from ..domain.quality import publication_warnings
 from ..domain.events import money
 
 def db():
@@ -84,9 +85,12 @@ class Repository:
         with self.conn.cursor() as cur:
             cur.executemany(stmt,([adapt(r[k]) for k in keys] for r in rows))
 
-    def unavailable(self,run,instrument,reason,initial_cash):
-        self._insert("instrument_results",[dict(backtest_run_id=run,instrument_id=instrument,status="unavailable",
-            reason=reason,initial_cash=initial_cash,warnings=[])])
+    def unavailable(self,run,instrument,reason,initial_cash,*,warnings=None,basis=None):
+        row = dict(backtest_run_id=run,instrument_id=instrument,status="unavailable",
+                   reason=reason,initial_cash=initial_cash,warnings=[] if warnings is None else warnings)
+        if basis is not None:
+            row["price_basis"] = basis
+        self._insert("instrument_results",[row])
 
     def stage(self,run,instrument,result,basis):
         keys=dict(backtest_run_id=run,instrument_id=instrument)
@@ -109,13 +113,11 @@ class Repository:
                 (SELECT 1 FROM backtest_private.equity e WHERE e.backtest_run_id=i.backtest_run_id AND e.instrument_id=i.instrument_id)))""",(run,)).fetchone()
             if invalid["n"]:
                 raise RuntimeError("Invalid staged equity")
-            warnings=["HYPOTHETICAL_INDEPENDENT_POSITIONS","FIXED_UNIVERSE_SURVIVORSHIP_RISK"]
-            if summary["partial"]:
-                warnings.append("PARTIAL_UNIVERSE")
+            warnings=publication_warnings(p.execution.research_mode,manifest,summary["partial"])
             cfg=canonical(p.execution)
             self._insert("runs",[dict(backtest_run_id=run,signal_run_id=p.signal_run_id,market_revision=p.market_revision,
                 start_date=p.start_date,end_date=p.end_date,execution_config=cfg,config_hash=digest(cfg),
-                execution_semantics=SEMANTICS,currency="USD",warnings=warnings,summary=summary,
+                execution_semantics=EXECUTION_SEMANTICS_BY_MODE[p.execution.research_mode],currency="USD",warnings=warnings,summary=summary,
                 input_manifest=manifest,**versions())])
             cur=self.conn.execute("""UPDATE backtest_private.jobs SET status='succeeded',finished_at=now(),
                 result_ids=%s,warnings=%s,summary=%s WHERE run_id=%s AND status='running'""",

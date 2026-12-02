@@ -1,0 +1,28 @@
+Remote baseline: 193b70fa27276ae2d0b72c2a9883bdf13021bb79
+Git blob hashes from remote tree matched against reconstructed baseline HEAD (not the original Git commit).
+b7409c256b479d19b329f087abe69273621e6fc0  services/backtest/pyproject.toml
+8b3d4ac64d22a6fca0422a7f631af41d0d81ff65  services/backtest/requirements.lock
+3a6e352edafbaed20987c7f46a37766a65d4d75b  services/backtest/src/backtest/__init__.py
+bd28e5847a6b9860801f529a1b77e06b7964e84b  services/backtest/src/backtest/domain/execution.py
+77a627efcb0c936ea30c82368ea403aa58b90d26  services/backtest/src/backtest/domain/quality.py
+dc4e67df5e1149c49ebdf08a54df356486dff5cf  services/backtest/src/backtest/domain/events.py
+4b555c08a20587a84602782714c6695eb0305f02  services/backtest/src/backtest/adapters/market_signal_sql.py
+e5b3005ed8766c958bd23646c1398b9a6834a7ef  services/backtest/src/backtest/adapters/backtesting_py.py
+a3247dc76722f4d010e8eb9867c69457d0907f8d  services/backtest/src/backtest/adapters/postgres.py
+5b4ae708a1c6cf737047ab5d464ee7e01176ef21  services/backtest/src/backtest/api/routes.py
+ea033d2d505c5e7867d7fc663511461f32429427  services/backtest/src/backtest/application/admit.py
+5756dc3f6343b8bdcbaf9785800eaa4b922a0bee  services/backtest/src/backtest/application/simulate.py
+38cacdc9e451ee7fc07cf6635a3e0b214e7cbd08  services/backtest/src/backtest/ports/result_repository.py
+c6999d6a7388db63626dbf771aa3f4da147ef9d6  services/backtest/src/backtest/compatibility.py
+9dfae73236d60d2f40eebdf3e1e28fc36dc5832e  services/backtest/tests/unit/test_execution.py
+19cf2139969eed678803da69cc6ca5781f4bcdfd  services/backtest/tests/unit/test_quality.py
+13f1592509a0ce72b03768763d4a410ab47af3da  services/backtest/tests/unit/test_v03_job_policy.py
+15bb445e1a0d0505500d270e4c85df684e78df8a  services/backtest/tests/contract/test_backend.py
+ca4eafc3d90f084fdda48004ecd4a5d711d12ab1  services/backtest/tests/contract/test_v03_execution.py
+2a958bdcdba2cd913bf123903ea2042fa640fde9  services/backtest/tests/contract/test_v03_published_inputs.py
+da46f8f2f58eb7be5ae8437fb80984b477ed0047  services/backtest/tests/integration/test_database.py
+e69de29bb2d1d6434b8b29ae775ad8c2e48c5391  services/backtest/src/backtest/domain/__init__.py
+e69de29bb2d1d6434b8b29ae775ad8c2e48c5391  services/backtest/src/backtest/adapters/__init__.py
+e69de29bb2d1d6434b8b29ae775ad8c2e48c5391  services/backtest/src/backtest/application/__init__.py
+e69de29bb2d1d6434b8b29ae775ad8c2e48c5391  services/backtest/src/backtest/api/__init__.py
+e69de29bb2d1d6434b8b29ae775ad8c2e48c5391  services/backtest/src/backtest/ports/__init__.py
