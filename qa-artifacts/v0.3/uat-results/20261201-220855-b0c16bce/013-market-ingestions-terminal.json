@@ -1,0 +1,16 @@
+{
+  "run_id": "727bcb98-bcfc-4203-af0f-91306e12624e",
+  "status": "failed",
+  "result_ids": {},
+  "warnings": [],
+  "error": {
+    "code": "ACTION_RECONCILIATION_REQUIRED",
+    "details": {},
+    "message": "Yahoo history contains corporate actions; publication refused"
+  },
+  "operation": "ingestions",
+  "submitted_at": "2026-12-01T14:09:09.993141+00:00",
+  "started_at": "2026-12-01T14:09:10.159641+00:00",
+  "finished_at": "2026-12-01T14:09:10.376792+00:00",
+  "summary": {}
+}

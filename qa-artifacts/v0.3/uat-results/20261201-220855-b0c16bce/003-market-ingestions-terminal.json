@@ -1,0 +1,51 @@
+{
+  "run_id": "09778dc8-0406-4801-aa4e-75abbe3861ce",
+  "status": "succeeded",
+  "result_ids": {
+    "ingest_run_id": "09778dc8-0406-4801-aa4e-75abbe3861ce",
+    "quality_report_id": "1629b3e7-3133-4121-af38-796b74699916"
+  },
+  "warnings": [
+    "PROVISIONAL_TICKER_IDENTITY",
+    "RETROSPECTIVE",
+    "UNKNOWN_ACTION_COVERAGE"
+  ],
+  "error": null,
+  "operation": "ingestions",
+  "submitted_at": "2026-12-01T14:08:59.651147+00:00",
+  "started_at": "2026-12-01T14:09:00.061568+00:00",
+  "finished_at": "2026-12-01T14:09:00.427721+00:00",
+  "summary": {
+    "cutoff": "2026-11-30",
+    "missing": 0,
+    "reasons": {},
+    "accepted": 300,
+    "rejected": 0,
+    "per_symbol": {
+      "XNYS:UBER": 300
+    },
+    "planning_parent": 4,
+    "requested_symbols": {
+      "UBER": {
+        "ranges": [
+          [
+            "2025-09-22",
+            "2026-09-22"
+          ],
+          [
+            "2026-09-23",
+            "2026-11-30"
+          ]
+        ],
+        "accepted": 300,
+        "warnings": [
+          "PROVISIONAL_TICKER_IDENTITY",
+          "RETROSPECTIVE",
+          "UNKNOWN_ACTION_COVERAGE"
+        ],
+        "range_count": 2,
+        "missing_requested": 0
+      }
+    }
+  }
+}

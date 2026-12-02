@@ -1,0 +1,41 @@
+{
+  "request_id": "c51102f8-e653-440b-84c3-6e8be4489ec5",
+  "idempotency_key": "uat-2ecd42ca-3419-40b4-a27b-6288e2c59c56",
+  "payload": {
+    "name": "UAT-oversold",
+    "semantics_version": "explorer-1",
+    "entry": {
+      "call": "lt",
+      "args": [
+        {
+          "call": "rsi",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 14
+            }
+          ]
+        },
+        {
+          "literal": 30
+        }
+      ]
+    },
+    "exit": null,
+    "outputs": {
+      "rsi14": {
+        "call": "rsi",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 14
+          }
+        ]
+      }
+    }
+  }
+}

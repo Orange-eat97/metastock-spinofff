@@ -1,0 +1,60 @@
+{
+  "request_id": "27ae0406-fc3b-48e5-9e79-16cb3c3a9af3",
+  "idempotency_key": "uat-2bfe806c-b281-4b4b-b84e-f722f4eb2799",
+  "payload": {
+    "name": "UAT-golden-cross",
+    "semantics_version": "explorer-1",
+    "entry": {
+      "call": "cross_above",
+      "args": [
+        {
+          "call": "sma",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 50
+            }
+          ]
+        },
+        {
+          "call": "sma",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 200
+            }
+          ]
+        }
+      ]
+    },
+    "exit": null,
+    "outputs": {
+      "sma50": {
+        "call": "sma",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 50
+          }
+        ]
+      },
+      "sma200": {
+        "call": "sma",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 200
+          }
+        ]
+      }
+    }
+  }
+}

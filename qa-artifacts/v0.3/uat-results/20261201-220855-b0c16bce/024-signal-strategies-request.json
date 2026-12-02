@@ -1,0 +1,165 @@
+{
+  "request_id": "70e5068f-2cba-4d43-ac4b-41b131876355",
+  "idempotency_key": "uat-8ffff226-300f-4165-a9af-1e4c98796480",
+  "payload": {
+    "name": "UAT-indicator-audit",
+    "semantics_version": "explorer-2",
+    "entry": {
+      "call": "gt",
+      "args": [
+        {
+          "field": "close"
+        },
+        {
+          "literal": 0
+        }
+      ]
+    },
+    "exit": null,
+    "outputs": {
+      "close": {
+        "field": "close"
+      },
+      "sma20": {
+        "call": "sma",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 20
+          }
+        ]
+      },
+      "sma50": {
+        "call": "sma",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 50
+          }
+        ]
+      },
+      "sma200": {
+        "call": "sma",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 200
+          }
+        ]
+      },
+      "ema20": {
+        "call": "ema",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 20
+          }
+        ]
+      },
+      "rsi14": {
+        "call": "rsi",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 14
+          }
+        ]
+      },
+      "atr14": {
+        "call": "atr",
+        "args": [
+          {
+            "field": "high"
+          },
+          {
+            "field": "low"
+          },
+          {
+            "field": "close"
+          },
+          {
+            "literal": 14
+          }
+        ]
+      },
+      "adx14": {
+        "call": "adx",
+        "args": [
+          {
+            "field": "high"
+          },
+          {
+            "field": "low"
+          },
+          {
+            "field": "close"
+          },
+          {
+            "literal": 14
+          }
+        ]
+      },
+      "macd_line": {
+        "call": "macd_line",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 12
+          },
+          {
+            "literal": 26
+          },
+          {
+            "literal": 9
+          }
+        ]
+      },
+      "macd_signal": {
+        "call": "macd_signal",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 12
+          },
+          {
+            "literal": 26
+          },
+          {
+            "literal": 9
+          }
+        ]
+      },
+      "macd_hist": {
+        "call": "macd_hist",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 12
+          },
+          {
+            "literal": 26
+          },
+          {
+            "literal": 9
+          }
+        ]
+      }
+    }
+  }
+}

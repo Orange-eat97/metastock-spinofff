@@ -1,0 +1,11 @@
+{
+  "request_id": "af07a438-d0e1-470a-8a96-710e4d88a5e8",
+  "idempotency_key": "uat-d0ce223d-59fd-4083-80b1-650819152f45",
+  "payload": {
+    "ingest_run_ids": [
+      "45230b6e-d8db-4de3-88bc-2604978aea46"
+    ],
+    "expected_parent_revision": 1,
+    "allow_partial": false
+  }
+}

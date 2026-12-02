@@ -1,0 +1,172 @@
+{
+  "mode": "refresh",
+  "started_utc": "2026-12-01T14:10:40.178716+00:00",
+  "project": "metastock-quant-engine-v03-uat",
+  "accepted": [
+    "BRK-B",
+    "UBER",
+    "RBLX",
+    "SNAP",
+    "NET",
+    "SNOW",
+    "PINS",
+    "TWLO",
+    "SPOT",
+    "RDDT",
+    "CAVA"
+  ],
+  "refused": [],
+  "notes": [
+    "Yahoo bars are unverified; no S3 or Pack C submitted."
+  ],
+  "capabilities": {
+    "market": {
+      "contract_version": "1",
+      "providers": [
+        "csv",
+        "fixture",
+        "yahoo"
+      ],
+      "price_bases": [
+        "raw_verified",
+        "vendor_split_adjusted",
+        "vendor_total_return_adjusted",
+        "vendor_reported_unverified"
+      ],
+      "verified_actions": "fixture_only",
+      "refresh": true,
+      "refresh_preview": false,
+      "provider_limits": {
+        "yahoo": {
+          "exchange": "XNYS",
+          "basis": "vendor_reported_unverified",
+          "action_policy": "refuse",
+          "identity": "provisional"
+        }
+      },
+      "action_import": false,
+      "max_universe": 1000
+    },
+    "signal": {
+      "implementation_version": "0.3.0",
+      "build": "development",
+      "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+      "backend": {
+        "name": "TA-Lib",
+        "wrapper": "0.6.8",
+        "core": "0.6.4 (Oct 20 2025 20:23:51)",
+        "settings": {
+          "compatibility": 0,
+          "unstable_period": 0
+        }
+      },
+      "http_contract": "v1",
+      "sql_contract": "v1",
+      "semantics_versions": [
+        "explorer-1",
+        "explorer-2"
+      ],
+      "fields": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "features": {
+        "diagnostics": true,
+        "screening": true,
+        "formula_parser": false,
+        "custom_functions": false
+      },
+      "limits": {
+        "nodes": 256,
+        "depth": 24,
+        "period": 2000,
+        "instruments": 1000,
+        "date_range_days": 3660,
+        "request_bytes": 65536,
+        "active_jobs": 1
+      }
+    }
+  },
+  "prior_revision": 14,
+  "strategies": [
+    {
+      "name": "UAT-indicator-audit",
+      "strategy_version_id": "516a5562-3781-4f88-b73c-b50a3e689609"
+    },
+    {
+      "name": "UAT-oversold",
+      "strategy_version_id": "410b8838-c7f2-4f00-be5b-b65e33e4a6e9"
+    },
+    {
+      "name": "UAT-uptrend",
+      "strategy_version_id": "fcbcc489-048b-4749-af98-042ae0008dcd"
+    },
+    {
+      "name": "UAT-golden-cross",
+      "strategy_version_id": "10ef00ef-3d40-4e86-b87d-48901a4b570c"
+    },
+    {
+      "name": "UAT-strong-trend",
+      "strategy_version_id": "10ad4500-bdaa-4ff1-8b60-536262c88466"
+    },
+    {
+      "name": "UAT-recent-recovery",
+      "strategy_version_id": "15304162-9357-4357-992a-5eda493f61cc"
+    },
+    {
+      "name": "UAT-combined",
+      "strategy_version_id": "56469fa5-6284-4ffa-ad1e-a94f11600080"
+    }
+  ],
+  "coordinator_state": "complete",
+  "experiment_id": "dd3a31fe-9841-47ed-8f1e-00ff746dc163",
+  "market_revision": 14,
+  "publication_unchanged": true,
+  "as_of": "2026-11-30",
+  "start_date": "2025-09-22",
+  "session_count": 300,
+  "bar_count": 3300,
+  "screen_counts": {
+    "UAT-indicator-audit": {
+      "passed": 11,
+      "rejected": 0,
+      "unavailable": 0
+    },
+    "UAT-oversold": {
+      "passed": 0,
+      "rejected": 11,
+      "unavailable": 0
+    },
+    "UAT-uptrend": {
+      "passed": 6,
+      "rejected": 5,
+      "unavailable": 0
+    },
+    "UAT-golden-cross": {
+      "passed": 0,
+      "rejected": 11,
+      "unavailable": 0
+    },
+    "UAT-strong-trend": {
+      "passed": 3,
+      "rejected": 8,
+      "unavailable": 0
+    },
+    "UAT-recent-recovery": {
+      "passed": 3,
+      "rejected": 8,
+      "unavailable": 0
+    },
+    "UAT-combined": {
+      "passed": 1,
+      "rejected": 10,
+      "unavailable": 0
+    }
+  },
+  "indicator_audit_rows": 3300,
+  "status": "completed_for_review",
+  "finished_utc": "2026-12-01T14:11:12.733160+00:00"
+}

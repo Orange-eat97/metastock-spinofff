@@ -1,0 +1,44 @@
+{
+  "request_id": "26c68dee-94cd-48de-8d2c-f7861f399e6e",
+  "idempotency_key": "uat-16867efb-d5e6-45d3-a0a3-c45b8269236a",
+  "payload": {
+    "name": "UAT-uptrend",
+    "semantics_version": "explorer-1",
+    "entry": {
+      "call": "gt",
+      "args": [
+        {
+          "field": "close"
+        },
+        {
+          "call": "sma",
+          "args": [
+            {
+              "field": "close"
+            },
+            {
+              "literal": 50
+            }
+          ]
+        }
+      ]
+    },
+    "exit": null,
+    "outputs": {
+      "close": {
+        "field": "close"
+      },
+      "sma50": {
+        "call": "sma",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 50
+          }
+        ]
+      }
+    }
+  }
+}

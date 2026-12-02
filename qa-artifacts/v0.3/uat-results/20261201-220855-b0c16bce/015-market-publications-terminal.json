@@ -1,0 +1,25 @@
+{
+  "run_id": "f7319cf4-d20c-415e-ab7a-4ac18ab384b0",
+  "status": "succeeded",
+  "result_ids": {
+    "market_revision": 10,
+    "quality_report_id": "e3e3c3fb-9fc4-428b-902e-111577731965"
+  },
+  "warnings": [
+    "UNKNOWN_ACTION_COVERAGE",
+    "RETROSPECTIVE",
+    "PROVISIONAL_TICKER_IDENTITY"
+  ],
+  "error": null,
+  "operation": "publications",
+  "submitted_at": "2026-12-01T14:09:11.781034+00:00",
+  "started_at": "2026-12-01T14:09:12.096230+00:00",
+  "finished_at": "2026-12-01T14:09:12.109697+00:00",
+  "summary": {
+    "partial": false,
+    "added_bars": 300,
+    "changed_bars": 300,
+    "corrected_bars": 0,
+    "unchanged_bars": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "request_id": "90d1f4a3-1e1e-41d5-b10b-8341d2e33189",
+  "idempotency_key": "uat-8d48bcb5-5724-4908-ae62-1ec61b28f2e4",
+  "payload": {
+    "provider": "yahoo",
+    "tickers": [
+      "PINS"
+    ],
+    "mode": "backfill",
+    "start_date": "2025-09-22",
+    "end_date": "2026-11-30"
+  }
+}

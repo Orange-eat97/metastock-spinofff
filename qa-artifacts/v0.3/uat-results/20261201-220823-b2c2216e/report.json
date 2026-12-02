@@ -1,0 +1,179 @@
+{
+  "mode": "smoke",
+  "started_utc": "2026-12-01T14:08:23.956597+00:00",
+  "project": "metastock-quant-engine-v03-uat",
+  "accepted": [
+    "BRK-B",
+    "UBER",
+    "RBLX"
+  ],
+  "refused": [],
+  "notes": [
+    "Yahoo bars are unverified; no S3 or Pack C submitted."
+  ],
+  "capabilities": {
+    "market": {
+      "contract_version": "1",
+      "providers": [
+        "csv",
+        "fixture",
+        "yahoo"
+      ],
+      "price_bases": [
+        "raw_verified",
+        "vendor_split_adjusted",
+        "vendor_total_return_adjusted",
+        "vendor_reported_unverified"
+      ],
+      "verified_actions": "fixture_only",
+      "refresh": true,
+      "refresh_preview": false,
+      "provider_limits": {
+        "yahoo": {
+          "exchange": "XNYS",
+          "basis": "vendor_reported_unverified",
+          "action_policy": "refuse",
+          "identity": "provisional"
+        }
+      },
+      "action_import": false,
+      "max_universe": 1000
+    },
+    "signal": {
+      "implementation_version": "0.3.0",
+      "build": "development",
+      "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+      "backend": {
+        "name": "TA-Lib",
+        "wrapper": "0.6.8",
+        "core": "0.6.4 (Oct 20 2025 20:23:51)",
+        "settings": {
+          "compatibility": 0,
+          "unstable_period": 0
+        }
+      },
+      "http_contract": "v1",
+      "sql_contract": "v1",
+      "semantics_versions": [
+        "explorer-1",
+        "explorer-2"
+      ],
+      "fields": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "features": {
+        "diagnostics": true,
+        "screening": true,
+        "formula_parser": false,
+        "custom_functions": false
+      },
+      "limits": {
+        "nodes": 256,
+        "depth": 24,
+        "period": 2000,
+        "instruments": 1000,
+        "date_range_days": 3660,
+        "request_bytes": 65536,
+        "active_jobs": 1
+      }
+    }
+  },
+  "requested": [
+    "BRK-B",
+    "UBER",
+    "RBLX"
+  ],
+  "requested_sessions": [
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27",
+    "2026-11-30"
+  ],
+  "publications": [
+    {
+      "ticker": "BRK-B",
+      "revision": 1,
+      "summary": {
+        "partial": false,
+        "added_bars": 30,
+        "changed_bars": 30,
+        "corrected_bars": 0,
+        "unchanged_bars": 0
+      },
+      "warnings": [
+        "UNKNOWN_ACTION_COVERAGE",
+        "RETROSPECTIVE",
+        "PROVISIONAL_TICKER_IDENTITY"
+      ]
+    },
+    {
+      "ticker": "UBER",
+      "revision": 2,
+      "summary": {
+        "partial": false,
+        "added_bars": 30,
+        "changed_bars": 30,
+        "corrected_bars": 0,
+        "unchanged_bars": 0
+      },
+      "warnings": [
+        "UNKNOWN_ACTION_COVERAGE",
+        "RETROSPECTIVE",
+        "PROVISIONAL_TICKER_IDENTITY"
+      ]
+    },
+    {
+      "ticker": "RBLX",
+      "revision": 3,
+      "summary": {
+        "partial": false,
+        "added_bars": 30,
+        "changed_bars": 30,
+        "corrected_bars": 0,
+        "unchanged_bars": 0
+      },
+      "warnings": [
+        "UNKNOWN_ACTION_COVERAGE",
+        "RETROSPECTIVE",
+        "PROVISIONAL_TICKER_IDENTITY"
+      ]
+    }
+  ],
+  "market_revision": 3,
+  "as_of": "2026-11-30",
+  "start_date": "2026-10-19",
+  "session_count": 30,
+  "bar_count": 90,
+  "status": "completed_for_review",
+  "finished_utc": "2026-12-01T14:08:33.157673+00:00"
+}

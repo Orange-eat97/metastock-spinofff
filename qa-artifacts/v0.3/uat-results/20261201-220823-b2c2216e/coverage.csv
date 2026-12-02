@@ -1,0 +1,4 @@
+﻿revision,instrument_id,start_date,end_date,expected_count,present_count,missing_count,action_coverage,action_coverage_start,action_coverage_end,price_basis,source,calendar_status,warnings,ticker
+3,1,2026-10-19,2026-11-30,30,30,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",BRK-B
+3,2,2026-10-19,2026-11-30,30,30,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",UBER
+3,3,2026-10-19,2026-11-30,30,30,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",RBLX

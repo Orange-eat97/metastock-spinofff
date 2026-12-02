@@ -1,0 +1,47 @@
+{
+  "run_id": "a5570352-7ad1-4aeb-be2d-d28eb224bd2b",
+  "status": "succeeded",
+  "result_ids": {
+    "ingest_run_id": "a5570352-7ad1-4aeb-be2d-d28eb224bd2b",
+    "quality_report_id": "3de5949e-a654-4dff-9ee6-97568b6460ff"
+  },
+  "warnings": [
+    "PROVISIONAL_TICKER_IDENTITY",
+    "RETROSPECTIVE",
+    "UNKNOWN_ACTION_COVERAGE"
+  ],
+  "error": null,
+  "operation": "ingestions",
+  "submitted_at": "2026-12-01T14:08:26.316115+00:00",
+  "started_at": "2026-12-01T14:08:27.340975+00:00",
+  "finished_at": "2026-12-01T14:08:28.672273+00:00",
+  "summary": {
+    "cutoff": "2026-11-30",
+    "missing": 0,
+    "reasons": {},
+    "accepted": 30,
+    "rejected": 0,
+    "per_symbol": {
+      "XNYS:BRK-B": 30
+    },
+    "planning_parent": null,
+    "requested_symbols": {
+      "BRK-B": {
+        "ranges": [
+          [
+            "2026-10-19",
+            "2026-11-30"
+          ]
+        ],
+        "accepted": 30,
+        "warnings": [
+          "PROVISIONAL_TICKER_IDENTITY",
+          "RETROSPECTIVE",
+          "UNKNOWN_ACTION_COVERAGE"
+        ],
+        "range_count": 1,
+        "missing_requested": 0
+      }
+    }
+  }
+}

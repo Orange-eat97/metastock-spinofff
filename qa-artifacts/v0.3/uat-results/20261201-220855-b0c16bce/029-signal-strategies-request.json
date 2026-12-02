@@ -1,0 +1,49 @@
+{
+  "request_id": "60531ab2-ddf3-48a5-b2fc-07116297c398",
+  "idempotency_key": "uat-1f95d447-435f-4508-a5bc-9e79f093e111",
+  "payload": {
+    "name": "UAT-recent-recovery",
+    "semantics_version": "explorer-2",
+    "entry": {
+      "call": "recent_event",
+      "args": [
+        {
+          "call": "cross_above",
+          "args": [
+            {
+              "call": "rsi",
+              "args": [
+                {
+                  "field": "close"
+                },
+                {
+                  "literal": 14
+                }
+              ]
+            },
+            {
+              "literal": 30
+            }
+          ]
+        },
+        {
+          "literal": 5
+        }
+      ]
+    },
+    "exit": null,
+    "outputs": {
+      "rsi14": {
+        "call": "rsi",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 14
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+ Image metastock-quant-engine-v03-uat-coordinator Building 
+ Image metastock-quant-engine-v03-uat-coordinator Built 
+ Container metastock-quant-engine-v03-uat-coordinator-run-3c37e511895a Creating 
+ Container metastock-quant-engine-v03-uat-coordinator-run-3c37e511895a Created 

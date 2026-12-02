@@ -1,0 +1,3034 @@
+{
+  "build": "0.2.0",
+  "state": "complete",
+  "steps": {
+    "ingest": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "market",
+      "operation": "ingestions",
+      "dependencies": [],
+      "envelope": {
+        "request_id": "67db0987-3153-56ca-89c6-f471d3333843",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/ingest/1",
+        "payload": {
+          "mode": "refresh",
+          "tickers": [
+            "BRK-B",
+            "CAVA",
+            "NET",
+            "PINS",
+            "RBLX",
+            "RDDT",
+            "SNAP",
+            "SNOW",
+            "SPOT",
+            "TWLO",
+            "UBER"
+          ],
+          "end_date": "2026-11-30",
+          "provider": "yahoo"
+        }
+      },
+      "request_hash": "30445f30d25817007e05d04dd0635c533c1f8573193e693690160f916fb64f5b",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "local-compose",
+          "dependency_digest": "unverified"
+        },
+        "capabilities": {
+          "contract_version": "1",
+          "providers": [
+            "csv",
+            "fixture",
+            "yahoo"
+          ],
+          "price_bases": [
+            "raw_verified",
+            "vendor_split_adjusted",
+            "vendor_total_return_adjusted",
+            "vendor_reported_unverified"
+          ],
+          "verified_actions": "fixture_only",
+          "refresh": true,
+          "refresh_preview": false,
+          "provider_limits": {
+            "yahoo": {
+              "exchange": "XNYS",
+              "basis": "vendor_reported_unverified",
+              "action_policy": "refuse",
+              "identity": "provisional"
+            }
+          },
+          "action_import": false,
+          "max_universe": 1000
+        }
+      },
+      "run_id": "275acdf6-ec1a-4564-833c-7520732317b1",
+      "result_ids": {
+        "ingest_run_id": "275acdf6-ec1a-4564-833c-7520732317b1",
+        "quality_report_id": "02ba1ac3-e48b-4c83-91c9-3ce5f034412d"
+      },
+      "warnings": [
+        "PROVISIONAL_TICKER_IDENTITY",
+        "RETROSPECTIVE",
+        "UNKNOWN_ACTION_COVERAGE"
+      ],
+      "summary": {
+        "cutoff": "2026-11-30",
+        "missing": 0,
+        "reasons": {},
+        "accepted": 110,
+        "rejected": 0,
+        "per_symbol": {
+          "XNYS:NET": 10,
+          "XNYS:CAVA": 10,
+          "XNYS:PINS": 10,
+          "XNYS:RBLX": 10,
+          "XNYS:RDDT": 10,
+          "XNYS:SNAP": 10,
+          "XNYS:SNOW": 10,
+          "XNYS:SPOT": 10,
+          "XNYS:TWLO": 10,
+          "XNYS:UBER": 10,
+          "XNYS:BRK-B": 10
+        },
+        "planning_parent": 14,
+        "requested_symbols": {
+          "NET": {
+            "ranges": [
+              [
+                "2026-11-16",
+                "2026-11-30"
+              ]
+            ],
+            "accepted": 10,
+            "warnings": [
+              "PROVISIONAL_TICKER_IDENTITY",
+              "RETROSPECTIVE",
+              "UNKNOWN_ACTION_COVERAGE"
+            ],
+            "range_count": 1,
+            "missing_requested": 0
+          },
+          "CAVA": {
+            "ranges": [
+              [
+                "2026-11-16",
+                "2026-11-30"
+              ]
+            ],
+            "accepted": 10,
+            "warnings": [
+              "PROVISIONAL_TICKER_IDENTITY",
+              "RETROSPECTIVE",
+              "UNKNOWN_ACTION_COVERAGE"
+            ],
+            "range_count": 1,
+            "missing_requested": 0
+          },
+          "PINS": {
+            "ranges": [
+              [
+                "2026-11-16",
+                "2026-11-30"
+              ]
+            ],
+            "accepted": 10,
+            "warnings": [
+              "PROVISIONAL_TICKER_IDENTITY",
+              "RETROSPECTIVE",
+              "UNKNOWN_ACTION_COVERAGE"
+            ],
+            "range_count": 1,
+            "missing_requested": 0
+          },
+          "RBLX": {
+            "ranges": [
+              [
+                "2026-11-16",
+                "2026-11-30"
+              ]
+            ],
+            "accepted": 10,
+            "warnings": [
+              "PROVISIONAL_TICKER_IDENTITY",
+              "RETROSPECTIVE",
+              "UNKNOWN_ACTION_COVERAGE"
+            ],
+            "range_count": 1,
+            "missing_requested": 0
+          },
+          "RDDT": {
+            "ranges": [
+              [
+                "2026-11-16",
+                "2026-11-30"
+              ]
+            ],
+            "accepted": 10,
+            "warnings": [
+              "PROVISIONAL_TICKER_IDENTITY",
+              "RETROSPECTIVE",
+              "UNKNOWN_ACTION_COVERAGE"
+            ],
+            "range_count": 1,
+            "missing_requested": 0
+          },
+          "SNAP": {
+            "ranges": [
+              [
+                "2026-11-16",
+                "2026-11-30"
+              ]
+            ],
+            "accepted": 10,
+            "warnings": [
+              "PROVISIONAL_TICKER_IDENTITY",
+              "RETROSPECTIVE",
+              "UNKNOWN_ACTION_COVERAGE"
+            ],
+            "range_count": 1,
+            "missing_requested": 0
+          },
+          "SNOW": {
+            "ranges": [
+              [
+                "2026-11-16",
+                "2026-11-30"
+              ]
+            ],
+            "accepted": 10,
+            "warnings": [
+              "PROVISIONAL_TICKER_IDENTITY",
+              "RETROSPECTIVE",
+              "UNKNOWN_ACTION_COVERAGE"
+            ],
+            "range_count": 1,
+            "missing_requested": 0
+          },
+          "SPOT": {
+            "ranges": [
+              [
+                "2026-11-16",
+                "2026-11-30"
+              ]
+            ],
+            "accepted": 10,
+            "warnings": [
+              "PROVISIONAL_TICKER_IDENTITY",
+              "RETROSPECTIVE",
+              "UNKNOWN_ACTION_COVERAGE"
+            ],
+            "range_count": 1,
+            "missing_requested": 0
+          },
+          "TWLO": {
+            "ranges": [
+              [
+                "2026-11-16",
+                "2026-11-30"
+              ]
+            ],
+            "accepted": 10,
+            "warnings": [
+              "PROVISIONAL_TICKER_IDENTITY",
+              "RETROSPECTIVE",
+              "UNKNOWN_ACTION_COVERAGE"
+            ],
+            "range_count": 1,
+            "missing_requested": 0
+          },
+          "UBER": {
+            "ranges": [
+              [
+                "2026-11-16",
+                "2026-11-30"
+              ]
+            ],
+            "accepted": 10,
+            "warnings": [
+              "PROVISIONAL_TICKER_IDENTITY",
+              "RETROSPECTIVE",
+              "UNKNOWN_ACTION_COVERAGE"
+            ],
+            "range_count": 1,
+            "missing_requested": 0
+          },
+          "BRK-B": {
+            "ranges": [
+              [
+                "2026-11-16",
+                "2026-11-30"
+              ]
+            ],
+            "accepted": 10,
+            "warnings": [
+              "PROVISIONAL_TICKER_IDENTITY",
+              "RETROSPECTIVE",
+              "UNKNOWN_ACTION_COVERAGE"
+            ],
+            "range_count": 1,
+            "missing_requested": 0
+          }
+        }
+      },
+      "error": null
+    },
+    "publish": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "market",
+      "operation": "publications",
+      "dependencies": [
+        "ingest"
+      ],
+      "envelope": {
+        "request_id": "d09cfa6d-ceb9-5bef-aa76-505987ca2cd1",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/publish/1",
+        "payload": {
+          "ingest_run_ids": [
+            "275acdf6-ec1a-4564-833c-7520732317b1"
+          ],
+          "expected_parent_revision": 14,
+          "allow_partial": false
+        }
+      },
+      "request_hash": "b5dd8edd0abfb589ee4e7b7cea4bab48983bc19eb4a7f50d4a02ce7c73aefeaf",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "local-compose",
+          "dependency_digest": "unverified"
+        },
+        "capabilities": {
+          "contract_version": "1",
+          "providers": [
+            "csv",
+            "fixture",
+            "yahoo"
+          ],
+          "price_bases": [
+            "raw_verified",
+            "vendor_split_adjusted",
+            "vendor_total_return_adjusted",
+            "vendor_reported_unverified"
+          ],
+          "verified_actions": "fixture_only",
+          "refresh": true,
+          "refresh_preview": false,
+          "provider_limits": {
+            "yahoo": {
+              "exchange": "XNYS",
+              "basis": "vendor_reported_unverified",
+              "action_policy": "refuse",
+              "identity": "provisional"
+            }
+          },
+          "action_import": false,
+          "max_universe": 1000
+        }
+      },
+      "run_id": "47ef6ea5-9e8f-41bb-974e-dfd6dda90353",
+      "result_ids": {
+        "market_revision": 14,
+        "quality_report_id": "e4127abd-6399-4909-8117-8f0f893588e9"
+      },
+      "warnings": [
+        "UNKNOWN_ACTION_COVERAGE",
+        "RETROSPECTIVE",
+        "PROVISIONAL_TICKER_IDENTITY"
+      ],
+      "summary": {
+        "partial": false,
+        "added_bars": 0,
+        "changed_bars": 0,
+        "corrected_bars": 0,
+        "unchanged_bars": 110
+      },
+      "error": null
+    },
+    "explorer/0/signals": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "signals",
+      "dependencies": [],
+      "envelope": {
+        "request_id": "e4ac5721-2573-54ac-afdf-6716bb813c5c",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/0/signals/1",
+        "payload": {
+          "strategy_version_id": "516a5562-3781-4f88-b73c-b50a3e689609",
+          "market_revision": 14,
+          "instrument_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "start_date": "2026-11-30",
+          "end_date": "2026-11-30",
+          "diagnostics": false
+        }
+      },
+      "request_hash": "ca24220fb00c1f19bcce8a8bbadae713a0bc127a4b8a62ce8f1612ac63438cd5",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "16e0e4ca-1004-490f-b645-2aeaa48c66ed",
+      "result_ids": {
+        "signal_run_id": "16e0e4ca-1004-490f-b645-2aeaa48c66ed"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "rows": 11,
+        "passed": 11,
+        "rejected": 0,
+        "available": 11,
+        "instruments": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/0/screen": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "screenings",
+      "dependencies": [
+        "explorer/0/signals"
+      ],
+      "envelope": {
+        "request_id": "6ff558d5-d3ff-5b5a-b3cb-d99262ee5bbf",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/0/screen/1",
+        "payload": {
+          "signal_run_id": "16e0e4ca-1004-490f-b645-2aeaa48c66ed",
+          "as_of": "2026-11-30"
+        }
+      },
+      "request_hash": "7d992b65541fa8ee280d8d5174392626d68e38027b83fe344d1ab57cd558cc34",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "cd6f4202-0de0-4002-a256-c0dd8da4a93a",
+      "result_ids": {
+        "screening_run_id": "cd6f4202-0de0-4002-a256-c0dd8da4a93a"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "passed": 11,
+        "rejected": 0,
+        "available": 11,
+        "requested": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/0/A": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "evaluation",
+      "operation": "screening-evaluations",
+      "dependencies": [
+        "explorer/0/screen"
+      ],
+      "envelope": {
+        "request_id": "50deed06-3983-55d2-b98f-c8ac04980de1",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/0/A/1",
+        "payload": {
+          "screening_run_id": "cd6f4202-0de0-4002-a256-c0dd8da4a93a",
+          "metric_set_version": "metrics-1"
+        }
+      },
+      "request_hash": "3100a047c3d9380d9b06f82c6a2a16a819ea61975969ff6aef32588ad3d02a78",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.2.0",
+          "build_id": "local-compose",
+          "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+        },
+        "capabilities": {
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "metric_sets": [
+            "metrics-1"
+          ],
+          "packs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "features": {
+            "baseline": false,
+            "benchmark": false,
+            "comparisons": true,
+            "backend_metrics": true,
+            "condition_diagnostics": "when published",
+            "corporate_action_accounting": false
+          },
+          "limits": {
+            "max_instruments": 1000,
+            "max_horizons": 10,
+            "max_horizon_sessions": 252,
+            "max_comparison_runs": 5,
+            "max_body_bytes": 65536,
+            "db_connections": 4,
+            "workers": 1,
+            "max_date_range_days": 3660
+          },
+          "backend": "numpy+postgresql",
+          "implementation": {
+            "implementation_version": "0.2.0",
+            "build_id": "local-compose",
+            "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+          }
+        }
+      },
+      "run_id": "8341817c-d8aa-43d8-be94-4608ce51a0f7",
+      "result_ids": {
+        "evaluation_run_id": "8341817c-d8aa-43d8-be94-4608ce51a0f7"
+      },
+      "warnings": [
+        "ACTION_COVERAGE_UNKNOWN",
+        "FIXED_UNIVERSE_RESEARCH",
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "pack": "A",
+        "metrics": [
+          {
+            "name": "requested_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "passed_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "rejected_count",
+            "unit": "count",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "unavailable_count",
+            "unit": "count",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "available_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "coverage",
+            "unit": "fraction",
+            "value": 1.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "match_rate",
+            "unit": "fraction",
+            "value": 1.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "universe_match_rate",
+            "unit": "fraction",
+            "value": 1.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "condition_diagnostics",
+            "unit": "count",
+            "value": null,
+            "reason": "missing_input",
+            "status": "not_available",
+            "sample_count": null,
+            "horizon_sessions": 0
+          }
+        ],
+        "diagnostics_available": false
+      },
+      "error": null
+    },
+    "explorer/1/signals": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "signals",
+      "dependencies": [],
+      "envelope": {
+        "request_id": "12d7552a-ae77-5e02-9888-c70c2b852d7d",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/1/signals/1",
+        "payload": {
+          "strategy_version_id": "410b8838-c7f2-4f00-be5b-b65e33e4a6e9",
+          "market_revision": 14,
+          "instrument_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "start_date": "2026-11-30",
+          "end_date": "2026-11-30",
+          "diagnostics": false
+        }
+      },
+      "request_hash": "58b6deaa6d2deba3f237f39b11cb54229ce5311c4786ae7e6ee9fd12468133cb",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "252ebb10-5937-4542-a1c5-810c5f932a9c",
+      "result_ids": {
+        "signal_run_id": "252ebb10-5937-4542-a1c5-810c5f932a9c"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "rows": 11,
+        "passed": 0,
+        "rejected": 11,
+        "available": 11,
+        "instruments": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/1/screen": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "screenings",
+      "dependencies": [
+        "explorer/1/signals"
+      ],
+      "envelope": {
+        "request_id": "0b90e3ff-e5b5-5504-8802-4750c46792e6",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/1/screen/1",
+        "payload": {
+          "signal_run_id": "252ebb10-5937-4542-a1c5-810c5f932a9c",
+          "as_of": "2026-11-30"
+        }
+      },
+      "request_hash": "5736de624c3cc77a4f20d01a1c0ff6c173c7dcd8f7d4713b20ddd85358f9d761",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "fe768397-0c46-4876-b9ef-c529a70f7a34",
+      "result_ids": {
+        "screening_run_id": "fe768397-0c46-4876-b9ef-c529a70f7a34"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "passed": 0,
+        "rejected": 11,
+        "available": 11,
+        "requested": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/1/A": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "evaluation",
+      "operation": "screening-evaluations",
+      "dependencies": [
+        "explorer/1/screen"
+      ],
+      "envelope": {
+        "request_id": "f547317a-ffd0-5869-bb2d-6bd3e1a930e0",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/1/A/1",
+        "payload": {
+          "screening_run_id": "fe768397-0c46-4876-b9ef-c529a70f7a34",
+          "metric_set_version": "metrics-1"
+        }
+      },
+      "request_hash": "46f612dbbd253c1ceae6136f306a03c90a037c3b60a88628991315cebcfa2e34",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.2.0",
+          "build_id": "local-compose",
+          "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+        },
+        "capabilities": {
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "metric_sets": [
+            "metrics-1"
+          ],
+          "packs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "features": {
+            "baseline": false,
+            "benchmark": false,
+            "comparisons": true,
+            "backend_metrics": true,
+            "condition_diagnostics": "when published",
+            "corporate_action_accounting": false
+          },
+          "limits": {
+            "max_instruments": 1000,
+            "max_horizons": 10,
+            "max_horizon_sessions": 252,
+            "max_comparison_runs": 5,
+            "max_body_bytes": 65536,
+            "db_connections": 4,
+            "workers": 1,
+            "max_date_range_days": 3660
+          },
+          "backend": "numpy+postgresql",
+          "implementation": {
+            "implementation_version": "0.2.0",
+            "build_id": "local-compose",
+            "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+          }
+        }
+      },
+      "run_id": "a7693413-97c5-4be0-bafb-0a1c87918f4e",
+      "result_ids": {
+        "evaluation_run_id": "a7693413-97c5-4be0-bafb-0a1c87918f4e"
+      },
+      "warnings": [
+        "ACTION_COVERAGE_UNKNOWN",
+        "FIXED_UNIVERSE_RESEARCH",
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "pack": "A",
+        "metrics": [
+          {
+            "name": "requested_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "passed_count",
+            "unit": "count",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "rejected_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "unavailable_count",
+            "unit": "count",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "available_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "coverage",
+            "unit": "fraction",
+            "value": 1.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "match_rate",
+            "unit": "fraction",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "universe_match_rate",
+            "unit": "fraction",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "condition_diagnostics",
+            "unit": "count",
+            "value": null,
+            "reason": "missing_input",
+            "status": "not_available",
+            "sample_count": null,
+            "horizon_sessions": 0
+          }
+        ],
+        "diagnostics_available": false
+      },
+      "error": null
+    },
+    "explorer/2/signals": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "signals",
+      "dependencies": [],
+      "envelope": {
+        "request_id": "384de2f9-2e8b-5c65-a659-2f6132d916eb",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/2/signals/1",
+        "payload": {
+          "strategy_version_id": "fcbcc489-048b-4749-af98-042ae0008dcd",
+          "market_revision": 14,
+          "instrument_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "start_date": "2026-11-30",
+          "end_date": "2026-11-30",
+          "diagnostics": false
+        }
+      },
+      "request_hash": "db8709ec00f19816125add849078734744a8bfd69d0e0c5e0eb8b1a6d7bc13d9",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "610890a5-e54e-4ac9-85dd-2fc50e752001",
+      "result_ids": {
+        "signal_run_id": "610890a5-e54e-4ac9-85dd-2fc50e752001"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "rows": 11,
+        "passed": 6,
+        "rejected": 5,
+        "available": 11,
+        "instruments": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/2/screen": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "screenings",
+      "dependencies": [
+        "explorer/2/signals"
+      ],
+      "envelope": {
+        "request_id": "d64ba7bd-553b-53e4-9f58-784c36fae1d9",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/2/screen/1",
+        "payload": {
+          "signal_run_id": "610890a5-e54e-4ac9-85dd-2fc50e752001",
+          "as_of": "2026-11-30"
+        }
+      },
+      "request_hash": "8ef4b7975aa0340981dee477c513bd611cddb367a98f5904440986fa6c8ac7c9",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "077d14d1-eadd-4d8b-ac40-40a3bd9b368a",
+      "result_ids": {
+        "screening_run_id": "077d14d1-eadd-4d8b-ac40-40a3bd9b368a"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "passed": 6,
+        "rejected": 5,
+        "available": 11,
+        "requested": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/2/A": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "evaluation",
+      "operation": "screening-evaluations",
+      "dependencies": [
+        "explorer/2/screen"
+      ],
+      "envelope": {
+        "request_id": "84c77b9d-d95a-5d1a-a563-dbc32c91e847",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/2/A/1",
+        "payload": {
+          "screening_run_id": "077d14d1-eadd-4d8b-ac40-40a3bd9b368a",
+          "metric_set_version": "metrics-1"
+        }
+      },
+      "request_hash": "35d90fe433e9f92430d9a4603c3c0870728f296e925ad5db8681961a12704c00",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.2.0",
+          "build_id": "local-compose",
+          "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+        },
+        "capabilities": {
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "metric_sets": [
+            "metrics-1"
+          ],
+          "packs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "features": {
+            "baseline": false,
+            "benchmark": false,
+            "comparisons": true,
+            "backend_metrics": true,
+            "condition_diagnostics": "when published",
+            "corporate_action_accounting": false
+          },
+          "limits": {
+            "max_instruments": 1000,
+            "max_horizons": 10,
+            "max_horizon_sessions": 252,
+            "max_comparison_runs": 5,
+            "max_body_bytes": 65536,
+            "db_connections": 4,
+            "workers": 1,
+            "max_date_range_days": 3660
+          },
+          "backend": "numpy+postgresql",
+          "implementation": {
+            "implementation_version": "0.2.0",
+            "build_id": "local-compose",
+            "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+          }
+        }
+      },
+      "run_id": "423add3f-a69a-4705-8958-3917152fdff4",
+      "result_ids": {
+        "evaluation_run_id": "423add3f-a69a-4705-8958-3917152fdff4"
+      },
+      "warnings": [
+        "ACTION_COVERAGE_UNKNOWN",
+        "FIXED_UNIVERSE_RESEARCH",
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "pack": "A",
+        "metrics": [
+          {
+            "name": "requested_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "passed_count",
+            "unit": "count",
+            "value": 6.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "rejected_count",
+            "unit": "count",
+            "value": 5.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "unavailable_count",
+            "unit": "count",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "available_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "coverage",
+            "unit": "fraction",
+            "value": 1.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "match_rate",
+            "unit": "fraction",
+            "value": 0.5454545454545454,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "universe_match_rate",
+            "unit": "fraction",
+            "value": 0.5454545454545454,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "condition_diagnostics",
+            "unit": "count",
+            "value": null,
+            "reason": "missing_input",
+            "status": "not_available",
+            "sample_count": null,
+            "horizon_sessions": 0
+          }
+        ],
+        "diagnostics_available": false
+      },
+      "error": null
+    },
+    "explorer/3/signals": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "signals",
+      "dependencies": [],
+      "envelope": {
+        "request_id": "82fd67af-4404-5fb9-9d89-87560eec7b85",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/3/signals/1",
+        "payload": {
+          "strategy_version_id": "10ef00ef-3d40-4e86-b87d-48901a4b570c",
+          "market_revision": 14,
+          "instrument_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "start_date": "2026-11-30",
+          "end_date": "2026-11-30",
+          "diagnostics": false
+        }
+      },
+      "request_hash": "20607bec018e626b575b9eb69a0b9d1a6c6a37ce9a947af1d174fb4ba4974fb2",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "3cf4915d-171a-4a74-a567-1314e433cc1c",
+      "result_ids": {
+        "signal_run_id": "3cf4915d-171a-4a74-a567-1314e433cc1c"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "rows": 11,
+        "passed": 0,
+        "rejected": 11,
+        "available": 11,
+        "instruments": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/3/screen": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "screenings",
+      "dependencies": [
+        "explorer/3/signals"
+      ],
+      "envelope": {
+        "request_id": "d66573fd-ddb4-5fb0-8deb-06984bd4ed53",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/3/screen/1",
+        "payload": {
+          "signal_run_id": "3cf4915d-171a-4a74-a567-1314e433cc1c",
+          "as_of": "2026-11-30"
+        }
+      },
+      "request_hash": "0ebfeb1cdbb0c457d8d80c59adecd4ba439feba4ab501ca2aac47b9dcaf7ea91",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "4a8cfe47-4c79-4a90-85ed-b030d3e240bf",
+      "result_ids": {
+        "screening_run_id": "4a8cfe47-4c79-4a90-85ed-b030d3e240bf"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "passed": 0,
+        "rejected": 11,
+        "available": 11,
+        "requested": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/3/A": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "evaluation",
+      "operation": "screening-evaluations",
+      "dependencies": [
+        "explorer/3/screen"
+      ],
+      "envelope": {
+        "request_id": "ebbf69c2-a365-5e19-80a0-b8718cb4ebb1",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/3/A/1",
+        "payload": {
+          "screening_run_id": "4a8cfe47-4c79-4a90-85ed-b030d3e240bf",
+          "metric_set_version": "metrics-1"
+        }
+      },
+      "request_hash": "6169f473079f3090bc397309217b55de3bbc6f4620800f1976b6459ecd9b2537",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.2.0",
+          "build_id": "local-compose",
+          "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+        },
+        "capabilities": {
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "metric_sets": [
+            "metrics-1"
+          ],
+          "packs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "features": {
+            "baseline": false,
+            "benchmark": false,
+            "comparisons": true,
+            "backend_metrics": true,
+            "condition_diagnostics": "when published",
+            "corporate_action_accounting": false
+          },
+          "limits": {
+            "max_instruments": 1000,
+            "max_horizons": 10,
+            "max_horizon_sessions": 252,
+            "max_comparison_runs": 5,
+            "max_body_bytes": 65536,
+            "db_connections": 4,
+            "workers": 1,
+            "max_date_range_days": 3660
+          },
+          "backend": "numpy+postgresql",
+          "implementation": {
+            "implementation_version": "0.2.0",
+            "build_id": "local-compose",
+            "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+          }
+        }
+      },
+      "run_id": "59f637a3-6007-4bd0-a9c1-04fc6234ae86",
+      "result_ids": {
+        "evaluation_run_id": "59f637a3-6007-4bd0-a9c1-04fc6234ae86"
+      },
+      "warnings": [
+        "ACTION_COVERAGE_UNKNOWN",
+        "FIXED_UNIVERSE_RESEARCH",
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "pack": "A",
+        "metrics": [
+          {
+            "name": "requested_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "passed_count",
+            "unit": "count",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "rejected_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "unavailable_count",
+            "unit": "count",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "available_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "coverage",
+            "unit": "fraction",
+            "value": 1.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "match_rate",
+            "unit": "fraction",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "universe_match_rate",
+            "unit": "fraction",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "condition_diagnostics",
+            "unit": "count",
+            "value": null,
+            "reason": "missing_input",
+            "status": "not_available",
+            "sample_count": null,
+            "horizon_sessions": 0
+          }
+        ],
+        "diagnostics_available": false
+      },
+      "error": null
+    },
+    "explorer/4/signals": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "signals",
+      "dependencies": [],
+      "envelope": {
+        "request_id": "0ef790a7-113d-59bd-be28-2b56bfa9a36a",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/4/signals/1",
+        "payload": {
+          "strategy_version_id": "10ad4500-bdaa-4ff1-8b60-536262c88466",
+          "market_revision": 14,
+          "instrument_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "start_date": "2026-11-30",
+          "end_date": "2026-11-30",
+          "diagnostics": false
+        }
+      },
+      "request_hash": "1fd79a91cf34e1e1810e3b2734d003fe808d12f30bd09a31403d465210c9c350",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "1053d961-038c-4a28-a822-2b7f4f25b856",
+      "result_ids": {
+        "signal_run_id": "1053d961-038c-4a28-a822-2b7f4f25b856"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "rows": 11,
+        "passed": 3,
+        "rejected": 8,
+        "available": 11,
+        "instruments": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/4/screen": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "screenings",
+      "dependencies": [
+        "explorer/4/signals"
+      ],
+      "envelope": {
+        "request_id": "f0534442-60e4-5373-bca4-5a6917cb84d6",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/4/screen/1",
+        "payload": {
+          "signal_run_id": "1053d961-038c-4a28-a822-2b7f4f25b856",
+          "as_of": "2026-11-30"
+        }
+      },
+      "request_hash": "8888f03285b3408d401309298386b01dd45facf2076e4e9c6f78a858de3d5fbb",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "b8b66d6e-58a9-4cd0-b8be-5d26b2eb3732",
+      "result_ids": {
+        "screening_run_id": "b8b66d6e-58a9-4cd0-b8be-5d26b2eb3732"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "passed": 3,
+        "rejected": 8,
+        "available": 11,
+        "requested": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/4/A": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "evaluation",
+      "operation": "screening-evaluations",
+      "dependencies": [
+        "explorer/4/screen"
+      ],
+      "envelope": {
+        "request_id": "56be66c2-5da9-5d7a-8812-51496e078ed6",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/4/A/1",
+        "payload": {
+          "screening_run_id": "b8b66d6e-58a9-4cd0-b8be-5d26b2eb3732",
+          "metric_set_version": "metrics-1"
+        }
+      },
+      "request_hash": "15798e51c1eb42bed2449e19f0b9c8b74de1c12acdc4bfb86092a384037036b4",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.2.0",
+          "build_id": "local-compose",
+          "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+        },
+        "capabilities": {
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "metric_sets": [
+            "metrics-1"
+          ],
+          "packs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "features": {
+            "baseline": false,
+            "benchmark": false,
+            "comparisons": true,
+            "backend_metrics": true,
+            "condition_diagnostics": "when published",
+            "corporate_action_accounting": false
+          },
+          "limits": {
+            "max_instruments": 1000,
+            "max_horizons": 10,
+            "max_horizon_sessions": 252,
+            "max_comparison_runs": 5,
+            "max_body_bytes": 65536,
+            "db_connections": 4,
+            "workers": 1,
+            "max_date_range_days": 3660
+          },
+          "backend": "numpy+postgresql",
+          "implementation": {
+            "implementation_version": "0.2.0",
+            "build_id": "local-compose",
+            "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+          }
+        }
+      },
+      "run_id": "08165341-b15e-4fb8-8df0-bdb692bf35b3",
+      "result_ids": {
+        "evaluation_run_id": "08165341-b15e-4fb8-8df0-bdb692bf35b3"
+      },
+      "warnings": [
+        "ACTION_COVERAGE_UNKNOWN",
+        "FIXED_UNIVERSE_RESEARCH",
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "pack": "A",
+        "metrics": [
+          {
+            "name": "requested_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "passed_count",
+            "unit": "count",
+            "value": 3.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "rejected_count",
+            "unit": "count",
+            "value": 8.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "unavailable_count",
+            "unit": "count",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "available_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "coverage",
+            "unit": "fraction",
+            "value": 1.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "match_rate",
+            "unit": "fraction",
+            "value": 0.2727272727272727,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "universe_match_rate",
+            "unit": "fraction",
+            "value": 0.2727272727272727,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "condition_diagnostics",
+            "unit": "count",
+            "value": null,
+            "reason": "missing_input",
+            "status": "not_available",
+            "sample_count": null,
+            "horizon_sessions": 0
+          }
+        ],
+        "diagnostics_available": false
+      },
+      "error": null
+    },
+    "explorer/5/signals": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "signals",
+      "dependencies": [],
+      "envelope": {
+        "request_id": "2e8f3e5d-103f-5ad0-be9c-a7f23448d9a3",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/5/signals/1",
+        "payload": {
+          "strategy_version_id": "15304162-9357-4357-992a-5eda493f61cc",
+          "market_revision": 14,
+          "instrument_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "start_date": "2026-11-30",
+          "end_date": "2026-11-30",
+          "diagnostics": false
+        }
+      },
+      "request_hash": "fe9c7eed33e24e9553c1aa03ffe80bcd4d0829abe67059a33dacb573cecb9b50",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "2a5f1571-4718-4a42-ba7c-85ac05ec8afe",
+      "result_ids": {
+        "signal_run_id": "2a5f1571-4718-4a42-ba7c-85ac05ec8afe"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "rows": 11,
+        "passed": 3,
+        "rejected": 8,
+        "available": 11,
+        "instruments": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/5/screen": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "screenings",
+      "dependencies": [
+        "explorer/5/signals"
+      ],
+      "envelope": {
+        "request_id": "3963534b-60cb-589d-9a8a-b15ad50fdcb3",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/5/screen/1",
+        "payload": {
+          "signal_run_id": "2a5f1571-4718-4a42-ba7c-85ac05ec8afe",
+          "as_of": "2026-11-30"
+        }
+      },
+      "request_hash": "059273e7b1fab5cd6c05ee916be62b0114714808d3ff301af0c2fbeea541c882",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "5eac9aa8-5fed-44b5-a562-135e03962270",
+      "result_ids": {
+        "screening_run_id": "5eac9aa8-5fed-44b5-a562-135e03962270"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "passed": 3,
+        "rejected": 8,
+        "available": 11,
+        "requested": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/5/A": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "evaluation",
+      "operation": "screening-evaluations",
+      "dependencies": [
+        "explorer/5/screen"
+      ],
+      "envelope": {
+        "request_id": "f8f2cecf-af88-52b3-a0a6-59408276ef67",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/5/A/1",
+        "payload": {
+          "screening_run_id": "5eac9aa8-5fed-44b5-a562-135e03962270",
+          "metric_set_version": "metrics-1"
+        }
+      },
+      "request_hash": "d335a3d934ed73f72b9529b77aa4cdba2dc7dc850b939bc1b290e1d491cc64fb",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.2.0",
+          "build_id": "local-compose",
+          "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+        },
+        "capabilities": {
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "metric_sets": [
+            "metrics-1"
+          ],
+          "packs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "features": {
+            "baseline": false,
+            "benchmark": false,
+            "comparisons": true,
+            "backend_metrics": true,
+            "condition_diagnostics": "when published",
+            "corporate_action_accounting": false
+          },
+          "limits": {
+            "max_instruments": 1000,
+            "max_horizons": 10,
+            "max_horizon_sessions": 252,
+            "max_comparison_runs": 5,
+            "max_body_bytes": 65536,
+            "db_connections": 4,
+            "workers": 1,
+            "max_date_range_days": 3660
+          },
+          "backend": "numpy+postgresql",
+          "implementation": {
+            "implementation_version": "0.2.0",
+            "build_id": "local-compose",
+            "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+          }
+        }
+      },
+      "run_id": "e73fe822-ae1a-49e2-9ac5-1162df9b2ae5",
+      "result_ids": {
+        "evaluation_run_id": "e73fe822-ae1a-49e2-9ac5-1162df9b2ae5"
+      },
+      "warnings": [
+        "ACTION_COVERAGE_UNKNOWN",
+        "FIXED_UNIVERSE_RESEARCH",
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "pack": "A",
+        "metrics": [
+          {
+            "name": "requested_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "passed_count",
+            "unit": "count",
+            "value": 3.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "rejected_count",
+            "unit": "count",
+            "value": 8.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "unavailable_count",
+            "unit": "count",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "available_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "coverage",
+            "unit": "fraction",
+            "value": 1.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "match_rate",
+            "unit": "fraction",
+            "value": 0.2727272727272727,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "universe_match_rate",
+            "unit": "fraction",
+            "value": 0.2727272727272727,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "condition_diagnostics",
+            "unit": "count",
+            "value": null,
+            "reason": "missing_input",
+            "status": "not_available",
+            "sample_count": null,
+            "horizon_sessions": 0
+          }
+        ],
+        "diagnostics_available": false
+      },
+      "error": null
+    },
+    "explorer/6/signals": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "signals",
+      "dependencies": [],
+      "envelope": {
+        "request_id": "dadab607-b506-5a2a-9607-6e427e736f52",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/6/signals/1",
+        "payload": {
+          "strategy_version_id": "56469fa5-6284-4ffa-ad1e-a94f11600080",
+          "market_revision": 14,
+          "instrument_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "start_date": "2026-11-30",
+          "end_date": "2026-11-30",
+          "diagnostics": false
+        }
+      },
+      "request_hash": "74045a4c14819657469a2bb8f2ad5db32ab6c2a63774bd248b2572a949cf6832",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "a06ae31d-d029-474b-804d-b35d7f470078",
+      "result_ids": {
+        "signal_run_id": "a06ae31d-d029-474b-804d-b35d7f470078"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "rows": 11,
+        "passed": 1,
+        "rejected": 10,
+        "available": 11,
+        "instruments": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/6/screen": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "signal",
+      "operation": "screenings",
+      "dependencies": [
+        "explorer/6/signals"
+      ],
+      "envelope": {
+        "request_id": "f67cb014-8d52-5af3-b4ab-5d19911855c6",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/6/screen/1",
+        "payload": {
+          "signal_run_id": "a06ae31d-d029-474b-804d-b35d7f470078",
+          "as_of": "2026-11-30"
+        }
+      },
+      "request_hash": "c2916da28055162a82fe8ad7b846fe0a33555557426c184fee9fbb1784fe93a8",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          }
+        },
+        "capabilities": {
+          "implementation_version": "0.3.0",
+          "build": "development",
+          "dependency_digest": "760e17b28b84865b4999bf66a4022da77b2c4043ba2dc6dc3a21b1cab60e3091",
+          "backend": {
+            "name": "TA-Lib",
+            "wrapper": "0.6.8",
+            "core": "0.6.4 (Oct 20 2025 20:23:51)",
+            "settings": {
+              "compatibility": 0,
+              "unstable_period": 0
+            }
+          },
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "semantics_versions": [
+            "explorer-1",
+            "explorer-2"
+          ],
+          "fields": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "features": {
+            "diagnostics": true,
+            "screening": true,
+            "formula_parser": false,
+            "custom_functions": false
+          },
+          "limits": {
+            "nodes": 256,
+            "depth": 24,
+            "period": 2000,
+            "instruments": 1000,
+            "date_range_days": 3660,
+            "request_bytes": 65536,
+            "active_jobs": 1
+          }
+        }
+      },
+      "run_id": "abbfc87b-d209-4610-aa81-3e19afc1acad",
+      "result_ids": {
+        "screening_run_id": "abbfc87b-d209-4610-aa81-3e19afc1acad"
+      },
+      "warnings": [
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "ACTION_COVERAGE_UNKNOWN",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "passed": 1,
+        "rejected": 10,
+        "available": 11,
+        "requested": 11,
+        "unavailable": 0
+      },
+      "error": null
+    },
+    "explorer/6/A": {
+      "state": "succeeded",
+      "attempt": 1,
+      "service": "evaluation",
+      "operation": "screening-evaluations",
+      "dependencies": [
+        "explorer/6/screen"
+      ],
+      "envelope": {
+        "request_id": "28000147-38a1-5c21-b572-759c1604331f",
+        "idempotency_key": "dd3a31fe-9841-47ed-8f1e-00ff746dc163/explorer/6/A/1",
+        "payload": {
+          "screening_run_id": "abbfc87b-d209-4610-aa81-3e19afc1acad",
+          "metric_set_version": "metrics-1"
+        }
+      },
+      "request_hash": "676c5e6bc5176195dce143025fee604077a930f48907cb04c3c78a6ecc2981bf",
+      "metadata": {
+        "version": {
+          "implementation_version": "0.2.0",
+          "build_id": "local-compose",
+          "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+        },
+        "capabilities": {
+          "http_contract": "v1",
+          "sql_contract": "v1",
+          "metric_sets": [
+            "metrics-1"
+          ],
+          "packs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "features": {
+            "baseline": false,
+            "benchmark": false,
+            "comparisons": true,
+            "backend_metrics": true,
+            "condition_diagnostics": "when published",
+            "corporate_action_accounting": false
+          },
+          "limits": {
+            "max_instruments": 1000,
+            "max_horizons": 10,
+            "max_horizon_sessions": 252,
+            "max_comparison_runs": 5,
+            "max_body_bytes": 65536,
+            "db_connections": 4,
+            "workers": 1,
+            "max_date_range_days": 3660
+          },
+          "backend": "numpy+postgresql",
+          "implementation": {
+            "implementation_version": "0.2.0",
+            "build_id": "local-compose",
+            "dependency_lock_digest": "951bb0350d07911357baf9b3fc0abdde2305badb37937acbd3e66cc492b46072"
+          }
+        }
+      },
+      "run_id": "77c45a00-89d3-4702-8414-885a861054cb",
+      "result_ids": {
+        "evaluation_run_id": "77c45a00-89d3-4702-8414-885a861054cb"
+      },
+      "warnings": [
+        "ACTION_COVERAGE_UNKNOWN",
+        "FIXED_UNIVERSE_RESEARCH",
+        "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+        "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+        "UPSTREAM_COVERAGE_WARNINGS",
+        "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+      ],
+      "summary": {
+        "pack": "A",
+        "metrics": [
+          {
+            "name": "requested_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "passed_count",
+            "unit": "count",
+            "value": 1.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "rejected_count",
+            "unit": "count",
+            "value": 10.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "unavailable_count",
+            "unit": "count",
+            "value": 0.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "available_count",
+            "unit": "count",
+            "value": 11.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "coverage",
+            "unit": "fraction",
+            "value": 1.0,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "match_rate",
+            "unit": "fraction",
+            "value": 0.09090909090909091,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "universe_match_rate",
+            "unit": "fraction",
+            "value": 0.09090909090909091,
+            "reason": null,
+            "status": "ok",
+            "sample_count": 11,
+            "horizon_sessions": 0
+          },
+          {
+            "name": "condition_diagnostics",
+            "unit": "count",
+            "value": null,
+            "reason": "missing_input",
+            "status": "not_available",
+            "sample_count": null,
+            "horizon_sessions": 0
+          }
+        ],
+        "diagnostics_available": false
+      },
+      "error": null
+    }
+  },
+  "config": {
+    "mode": "batch_screen",
+    "as_of": "2026-11-30",
+    "refresh": {
+      "mode": "refresh",
+      "tickers": [
+        "BRK-B",
+        "CAVA",
+        "NET",
+        "PINS",
+        "RBLX",
+        "RDDT",
+        "SNAP",
+        "SNOW",
+        "SPOT",
+        "TWLO",
+        "UBER"
+      ],
+      "end_date": "2026-11-30",
+      "provider": "yahoo"
+    },
+    "tickers": [
+      "BRK-B",
+      "CAVA",
+      "NET",
+      "PINS",
+      "RBLX",
+      "RDDT",
+      "SNAP",
+      "SNOW",
+      "SPOT",
+      "TWLO",
+      "UBER"
+    ],
+    "submission_id": "fe8ef71e-cfa9-43e4-b940-8df6be98faa1",
+    "evaluate_screening": true,
+    "strategy_version_ids": [
+      "516a5562-3781-4f88-b73c-b50a3e689609",
+      "410b8838-c7f2-4f00-be5b-b65e33e4a6e9",
+      "fcbcc489-048b-4749-af98-042ae0008dcd",
+      "10ef00ef-3d40-4e86-b87d-48901a4b570c",
+      "10ad4500-bdaa-4ff1-8b60-536262c88466",
+      "15304162-9357-4357-992a-5eda493f61cc",
+      "56469fa5-6284-4ffa-ad1e-a94f11600080"
+    ],
+    "continue_on_independent_failure": true
+  },
+  "resolved": {
+    "expected_parent_revision": 14,
+    "market_revision": 14,
+    "publication_unchanged": true,
+    "dataset": {
+      "revision": 14,
+      "manifest_hash": "b1ab432977c144a6310bea729cf0f552e6ab158662de27dfc6b4b2b653b51a39",
+      "quality_status": "published",
+      "coverage": {
+        "missing": 0,
+        "instruments": 11
+      },
+      "provenance": {
+        "retrospective": true,
+        "ingest_run_ids": [
+          "defc5f19-7589-42eb-983e-e1b88dc88bd3"
+        ],
+        "publication_run_id": "1b9cc6e6-67f5-4bf0-b6cd-983dfeb6f7e9"
+      }
+    },
+    "instrument_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "strategies": {
+      "516a5562-3781-4f88-b73c-b50a3e689609": {
+        "strategy_version_id": "516a5562-3781-4f88-b73c-b50a3e689609",
+        "strategy_hash": "5a6116b4e4b0a870a037bea0e68e67d22da265606b60f932a45ff906cc0bbd65",
+        "semantics_version": "explorer-2"
+      },
+      "410b8838-c7f2-4f00-be5b-b65e33e4a6e9": {
+        "strategy_version_id": "410b8838-c7f2-4f00-be5b-b65e33e4a6e9",
+        "strategy_hash": "12c895b2fd0b71793117f293a3ebbfdc9cc101d2e82b6c422eb01c4301c1aaea",
+        "semantics_version": "explorer-1"
+      },
+      "fcbcc489-048b-4749-af98-042ae0008dcd": {
+        "strategy_version_id": "fcbcc489-048b-4749-af98-042ae0008dcd",
+        "strategy_hash": "7d7a3ef21464cd8713fd68d90232f6a87c0871e114628f122a1e5305066fe921",
+        "semantics_version": "explorer-1"
+      },
+      "10ef00ef-3d40-4e86-b87d-48901a4b570c": {
+        "strategy_version_id": "10ef00ef-3d40-4e86-b87d-48901a4b570c",
+        "strategy_hash": "c1f9ce1c5be1502f5159d850dcb3d5d8e13d653fe70759352b63ec9517a7f072",
+        "semantics_version": "explorer-1"
+      },
+      "10ad4500-bdaa-4ff1-8b60-536262c88466": {
+        "strategy_version_id": "10ad4500-bdaa-4ff1-8b60-536262c88466",
+        "strategy_hash": "19dee190d1831dd9cc94e3679bf08a17a09a1bbf03152ec9959fbda4a8b1d378",
+        "semantics_version": "explorer-2"
+      },
+      "15304162-9357-4357-992a-5eda493f61cc": {
+        "strategy_version_id": "15304162-9357-4357-992a-5eda493f61cc",
+        "strategy_hash": "92227b8a5d5a743a60d270048dc26d02710bef28432ca5be8726136d1a047352",
+        "semantics_version": "explorer-2"
+      },
+      "56469fa5-6284-4ffa-ad1e-a94f11600080": {
+        "strategy_version_id": "56469fa5-6284-4ffa-ad1e-a94f11600080",
+        "strategy_hash": "ea27c9153814a2d675284ecb2a0aeb956adbbffbda873b5c600188011497ca70",
+        "semantics_version": "explorer-2"
+      }
+    }
+  },
+  "experiment_id": "dd3a31fe-9841-47ed-8f1e-00ff746dc163"
+}

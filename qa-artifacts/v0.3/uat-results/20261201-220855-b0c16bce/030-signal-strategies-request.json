@@ -1,0 +1,88 @@
+{
+  "request_id": "c949489c-a918-409b-8b6f-a6d109bf4ce7",
+  "idempotency_key": "uat-48675c77-ad68-4943-b44b-ae737ed863de",
+  "payload": {
+    "name": "UAT-combined",
+    "semantics_version": "explorer-2",
+    "entry": {
+      "call": "and",
+      "args": [
+        {
+          "call": "lt",
+          "args": [
+            {
+              "call": "rsi",
+              "args": [
+                {
+                  "field": "close"
+                },
+                {
+                  "literal": 14
+                }
+              ]
+            },
+            {
+              "literal": 40
+            }
+          ]
+        },
+        {
+          "call": "gt",
+          "args": [
+            {
+              "call": "adx",
+              "args": [
+                {
+                  "field": "high"
+                },
+                {
+                  "field": "low"
+                },
+                {
+                  "field": "close"
+                },
+                {
+                  "literal": 14
+                }
+              ]
+            },
+            {
+              "literal": 25
+            }
+          ]
+        }
+      ]
+    },
+    "exit": null,
+    "outputs": {
+      "rsi14": {
+        "call": "rsi",
+        "args": [
+          {
+            "field": "close"
+          },
+          {
+            "literal": 14
+          }
+        ]
+      },
+      "adx14": {
+        "call": "adx",
+        "args": [
+          {
+            "field": "high"
+          },
+          {
+            "field": "low"
+          },
+          {
+            "field": "close"
+          },
+          {
+            "literal": 14
+          }
+        ]
+      }
+    }
+  }
+}

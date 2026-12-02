@@ -1,0 +1,13 @@
+{
+  "request_id": "25846074-668b-4a91-9b8a-ad3e231db850",
+  "idempotency_key": "uat-16c4f98b-e473-484a-bdf3-c8d40583d355",
+  "payload": {
+    "provider": "yahoo",
+    "tickers": [
+      "BRK-B"
+    ],
+    "mode": "backfill",
+    "start_date": "2026-10-19",
+    "end_date": "2026-11-30"
+  }
+}

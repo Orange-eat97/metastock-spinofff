@@ -1,0 +1,13 @@
+{
+  "request_id": "0a70109d-2ee2-4035-95a0-3c9c7c2af565",
+  "idempotency_key": "uat-e082ee29-e5e4-455e-9dc4-765722f85bc1",
+  "payload": {
+    "provider": "yahoo",
+    "tickers": [
+      "UBER"
+    ],
+    "mode": "backfill",
+    "start_date": "2025-09-22",
+    "end_date": "2026-11-30"
+  }
+}

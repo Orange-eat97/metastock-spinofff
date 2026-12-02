@@ -1,0 +1,12 @@
+﻿revision,instrument_id,start_date,end_date,expected_count,present_count,missing_count,action_coverage,action_coverage_start,action_coverage_end,price_basis,source,calendar_status,warnings,ticker
+14,1,2025-09-22,2026-11-30,300,300,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",BRK-B
+14,2,2025-09-22,2026-11-30,300,300,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",UBER
+14,3,2025-09-22,2026-11-30,300,300,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",RBLX
+14,4,2025-09-22,2026-11-30,300,300,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",SNAP
+14,5,2025-09-22,2026-11-30,300,300,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",NET
+14,6,2025-09-22,2026-11-30,300,300,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",SNOW
+14,7,2025-09-22,2026-11-30,300,300,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",PINS
+14,8,2025-09-22,2026-11-30,300,300,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",TWLO
+14,9,2025-09-22,2026-11-30,300,300,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",SPOT
+14,10,2025-09-22,2026-11-30,300,300,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",RDDT
+14,11,2025-09-22,2026-11-30,300,300,0,unknown,,,vendor_reported_unverified,yahoo,verified,"[""UNKNOWN_LIFECYCLE"", ""PROVISIONAL_TICKER_IDENTITY"", ""RETROSPECTIVE"", ""UNKNOWN_ACTION_COVERAGE""]",CAVA

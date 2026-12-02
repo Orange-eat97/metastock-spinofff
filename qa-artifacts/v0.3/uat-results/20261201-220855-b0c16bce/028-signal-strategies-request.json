@@ -1,0 +1,53 @@
+{
+  "request_id": "4f9755ea-e0c5-41c9-baf4-958539dee0bd",
+  "idempotency_key": "uat-a053db42-143e-4711-a332-16d67331c51b",
+  "payload": {
+    "name": "UAT-strong-trend",
+    "semantics_version": "explorer-2",
+    "entry": {
+      "call": "gt",
+      "args": [
+        {
+          "call": "adx",
+          "args": [
+            {
+              "field": "high"
+            },
+            {
+              "field": "low"
+            },
+            {
+              "field": "close"
+            },
+            {
+              "literal": 14
+            }
+          ]
+        },
+        {
+          "literal": 25
+        }
+      ]
+    },
+    "exit": null,
+    "outputs": {
+      "adx14": {
+        "call": "adx",
+        "args": [
+          {
+            "field": "high"
+          },
+          {
+            "field": "low"
+          },
+          {
+            "field": "close"
+          },
+          {
+            "literal": 14
+          }
+        ]
+      }
+    }
+  }
+}

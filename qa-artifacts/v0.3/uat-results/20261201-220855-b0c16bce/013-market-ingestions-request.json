@@ -1,0 +1,13 @@
+{
+  "request_id": "704fceee-d9d4-4a0d-bc5c-9a438fea71b8",
+  "idempotency_key": "uat-8f9ac6fa-af86-47df-ad5d-4dc4819f1dda",
+  "payload": {
+    "provider": "yahoo",
+    "tickers": [
+      "CVNA"
+    ],
+    "mode": "backfill",
+    "start_date": "2025-09-22",
+    "end_date": "2026-11-30"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "mode": "batch_screen",
+  "submission_id": "fe8ef71e-cfa9-43e4-b940-8df6be98faa1",
+  "tickers": [
+    "BRK-B",
+    "UBER",
+    "RBLX",
+    "SNAP",
+    "NET",
+    "SNOW",
+    "PINS",
+    "TWLO",
+    "SPOT",
+    "RDDT",
+    "CAVA"
+  ],
+  "as_of": "2026-11-30",
+  "strategy_version_ids": [
+    "516a5562-3781-4f88-b73c-b50a3e689609",
+    "410b8838-c7f2-4f00-be5b-b65e33e4a6e9",
+    "fcbcc489-048b-4749-af98-042ae0008dcd",
+    "10ef00ef-3d40-4e86-b87d-48901a4b570c",
+    "10ad4500-bdaa-4ff1-8b60-536262c88466",
+    "15304162-9357-4357-992a-5eda493f61cc",
+    "56469fa5-6284-4ffa-ad1e-a94f11600080"
+  ],
+  "evaluate_screening": true,
+  "continue_on_independent_failure": true,
+  "refresh": {
+    "provider": "yahoo",
+    "tickers": [
+      "BRK-B",
+      "UBER",
+      "RBLX",
+      "SNAP",
+      "NET",
+      "SNOW",
+      "PINS",
+      "TWLO",
+      "SPOT",
+      "RDDT",
+      "CAVA"
+    ],
+    "mode": "refresh",
+    "end_date": "2026-11-30"
+  }
+}

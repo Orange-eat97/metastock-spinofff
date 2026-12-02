@@ -1,0 +1,47 @@
+{
+  "run_id": "578a5a67-d5ae-401b-87c6-dcbe191a07f0",
+  "status": "succeeded",
+  "result_ids": {
+    "ingest_run_id": "578a5a67-d5ae-401b-87c6-dcbe191a07f0",
+    "quality_report_id": "578b7e28-1d1d-4df0-bbe1-df230835e919"
+  },
+  "warnings": [
+    "PROVISIONAL_TICKER_IDENTITY",
+    "RETROSPECTIVE",
+    "UNKNOWN_ACTION_COVERAGE"
+  ],
+  "error": null,
+  "operation": "ingestions",
+  "submitted_at": "2026-12-01T14:08:30.860815+00:00",
+  "started_at": "2026-12-01T14:08:31.164725+00:00",
+  "finished_at": "2026-12-01T14:08:31.329297+00:00",
+  "summary": {
+    "cutoff": "2026-11-30",
+    "missing": 0,
+    "reasons": {},
+    "accepted": 30,
+    "rejected": 0,
+    "per_symbol": {
+      "XNYS:RBLX": 30
+    },
+    "planning_parent": 2,
+    "requested_symbols": {
+      "RBLX": {
+        "ranges": [
+          [
+            "2026-10-19",
+            "2026-11-30"
+          ]
+        ],
+        "accepted": 30,
+        "warnings": [
+          "PROVISIONAL_TICKER_IDENTITY",
+          "RETROSPECTIVE",
+          "UNKNOWN_ACTION_COVERAGE"
+        ],
+        "range_count": 1,
+        "missing_requested": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "request_id": "9cfdcb7a-2da5-4e12-b829-a1c3dffefb26",
+  "idempotency_key": "uat-42cba491-ac14-4625-90d2-2de70f1ec151",
+  "payload": {
+    "provider": "yahoo",
+    "tickers": [
+      "TWLO"
+    ],
+    "mode": "backfill",
+    "start_date": "2025-09-22",
+    "end_date": "2026-11-30"
+  }
+}

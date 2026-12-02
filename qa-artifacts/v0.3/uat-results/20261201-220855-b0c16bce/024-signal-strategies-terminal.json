@@ -1,0 +1,15 @@
+{
+  "run_id": "257ac170-eba1-473b-b30e-a5212a826070",
+  "status": "succeeded",
+  "result_ids": {
+    "strategy_id": "2a12e4da-31fc-4702-b3bd-f40f02ff7a20",
+    "strategy_version_id": "516a5562-3781-4f88-b73c-b50a3e689609"
+  },
+  "warnings": [],
+  "error": null,
+  "operation": "strategies",
+  "submitted_at": "2026-12-01T14:09:22.228559Z",
+  "started_at": "2026-12-01T14:09:22.244247Z",
+  "finished_at": "2026-12-01T14:09:22.248362Z",
+  "summary": {}
+}

@@ -1,0 +1,27 @@
+{
+  "run_id": "4b345728-b8d2-4252-a2be-9abe6e4a4753",
+  "status": "succeeded",
+  "result_ids": {
+    "signal_run_id": "4b345728-b8d2-4252-a2be-9abe6e4a4753"
+  },
+  "warnings": [
+    "FIXED_UNIVERSE_SURVIVORSHIP_RISK",
+    "RETROSPECTIVE_OR_UNVERIFIED_PRICE_BASIS",
+    "ACTION_COVERAGE_UNKNOWN",
+    "UPSTREAM_COVERAGE_WARNINGS",
+    "UPSTREAM_DATA_QUALITY_CHECK_REQUIRED"
+  ],
+  "error": null,
+  "operation": "signals",
+  "submitted_at": "2026-12-01T14:11:11.357090Z",
+  "started_at": "2026-12-01T14:11:11.494545Z",
+  "finished_at": "2026-12-01T14:11:11.790605Z",
+  "summary": {
+    "rows": 3300,
+    "passed": 3300,
+    "rejected": 0,
+    "available": 3300,
+    "instruments": 11,
+    "unavailable": 0
+  }
+}
