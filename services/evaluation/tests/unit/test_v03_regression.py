@@ -81,6 +81,11 @@ def job(ids=(1,), **kw):
     ) | kw)
 
 
+def backtest_job(ids=(1,)):
+    # Use the actual strict S3 manifest rather than an incomplete test double.
+    return job(ids,backtest=dict(execution_config={},execution_semantics='hypothetical-1',warnings=[]))
+
+
 def account(i=1, equity=(1000, 1010, 1020), pnl=(20,), reason=None):
     if reason:
         return dict(instrument_id=i, status='unavailable', reason=reason), [], [], []
@@ -96,7 +101,7 @@ def test_original_gold_all_three_packs():
     for name in ('requested_count', 'passed_count', 'available_count', 'coverage', 'match_rate', 'universe_match_rate'):
         check(a.metrics, name, 1, 1)
     b = RecordingRepo()
-    evaluate_b(job(), Reader(backtests=[account()]), b, lambda: None)
+    evaluate_b(backtest_job(), Reader(backtests=[account()]), b, lambda: None)
     for name, value in [('total_return', .02), ('total_pnl', 20), ('max_drawdown', 0), ('win_rate', 1)]:
         check(b.metrics, name, value, scope='instrument:1')
     check(b.metrics, 'profit_factor', None, 1, 'no_losses', scope='instrument:1')
@@ -156,7 +161,7 @@ def test_screening_validity_does_not_imply_forward_or_backtest_eligibility():
     assert c.events[0]['reason'] == 'unknown_action_coverage'
     check(c.metrics, 'coverage', 0, 1, h=1)
     b = RecordingRepo()
-    evaluate_b(job(), Reader(backtests=[account(reason='unknown_action_coverage')]), b, lambda: None)
+    evaluate_b(backtest_job(), Reader(backtests=[account(reason='unknown_action_coverage')]), b, lambda: None)
     check(b.metrics, 'total_return', None, reason='unknown_action_coverage', scope='instrument:1', status='not_available')
     check(b.metrics, 'valid_count', 0, 1)
 
@@ -191,7 +196,7 @@ def test_backtest_sample_std_and_independent_distribution():
     check(rows,'sharpe',mean(daily)/stdev(daily)*sqrt(252),3,scope='instrument:2')
     check(rows,'profit_factor',0,1,scope='instrument:2')
     repo=RecordingRepo()
-    summary,_,_,_=evaluate_b(job((1,2,3)),Reader(backtests=[account(), account(2,equity,(-50,)), account(3,reason='missing_bar')]),repo,lambda:None)
+    summary,_,_,_=evaluate_b(backtest_job((1,2,3)),Reader(backtests=[account(), account(2,equity,(-50,)), account(3,reason='missing_bar')]),repo,lambda:None)
     assert summary['scope']=='independent simulations, not a portfolio'
     assert (summary['annualisation_sessions'],summary['risk_free_rate'])==(252,0)
     check(repo.metrics,'valid_count',2,3); check(repo.metrics,'unavailable_count',1,3)

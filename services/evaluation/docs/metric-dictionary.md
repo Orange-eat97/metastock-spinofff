@@ -58,3 +58,9 @@ Universe metrics aggregate all valid events via SQL; per-instrument metrics use 
 | total_closed_trade_count | Count across valid independent instruments, not a shared-capital portfolio |
 
 No daily-return arrays in API; internally derived from canonical equity. No trades -> count zero, trade ratios undefined. Flat equity with enough observations -> volatility zero, Sharpe undefined. All winners -> profit factor undefined; all losers -> zero. Partial universe explicit. No CAGR, Sortino, Calmar, benchmark or portfolio aggregation in this implementation.
+
+## v0.4 opt-in price-series policy
+
+`metrics-1` definitions and strict outputs are unchanged. Only explicit `price_series` permits the recognized unverified/declared adjusted bases and bypasses verified-action coverage and action-window refusal. It retains all expected-session, structural, price/source consistency, entry volume, censoring and delisting checks. Unknown arbitrary bases remain unsupported. Source mismatch is treated as `missing_or_invalid_bar` on affected windows. An observed 100-to-50 price move is a mathematical -0.5 return, not a shareholder-loss calculation.
+
+Pack C opt-in also emits `mean_instrument_return` at universe scope per horizon: the arithmetic mean of the per-instrument means with at least one valid event, `sample_count` = number of such instruments, NULL/`zero_denominator` when none. `mean` remains the event-weighted mean over valid events. Neither is portfolio performance. All strict metric row names/counts remain as before. Existing JSON provenance supplies `research_mode`, basis/source (direct or run-config reference), revision, versions and limitations.

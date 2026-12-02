@@ -51,7 +51,7 @@ SELECT r::bigint,i::bigint,'2025-01-06'::date,
        CASE WHEN i=5 THEN NULL ELSE '2025-01-02'::date END,
        CASE WHEN i=5 THEN NULL ELSE '2025-01-06'::date END,
        CASE WHEN i=6 THEN 'vendor_reported_unverified' ELSE 'raw_verified' END,
-       CASE WHEN i=9 THEN 'unknown' ELSE 'verified' END,'[]'::jsonb
+       CASE WHEN i=9 THEN 'unknown' ELSE 'verified' END,'[]'::jsonb,'fixture'::text
 FROM generate_series(1,2) r CROSS JOIN generate_series(4,9) i;
 INSERT INTO market_private.bars(instrument_id,session_date,open,high,low,close,volume,price_basis,valid_from_rev,valid_to_rev)
 SELECT i,'2025-01-03',10,12,9,11,CASE WHEN i=8 THEN 0 ELSE 100 END,

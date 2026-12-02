@@ -50,7 +50,7 @@ def create_app(repo=None,reader=None,*,start_worker=True):
         finally:
             stop.set()
             if worker: worker.join()
-    app=FastAPI(title='Quant Research Engine — Evaluation',version='0.2.0',lifespan=lifespan)
+    app=FastAPI(title='Quant Research Engine — Evaluation',version='0.4.0',lifespan=lifespan)
     app.add_middleware(BodyLimit)
     @app.exception_handler(ServiceError)
     async def service_error(req,exc): return JSONResponse(exc.as_dict(),status_code=exc.http_status)
@@ -75,7 +75,7 @@ def create_app(repo=None,reader=None,*,start_worker=True):
     def get_version(): return version()
     @app.get('/v1/capabilities')
     def capabilities():
-        return {'http_contract':'v1','sql_contract':'v1','metric_sets':['metrics-1'],'packs':['A','B','C'],'features':{'baseline':False,'benchmark':False,'comparisons':True,'backend_metrics':True,'condition_diagnostics':'when published','corporate_action_accounting':False},'limits':{'max_instruments':1000,'max_horizons':10,'max_horizon_sessions':252,'max_comparison_runs':5,'max_body_bytes':MAX_BODY,'db_connections':4,'workers':1,'max_date_range_days':3660},'backend':'numpy+postgresql','implementation':version()}
+        return {'http_contract':'v1','sql_contract':'v1','metric_sets':['metrics-1'],'packs':['A','B','C'],'research_modes':['strict','price_series'],'features':{'baseline':False,'benchmark':False,'comparisons':True,'backend_metrics':True,'condition_diagnostics':'when published','corporate_action_accounting':False},'limits':{'max_instruments':1000,'max_horizons':10,'max_horizon_sessions':252,'max_comparison_runs':5,'max_body_bytes':MAX_BODY,'db_connections':4,'workers':1,'max_date_range_days':3660},'backend':'numpy+postgresql','implementation':version()}
 
     def envelope(row,details=False):
         base={k:row[k] for k in ('run_id','status','result_ids','warnings','error')}
@@ -83,7 +83,7 @@ def create_app(repo=None,reader=None,*,start_worker=True):
         return base
 
     def submit(op,cmd,response):
-        payload=cmd.payload.model_dump(mode='json'); row=repo.by_key(op,cmd.idempotency_key)
+        payload=cmd.payload.canonical_payload() if isinstance(cmd.payload,ForwardPayload) else cmd.payload.model_dump(mode='json'); row=repo.by_key(op,cmd.idempotency_key)
         if row is not None:
             if row['request_hash']!=hash_json(payload): raise ServiceError('IDEMPOTENCY_CONFLICT','Idempotency key reused with different payload',409)
         else:

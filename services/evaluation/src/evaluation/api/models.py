@@ -23,6 +23,13 @@ class ForwardPayload(StrictModel):
     end_date:date
     horizons:list[Horizon]=Field(default_factory=lambda:[1,5,10,20],min_length=1,max_length=10)
     baseline:StrictBool=False
+    research_mode:Literal['strict','price_series']='strict'
+
+    def canonical_payload(self):
+        payload=self.model_dump(mode='json')
+        # Preserve v0.3 canonical JSON exactly, including legacy idempotency keys.
+        if self.research_mode=='strict': payload.pop('research_mode')
+        return payload
 
     @field_validator('start_date','end_date',mode='before')
     @classmethod

@@ -2,9 +2,13 @@
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 from .metrics import metric, ratio, distribution
+from .research import STRICT, STRICT_BASES, PRICE_SERIES_BASES, research_mode
 
 
-def events(instrument, sessions, signals, bars, coverage, actions, horizons, start, end, boundary, delisted=None):
+def events(instrument, sessions, signals, bars, coverage, actions, horizons, start, end, boundary, delisted=None, *, mode=STRICT):
+    research_mode({'research_mode':mode})
+    strict = mode == STRICT
+    supported_bases = STRICT_BASES if strict else PRICE_SERIES_BASES
     idx = {d:j for j,d in enumerate(sessions)}
     if len(idx)!=len(sessions) or sessions!=sorted(sessions):
         raise ValueError('invalid session grid')
@@ -13,12 +17,20 @@ def events(instrument, sessions, signals, bars, coverage, actions, horizons, sta
     prices = np.full((len(sessions),4),np.nan)
     valid = np.zeros(len(sessions),dtype=bool); volumes=np.zeros(len(sessions))
     basis = coverage.get('price_basis')
+    source = coverage.get('source')
     for j,d in enumerate(sessions):
         b=bars.get(d)
         if b is None: continue
-        o,h,l,c = (float(b[k]) for k in ('open','high','low','close'))
-        prices[j]=o,h,l,c; volumes[j]=b['volume']
-        valid[j]=np.all(np.isfinite(prices[j])) and min(o,h,l,c)>0 and h>=max(o,l,c) and l<=min(o,h,c) and b['volume']>=0 and b['price_basis']==basis
+        try:
+            o,h,l,c = (float(b[k]) for k in ('open','high','low','close'))
+            volume = float(b['volume'])
+        except (KeyError,TypeError,ValueError,OverflowError):
+            continue
+        prices[j]=o,h,l,c; volumes[j]=volume
+        valid[j]=np.all(np.isfinite(prices[j])) and min(o,h,l,c)>0 and h>=max(o,l,c) and l<=min(o,h,c) and np.isfinite(volume) and volume>=0 and volume.is_integer() and not isinstance(b['volume'],bool) and b.get('price_basis')==basis
+        # SQL producer rows always declare source; old direct strict fixtures may omit it.
+        if not strict or 'source' in coverage or 'source' in b:
+            valid[j] &= isinstance(source,str) and bool(source.strip()) and b.get('source')==source
     out=[]
     for h in horizons:
         highs=sliding_window_view(prices[:,1],h).max(axis=1) if len(sessions)>=h else []
@@ -36,9 +48,9 @@ def events(instrument, sessions, signals, bars, coverage, actions, horizons, sta
             elif boundary is None: reason='missing_coverage_boundary'
             elif endpoint is None and (not sessions or sessions[-1]<boundary): reason='incomplete_calendar'
             elif endpoint is None or endpoint>boundary: status,reason='right_censored','beyond_revision_boundary'
-            elif basis not in ('raw_verified','vendor_split_adjusted'): reason='unsupported_price_basis'
-            elif coverage.get('action_coverage')!='verified' or not coverage.get('action_coverage_start') or not coverage.get('action_coverage_end') or not coverage['action_coverage_start']<=entry<=endpoint<=coverage['action_coverage_end']: reason='unknown_action_coverage'
-            elif any(entry<=d<=endpoint for d in actions): reason='corporate_action'
+            elif basis not in supported_bases: reason='unsupported_price_basis'
+            elif strict and (coverage.get('action_coverage')!='verified' or not coverage.get('action_coverage_start') or not coverage.get('action_coverage_end') or not coverage['action_coverage_start']<=entry<=endpoint<=coverage['action_coverage_end']): reason='unknown_action_coverage'
+            elif strict and any(entry<=d<=endpoint for d in actions): reason='corporate_action'
             elif not complete[a]: reason='missing_or_invalid_bar'
             elif volumes[a]==0: reason='zero_volume_entry'
             else: status='valid'

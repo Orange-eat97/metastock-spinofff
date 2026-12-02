@@ -5,6 +5,7 @@ from uuid import UUID
 from .postgres import connect
 from ..domain.errors import ServiceError
 from ..domain.comparison import validate_comparison
+from ..domain.research import PRICE_SERIES, research_mode, backtest_mode
 
 
 def groups(rows):
@@ -58,6 +59,7 @@ class SqlReader:
             ds=one(c,'SELECT revision,published_at,manifest_hash,quality_status FROM market_read.published_datasets_v1 WHERE revision=%s',(rev,))
             if bt and (bt['market_revision']!=rev or bt['currency']!='USD'):
                 raise ServiceError('INCOMPATIBLE_REVISION','Backtest revision or currency does not match',409)
+            mode=backtest_mode(bt['execution_config'],bt['execution_semantics']) if bt else research_mode(payload) if pack=='C' else None
             if screen: start=end=screen['as_of']
             elif bt: start,end=bt['start_date'],bt['end_date']
             else: start,end=date.fromisoformat(payload['start_date']),date.fromisoformat(payload['end_date'])
@@ -66,7 +68,13 @@ class SqlReader:
             basis_rows=c.execute('SELECT instrument_id,price_basis FROM market_read.coverage_v1 WHERE revision=%s AND instrument_id=ANY(%s) ORDER BY instrument_id',(rev,ids)).fetchall()
             basis={str(r['instrument_id']):r['price_basis'] for r in basis_rows}
             comp=dict(market_revision=rev,universe=ids,date_range=[start.isoformat(),end.isoformat()],horizons=payload.get('horizons'),price_basis={'signal_manifest':sig['input_basis'],'market_coverage':basis},execution_config=bt['execution_config'] if bt else None,execution_semantics=bt['execution_semantics'] if bt else None,signal_semantics=sig['semantics_version'],currency='USD')
-            return dict(request=payload,pack=pack,signal=sig,screening=screen,backtest=bt,dataset=ds,compatibility=comp)
+            config=dict(request=payload,pack=pack,signal=sig,screening=screen,backtest=bt,dataset=ds,compatibility=comp)
+            if mode==PRICE_SERIES:
+                # New opt-in config records immutable per-symbol source/coverage. Legacy
+                # strict admission keeps the old shape and canonical request/hash.
+                inputs=c.execute('SELECT instrument_id,price_basis,source,action_coverage,action_coverage_start,action_coverage_end,calendar_status,warnings FROM market_read.coverage_v1 WHERE revision=%s AND instrument_id=ANY(%s) ORDER BY instrument_id',(rev,ids)).fetchall()
+                config.update(research_mode=mode,market_inputs={str(r['instrument_id']):r for r in inputs})
+            return config
 
     def screening_rows(self, config):
         screen=config['screening']; ids=config['compatibility']['universe']
@@ -117,9 +125,9 @@ class SqlReader:
             last=max([end]+[d for grid in grids.values() for d in grid])
             for batch in batches(instruments):
                 b=[r['instrument_id'] for r in batch]
-                coverage={r['instrument_id']:r for r in c.execute('SELECT instrument_id,action_coverage,action_coverage_start,action_coverage_end,price_basis,calendar_status,warnings FROM market_read.coverage_v1 WHERE revision=%s AND instrument_id=ANY(%s)',(rev,b)).fetchall()}
+                coverage={r['instrument_id']:r for r in c.execute('SELECT instrument_id,action_coverage,action_coverage_start,action_coverage_end,price_basis,source,calendar_status,warnings FROM market_read.coverage_v1 WHERE revision=%s AND instrument_id=ANY(%s)',(rev,b)).fetchall()}
                 signals=groups(c.execute('SELECT instrument_id,session_date,entry_signal FROM signal_read.signals_v1 WHERE signal_run_id=%s AND instrument_id=ANY(%s) AND session_date BETWEEN %s AND %s ORDER BY instrument_id,session_date',(rid,b,start,end)).fetchall())
-                bars=groups(c.execute(f'SELECT instrument_id,session_date,open,high,low,close,volume,price_basis FROM market_read.daily_ohlcv_v1 WHERE instrument_id=ANY(%s) AND {INTERVAL} AND session_date BETWEEN %s AND %s ORDER BY instrument_id,session_date',(b,rev,rev,start,last)).fetchall())
+                bars=groups(c.execute(f'SELECT instrument_id,session_date,open,high,low,close,volume,price_basis,source FROM market_read.daily_ohlcv_v1 WHERE instrument_id=ANY(%s) AND {INTERVAL} AND session_date BETWEEN %s AND %s ORDER BY instrument_id,session_date',(b,rev,rev,start,last)).fetchall())
                 actions=groups(c.execute(f'SELECT instrument_id,ex_date FROM market_read.corporate_actions_v1 WHERE instrument_id=ANY(%s) AND {INTERVAL} AND ex_date BETWEEN %s AND %s ORDER BY instrument_id,ex_date',(b,rev,rev,start,last)).fetchall())
                 for r in batch:
                     i=r['instrument_id']; grid=[d for d in grids[r['exchange']] if r['listed_on'] is None or d>=r['listed_on']]

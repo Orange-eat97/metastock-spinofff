@@ -225,3 +225,103 @@ def test_v03_producer_eligibility_and_screening_denominators(v03_db):
             for name,value,n in [('event_count',7,7),('valid_count',1,7),('unavailable_count',6,7),('coverage',1/7,7),('mean',.1,1)]:
                 m=metric_row(c,name,1); assert m['value']==pytest.approx(value) and m['sample_count']==n
             assert metric_row(c,'unknown_signal_count')['value']==1
+
+
+@pytest.fixture(scope='module')
+def v04_db(v03_db):
+    with psycopg.connect(ADMIN,autocommit=True) as admin:
+        admin.execute((Path(__file__).parent/'v04_fixture.sql').read_text())
+    return v03_db
+
+
+V04_SIG='10000000-0000-0000-0000-000000000005'
+V04_PAYLOAD=dict(signal_run_id=V04_SIG,metric_set_version='metrics-1',start_date='2025-01-02',end_date='2025-01-06',horizons=[1,2],baseline=False)
+
+
+def test_v04_relaxed_price_series_published_events_and_old_replay(v04_db):
+    from evaluation.adapters.postgres import hash_json
+    with TestClient(create_app()) as client:
+        cap=client.get('/v1/capabilities').json(); assert set(cap['research_modes'])=={'strict','price_series'}
+        body,strict=submit(client,'forward-evaluations',V04_PAYLOAD)
+        assert strict['status']=='succeeded',strict
+        same=client.post('/v1/forward-evaluations',json=body|{'payload':V04_PAYLOAD|{'research_mode':'strict'}})
+        assert same.status_code==200 and same.json()['run_id']==strict['run_id']
+        conflict=client.post('/v1/forward-evaluations',json=body|{'payload':V04_PAYLOAD|{'research_mode':'price_series'}})
+        assert conflict.status_code==409 and conflict.json()['code']=='IDEMPOTENCY_CONFLICT'
+        relaxed_payload=V04_PAYLOAD|{'research_mode':'price_series'}
+        relaxed_body,relaxed=submit(client,'forward-evaluations',relaxed_payload)
+        assert relaxed['status']=='succeeded',relaxed
+        rid=relaxed['run_id']
+        assert {'PRICE_SERIES_HYPOTHETICAL','CORPORATE_ACTION_ACCOUNTING_NOT_MODELED','UNKNOWN_ACTION_COVERAGE','REPORTED_CORPORATE_ACTIONS','RETROSPECTIVE'}<=set(relaxed['warnings'])
+        assert relaxed['summary']['research_mode']=='price_series'
+        with psycopg.connect(v04_db,autocommit=True,row_factory=psycopg.rows.dict_row) as conn:
+            job=conn.execute('SELECT canonical_payload,request_hash FROM evaluation_private.jobs WHERE run_id=%s',(strict['run_id'],)).fetchone()
+            assert job['canonical_payload']==V04_PAYLOAD and job['request_hash']==hash_json(V04_PAYLOAD)
+            run=conn.execute('SELECT config,market_revision,metric_set_version FROM evaluation_read.runs_v1 WHERE evaluation_run_id=%s',(rid,)).fetchone()
+            assert run['config']['request']==relaxed_payload and run['config']['market_inputs']['10']['source']=='fixture'
+            assert run['config']['research_mode']=='price_series' and run['market_revision']==1 and run['metric_set_version']=='metrics-1'
+            def evidence(r): return conn.execute('SELECT instrument_id,signal_session,horizon_sessions,entry_price,endpoint_price,return_fraction,mfe_fraction,mae_fraction,status,reason FROM evaluation_read.forward_events_v1 WHERE evaluation_run_id=%s ORDER BY instrument_id,signal_session,horizon_sessions',(r,)).fetchall()
+            prior=evidence(rid); assert len(prior)==20
+            first={(x['instrument_id'],x['horizon_sessions']):x for x in prior if x['signal_session'].isoformat()=='2025-01-02'}
+            assert first[(10,1)]['return_fraction']==pytest.approx(12/11-1)
+            assert first[(10,2)]['return_fraction']==pytest.approx(13/11-1)
+            assert first[(10,2)]['mae_fraction']==pytest.approx(10/11-1)
+            assert tuple(first[(11,2)][k] for k in ('return_fraction','mfe_fraction','mae_fraction'))==pytest.approx((-.5,.05,-.51))
+            assert first[(12,1)]['status']=='valid' and first[(12,2)]['reason']=='missing_or_invalid_bar'
+            assert first[(16,1)]['status']=='valid' and first[(16,2)]['reason']=='missing_or_invalid_bar'
+            for i,reason in [(13,'zero_volume_entry'),(14,'missing_or_invalid_bar'),(15,'unsupported_price_basis'),(17,'missing_or_invalid_bar'),(18,'unknown_calendar')]:
+                assert first[(i,1)]['reason']==reason and first[(i,1)]['return_fraction'] is None
+            assert sum(x['status']=='right_censored' for x in prior)==2
+            strict_evidence=evidence(strict['run_id']); assert not any(x['status']=='valid' for x in strict_evidence)
+            from evaluation.domain.forward import aggregate
+            oracle=aggregate(prior,[1,2])
+            published=conn.execute("SELECT metric_name,horizon_sessions,value,status,reason,sample_count,provenance FROM evaluation_read.metrics_v1 WHERE evaluation_run_id=%s AND scope_key='universe'",(rid,)).fetchall()
+            actual={(m['metric_name'],m['horizon_sessions']):m for m in published}
+            for m in oracle:
+                a=actual[(m['metric_name'],m['horizon_sessions'])]
+                assert a['value']==(None if m['value'] is None else pytest.approx(m['value'],abs=1e-12))
+                assert (a['status'],a['reason'],a['sample_count'])==(m['status'],m['reason'],m['sample_count'])
+                assert a['provenance']['research_mode']=='price_series' and a['provenance']['market_revision']==1
+            assert actual[('valid_count',1)]['value']==4 and actual[('valid_count',2)]['value']==2
+            assert actual[('unknown_signal_count',0)]['value']==1
+            assert actual[('mean_instrument_return',2)]['sample_count']==2
+        # Explicit different-revision correction fixture; prior pinned rows remain immutable.
+        _,new=submit(client,'forward-evaluations',relaxed_payload|{'signal_run_id':'10000000-0000-0000-0000-000000000006'})
+        assert new['status']=='succeeded',new
+        replay=client.post('/v1/forward-evaluations',json=relaxed_body)
+        assert replay.status_code==200 and replay.json()['run_id']==rid
+        _,again=submit(client,'forward-evaluations',relaxed_payload); assert again['status']=='succeeded',again
+        with psycopg.connect(v04_db,autocommit=True,row_factory=psycopg.rows.dict_row) as conn:
+            assert evidence(rid)==prior and evidence(again['run_id'])==prior
+            corrected=evidence(new['run_id']); assert corrected[0]['return_fraction']==pytest.approx(1)
+        for policy in ({},{'changed_dimension':'price_basis'},{'changed_dimension':'execution_config'}):
+            bad=client.post('/v1/comparisons',json=dict(request_id=str(uuid4()),idempotency_key=str(uuid4()),payload=dict(evaluation_run_ids=[strict['run_id'],rid],policy=policy)))
+            assert bad.status_code==409 and bad.json()['code']=='INCOMPATIBLE_COMPARISON'
+        _,good=submit(client,'comparisons',dict(evaluation_run_ids=[rid,again['run_id']],policy={}))
+        assert good['status']=='succeeded' and good['summary']['research_mode']=='price_series'
+
+
+def test_v04_pack_b_manifest_mode_and_pack_a_diagnostics(v04_db):
+    with TestClient(create_app()) as client:
+        _,b=submit(client,'backtest-evaluations',dict(backtest_run_id='30000000-0000-0000-0000-000000000002',metric_set_version='metrics-1'))
+        _,strict=submit(client,'backtest-evaluations',dict(backtest_run_id='30000000-0000-0000-0000-000000000003',metric_set_version='metrics-1'))
+        assert b['status']==strict['status']=='succeeded',(b,strict)
+        assert b['summary']['research_mode']=='price_series' and {'PRICE_SERIES_HYPOTHETICAL','CORPORATE_ACTION_ACCOUNTING_NOT_MODELED'}<=set(b['warnings'])
+        _,on=submit(client,'screening-evaluations',dict(screening_run_id='20000000-0000-0000-0000-000000000005',metric_set_version='metrics-1'))
+        _,off=submit(client,'screening-evaluations',dict(screening_run_id='20000000-0000-0000-0000-000000000006',metric_set_version='metrics-1'))
+        assert on['status']==off['status']=='succeeded'
+        assert on['summary']['diagnostics_available'] is True and off['summary']['diagnostics_available'] is False
+        with psycopg.connect(v04_db,autocommit=True,row_factory=psycopg.rows.dict_row) as conn:
+            def m(run,name,scope='universe'):
+                return conn.execute('SELECT value,status,reason,sample_count,provenance FROM evaluation_read.metrics_v1 WHERE evaluation_run_id=%s AND metric_name=%s AND scope_key=%s',(run,name,scope)).fetchone()
+            assert m(b['run_id'],'total_return','instrument:10')['value']==pytest.approx(.02)
+            assert m(b['run_id'],'total_return','instrument:11')['value']==pytest.approx(-.05)
+            assert m(b['run_id'],'valid_count')['value']==2 and m(b['run_id'],'unavailable_count')['value']==7
+            assert m(b['run_id'],'total_return','instrument:12')['value'] is None
+            p=m(b['run_id'],'total_return','instrument:10')['provenance']; assert p['research_mode']=='price_series' and p['execution_semantics']=='hypothetical-price-series-1' and p['source']=='fixture'
+            assert m(on['run_id'],'condition.entry.pass_rate')['value']==1
+            assert m(off['run_id'],'condition_diagnostics')['status']=='not_available' and m(off['run_id'],'condition_diagnostics')['reason']=='missing_input'
+            assert m(on['run_id'],'match_rate')['value']==m(off['run_id'],'match_rate')['value']==1
+            assert conn.execute('SELECT count(*) AS n FROM evaluation_read.metrics_v1 WHERE evaluation_run_id=%s',(off['run_id'],)).fetchone()['n']==9
+        bad=client.post('/v1/comparisons',json=dict(request_id=str(uuid4()),idempotency_key=str(uuid4()),payload=dict(evaluation_run_ids=[b['run_id'],strict['run_id']],policy={'changed_dimension':'execution_config'})))
+        assert bad.status_code==409

@@ -10,4 +10,13 @@ def warning_codes(config, *local):
         for w in (config.get(k) or {}).get('warnings',[]):
             if isinstance(w,str): codes.add(w[:100])
             elif isinstance(w,dict) and isinstance(w.get('code'),str): codes.add(w['code'][:100])
+    # Required price-series limitations must survive bounded response warnings.
+    # The legacy path remains byte-for-byte unchanged.
+    if 'PRICE_SERIES_HYPOTHETICAL' in local:
+        required=codes & {'PRICE_SERIES_HYPOTHETICAL','CORPORATE_ACTION_ACCOUNTING_NOT_MODELED',
+                          'UNKNOWN_ACTION_COVERAGE','REPORTED_CORPORATE_ACTIONS','RETROSPECTIVE_ADJUSTMENT',
+                          'RETROSPECTIVE','RETROSPECTIVE_DATA','DESCRIPTIVE_OVERLAPPING_EVENTS',
+                          'FIXED_UNIVERSE_RESEARCH','NO_EXECUTION_COSTS','INDEPENDENT_SIMULATIONS',
+                          'ANNUALISATION_252','INCOMPLETE_EVENT_POPULATION','PROVISIONAL_TICKER_IDENTITY','DESCRIPTIVE_COMPARISON_NO_RANKING'}
+        return sorted(required | set(sorted(codes-required)[:64-len(required)]))
     return sorted(codes)[:64]
