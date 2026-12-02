@@ -10,6 +10,8 @@ from fastapi.encoders import jsonable_encoder
 from pydantic import BaseModel,ConfigDict,Field,model_validator
 from psycopg import OperationalError
 from .domain import Fault,BASES,ticker
+from .action_policy import canonical_ingestion_payload
+from .providers import YAHOO_EXCHANGES
 from .repository import db,submit
 from .worker import worker
 class Model(BaseModel): model_config=ConfigDict(extra='forbid')
@@ -23,8 +25,11 @@ class Import(Model):
         return self
 class Ingest(Model):
     provider:Literal['fixture','yahoo']; tickers:list[str]=Field(min_length=1,max_length=1000); start_date:date|None=None; end_date:date|None=None; mode:Literal['backfill','refresh','repair']='backfill'
+    action_policy:Literal['refuse','allow_reported']='refuse'
     @model_validator(mode='after')
     def normalize(self):
+        if self.action_policy == 'allow_reported' and self.provider != 'yahoo':
+            raise ValueError('allow_reported is Yahoo-only')
         self.tickers=sorted(set(ticker(t) for t in self.tickers))
         if self.mode=='repair' and (not self.start_date or not self.end_date): raise ValueError('Repair needs both dates')
         if self.start_date and self.end_date and self.start_date>self.end_date: raise ValueError('Invalid range')
@@ -40,7 +45,7 @@ async def lifespan(app):
     stop=Event(); t=Thread(target=worker,args=(stop,),daemon=True); t.start()
     yield
     stop.set(); t.join(timeout=20)
-app=FastAPI(title='Market Data Service',version='0.3.0',lifespan=lifespan)
+app=FastAPI(title='Market Data Service',version='0.4.0',lifespan=lifespan)
 @app.exception_handler(Fault)
 async def fault_handler(request,exc): return JSONResponse(status_code=exc.status,content={'error':exc.error})
 @app.exception_handler(OperationalError)
@@ -52,14 +57,17 @@ def ready():
     with db() as c: c.execute('SELECT version FROM schema_version WHERE version=1').fetchone() or (_ for _ in ()).throw(Fault('MIGRATION_REQUIRED','Migration missing',503))
     return {'status':'ok'}
 @app.get('/v1/version')
-def version(): return {'implementation_version':'0.3.0','build':os.getenv('BUILD_ID','development'),'dependency_digest':os.getenv('LOCK_DIGEST','unverified')}
+def version(): return {'implementation_version':'0.4.0','build':os.getenv('BUILD_ID','development'),'dependency_digest':os.getenv('LOCK_DIGEST','unverified')}
 @app.get('/v1/capabilities')
-def capabilities(): return {'contract_version':'1','providers':['csv','fixture']+(['yahoo'] if importlib.util.find_spec('yfinance') else []),'price_bases':list(BASES),'verified_actions':'fixture_only','refresh':True,'refresh_preview':False,'provider_limits':{'yahoo':{'exchange':'XNYS','basis':'vendor_reported_unverified','action_policy':'refuse','identity':'provisional'}},'action_import':False,'max_universe':1000}
+def capabilities(): return {'contract_version':'1','providers':['csv','fixture']+(['yahoo'] if importlib.util.find_spec('yfinance') else []),'price_bases':list(BASES),'verified_actions':'fixture_only','refresh':True,'refresh_preview':False,'provider_limits':{'yahoo':{'exchange':'XNYS','basis':'vendor_reported_unverified','action_policy':'refuse','action_policies':['refuse','allow_reported'],'exchanges':sorted(set(YAHOO_EXCHANGES.values())),'identity':'provisional'}},'action_import':False,'max_universe':1000}
 def envelope(row,detail=False):
     keys=['run_id','status','result_ids','warnings','error']+(['operation','submitted_at','started_at','finished_at','summary'] if detail else [])
     return jsonable_encoder({k:row[k] for k in keys})
 def enqueue(op,body):
-    p=body.payload.model_dump(mode='json'); row,created=submit(op,body.request_id,body.idempotency_key,p)
+    p=body.payload.model_dump(mode='json')
+    if op=='ingestions':
+        p=canonical_ingestion_payload(p)
+    row,created=submit(op,body.request_id,body.idempotency_key,p)
     return JSONResponse(status_code=202 if created or row['status'] in ('pending','running') else 200,content=envelope(row))
 @app.post('/v1/imports',status_code=202)
 def imports(body:ImportJob): return enqueue('imports',body)

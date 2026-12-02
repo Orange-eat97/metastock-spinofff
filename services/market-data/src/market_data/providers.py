@@ -1,9 +1,10 @@
 import csv
 from datetime import date,timedelta,datetime,timezone
 from dataclasses import dataclass
-import time,math
+import time
 import pandas as pd
 from .domain import Fault, safe_file, sessions
+from .action_policy import ACTION_POLICIES, REPORTED_ACTIONS, YAHOO_WARNINGS, reported_action
 
 FIXTURE = [dict(ticker='GOLD',date=d,open=o,high=h,low=l,close=c,volume=100) for d,o,h,l,c in [('2024-07-01',10,11,9,10),('2024-07-02',11,12,10,12),('2024-07-03',13,13,13,13)]]
 V03_DATES = ('2024-07-01','2024-07-02','2024-07-03','2024-07-05','2024-07-08',
@@ -47,8 +48,25 @@ class ProviderResult:
     warnings: tuple
 
 
-def yahoo_result(symbol, start, end, *, ticker_factory=None, now=None, sleep=time.sleep):
-    """Fail closed for unsupported identities, actions and ambiguous data basis."""
+# Exact Yahoo exchange codes confirmed by mocked metadata (NMS also appears in
+# v0.3 live acceptance). No fuzzy exchange-name inference.
+YAHOO_EXCHANGES = {'NYQ': 'XNYS', 'NMS': 'XNAS', 'NGM': 'XNAS', 'NCM': 'XNAS'}
+
+
+def yahoo_exchange(symbol, meta):
+    if (not isinstance(meta, dict) or meta.get('symbol') != symbol
+            or not isinstance(meta.get('exchangeName'), str)
+            or meta.get('exchangeName') not in YAHOO_EXCHANGES
+            or meta.get('currency') != 'USD' or meta.get('instrumentType') != 'EQUITY'
+            or meta.get('exchangeTimezoneName') != 'America/New_York'):
+        raise Fault('UNSUPPORTED_IDENTITY', 'Yahoo identity/exchange/currency not verified (NYSE/Nasdaq USD equities only)', 409)
+    return YAHOO_EXCHANGES[meta['exchangeName']]
+
+
+def yahoo_result(symbol, start, end, *, ticker_factory=None, now=None, sleep=time.sleep, action_policy='refuse'):
+    """Use the unchanged vendor series; optional actions are diagnostics only."""
+    if action_policy not in ACTION_POLICIES:
+        raise Fault('INVALID_ACTION_POLICY', 'Unsupported action policy')
     if ticker_factory is None:
         try:
             import yfinance as yf
@@ -81,34 +99,39 @@ def yahoo_result(symbol, start, end, *, ticker_factory=None, now=None, sleep=tim
         raise Fault('PROVIDER_SCHEMA','Unexpected Yahoo response type',409)
     if frame.empty:
         raise Fault('PROVIDER_NO_DATA','Yahoo returned no rows for '+symbol,409)
-    if not isinstance(meta,dict) or meta.get('symbol') != symbol or meta.get('exchangeName') != 'NYQ' or meta.get('currency') != 'USD' or meta.get('instrumentType') != 'EQUITY' or meta.get('exchangeTimezoneName') != 'America/New_York':
-        raise Fault('UNSUPPORTED_IDENTITY','Yahoo identity/exchange/currency not verified (NYSE only)',409)
+    exchange = yahoo_exchange(symbol, meta)
     required={'Open','High','Low','Close','Volume','Stock Splits','Dividends'}
     if not required.issubset(frame.columns) or not frame.columns.is_unique or not isinstance(frame.index,pd.DatetimeIndex) or frame.index.tz is None or not frame.index.is_unique:
         raise Fault('PROVIDER_SCHEMA','Unexpected Yahoo daily schema or timestamps',409)
-    expected=sessions('XNYS',start,end,now)
-    rows=[]
+    if set(frame.columns) - (required | {'Adj Close', 'Capital Gains'}):
+        raise Fault('PROVIDER_SCHEMA', 'Unexpected Yahoo daily field; unsupported action data cannot be ignored', 409)
+    expected=sessions(exchange,start,end,now)
+    rows=[]; actions=[]
     for idx,row in frame.iterrows():
         local=idx.tz_convert('America/New_York')
         d=str(local.date())
         if local != local.normalize() or d not in expected:
             raise Fault('INVALID_SESSION','Yahoo timestamp outside completed daily sessions',409)
-        # A missing action field is not evidence of no action.
-        for col in ('Stock Splits','Dividends') + (('Capital Gains',) if 'Capital Gains' in frame.columns else ()):
-            try:
-                v=float(row[col])
-            except (TypeError,ValueError):
-                raise Fault('PROVIDER_SCHEMA','Invalid action field',409) from None
-            if not math.isfinite(v) or v<0:
-                raise Fault('PROVIDER_SCHEMA','Invalid action field',409)
-            if v:
-                raise Fault('ACTION_RECONCILIATION_REQUIRED','Yahoo history contains corporate actions; publication refused',409)
+        # Required fields are still validated even on the relaxed path.
+        fields = [('Stock Splits', 'split'), ('Dividends', 'dividend')]
+        if 'Capital Gains' in frame.columns:
+            fields.append(('Capital Gains', 'capital_gain'))
+        for col, kind in fields:
+            event = reported_action(symbol, d, kind, row[col], action_policy)
+            if event is not None:
+                actions.append(event)
         rows.append(dict(ticker=symbol,date=d,**{k.lower():row[k] for k in ('Open','High','Low','Close','Volume')}))
     if {r['date'] for r in rows} != set(expected):
         raise Fault('PROVIDER_PARTIAL','Yahoo response missing expected sessions for '+symbol,409)
-    return ProviderResult(symbol,rows,(), 'XNYS','vendor_reported_unverified','yahoo',datetime.now(timezone.utc).isoformat(),start,end,
+    warnings = YAHOO_WARNINGS
+    if exchange == 'XNAS':
+        # Daily regular-session proxy only, not independently verified Nasdaq calendar.
+        warnings += ('SHARED_US_REGULAR_SESSION_CALENDAR',)
+    if actions:
+        warnings += (REPORTED_ACTIONS,)
+    return ProviderResult(symbol,rows,tuple(actions),exchange,'vendor_reported_unverified','yahoo',datetime.now(timezone.utc).isoformat(),start,end,
                           {k:meta[k] for k in ('symbol','exchangeName','currency','instrumentType','exchangeTimezoneName')},
-                          ('UNKNOWN_ACTION_COVERAGE','RETROSPECTIVE','PROVISIONAL_TICKER_IDENTITY'))
+                          warnings)
 
 
 def yahoo_rows(tickers,start,end):

@@ -36,7 +36,7 @@ def test_flags_inclusive_range_basis():
     (frame().assign(Dividends=[0,1]),None,'ACTION_RECONCILIATION_REQUIRED'),
     (frame().assign(**{'Stock Splits':[0,2]}),None,'ACTION_RECONCILIATION_REQUIRED'),
     (frame().assign(Dividends=[0,float('nan')]),None,'PROVIDER_SCHEMA'),
-    (None,META|{'exchangeName':'NMS'},'UNSUPPORTED_IDENTITY'),
+    (None,META|{'exchangeName':'PCX'},'UNSUPPORTED_IDENTITY'),
     (None,META|{'symbol':'OTHER'},'UNSUPPORTED_IDENTITY'),
     (None,META|{'currency':'CAD'},'UNSUPPORTED_IDENTITY'),
     (frame().set_axis(pd.DatetimeIndex(['2024-07-02','2024-07-04'],tz='America/New_York')),None,'INVALID_SESSION'),
